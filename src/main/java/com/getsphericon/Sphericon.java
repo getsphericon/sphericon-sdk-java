@@ -8,6 +8,7 @@ import com.getsphericon.generated.ApiClient;
 import com.getsphericon.generated.models.ApiVersion;
 import java.net.URI;
 import java.util.Objects;
+import okhttp3.Interceptor;
 
 public final class Sphericon {
     /** The contract's production server. */
@@ -22,15 +23,22 @@ public final class Sphericon {
 
     /** Connects to an instance you host yourself: its API URL, such as https://crm.example.com/api. */
     public static ApiClient connect(String token, URI apiUrl) {
+        return connect(token, apiUrl, new Interceptor[0]);
+    }
+
+    /** The interceptors run last, so they see a request as it is sent. */
+    static ApiClient connect(String token, URI apiUrl, Interceptor... last) {
         String host = Objects.requireNonNull(apiUrl.getHost(), "An absolute API URL is required");
         var auth = new ApiKeyAuthenticationProvider("Bearer " + token, "Authorization", ApiKeyLocation.HEADER, host);
         // The API version this SDK was generated against, the contract's latest: sent on every request.
         ApiVersion[] versions = ApiVersion.values();
         String version = versions[versions.length - 1].getValue();
         var http = KiotaClientFactory.create()
-                .addInterceptor(chain -> chain.proceed(chain.request().newBuilder().header("Sphericon-Version", version).build()))
-                .build();
-        var adapter = new OkHttpRequestAdapter(auth, null, null, http);
+                .addInterceptor(chain -> chain.proceed(chain.request().newBuilder().header("Sphericon-Version", version).build()));
+        for (Interceptor interceptor : last) {
+            http.addInterceptor(interceptor);
+        }
+        var adapter = new OkHttpRequestAdapter(auth, null, null, http.build());
         adapter.setBaseUrl(apiUrl.toString().replaceFirst("/$", ""));
         return new ApiClient(adapter, null);
     }

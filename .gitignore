@@ -1,2 +1,4 @@
 /tmp/
 /target/
+# The generator's own log differs from run to run.
+.kiota.log
