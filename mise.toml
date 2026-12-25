@@ -1,0 +1,11 @@
+min_version = "2026.12.11"
+
+[tools]
+java = "temurin-17"
+maven = "3.10.3"
+
+[tasks.test]
+description = "Build the package and run the tests"
+run = [
+  "mvn --batch-mode --no-transfer-progress verify",
+]
