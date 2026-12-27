@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/getsphericon/sphericon-sdk-java/compare/v0.2.0...v0.3.0) (2026-12-27)
+
+
+### Features
+
+* generate from Sphericon v0.24.1 ([46fdefe](https://github.com/getsphericon/sphericon-sdk-java/commit/46fdefeaab7bcab8e2ddcfe0cc418c6b348e7023))
+* generate from Sphericon v0.25.0 ([32f11bf](https://github.com/getsphericon/sphericon-sdk-java/commit/32f11bf937e8fa6abaffaaabf70a4dade205e8a9))
+
 ## [0.2.0](https://github.com/getsphericon/sphericon-sdk-java/compare/v0.1.0...v0.2.0) (2026-12-25)
 
 
