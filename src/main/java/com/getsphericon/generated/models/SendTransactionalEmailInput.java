@@ -37,12 +37,36 @@ public class SendTransactionalEmailInput implements BackedModel, Parsable {
         return new SendTransactionalEmailInput();
     }
     /**
+     * Gets the attachments property value. Files sent with the email. They are not kept: the Message does not name them
+     * @return a {@link java.util.List<EmailAttachmentInput>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<EmailAttachmentInput> getAttachments() {
+        return this.backingStore.get("attachments");
+    }
+    /**
      * Gets the backingStore property value. Stores model information.
      * @return a {@link BackingStore}
      */
     @jakarta.annotation.Nonnull
     public BackingStore getBackingStore() {
         return this.backingStore;
+    }
+    /**
+     * Gets the bcc property value. Addresses that get a copy no other recipient sees, under the rules of `cc`
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getBcc() {
+        return this.backingStore.get("bcc");
+    }
+    /**
+     * Gets the cc property value. Addresses that get a copy and that every recipient sees. The Message is the destination&apos;salone and names no copy. A copy to an address in Suppression is left out and the rest goes; asuppressed `destination` sends nothing to anyone. Copies cannot go with `track`, which could nottell who opened the email.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getCc() {
+        return this.backingStore.get("cc");
     }
     /**
      * Gets the destination property value. The destination email address
@@ -58,12 +82,24 @@ public class SendTransactionalEmailInput implements BackedModel, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
+        deserializerMap.put("attachments", (n) -> { this.setAttachments(n.getCollectionOfObjectValues(EmailAttachmentInput::createFromDiscriminatorValue)); });
+        deserializerMap.put("bcc", (n) -> { this.setBcc(n.getCollectionOfPrimitiveValues(String.class)); });
+        deserializerMap.put("cc", (n) -> { this.setCc(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("destination", (n) -> { this.setDestination(n.getStringValue()); });
+        deserializerMap.put("replyTo", (n) -> { this.setReplyTo(n.getStringValue()); });
         deserializerMap.put("templateId", (n) -> { this.setTemplateId(n.getStringValue()); });
         deserializerMap.put("track", (n) -> { this.setTrack(n.getBooleanValue()); });
         deserializerMap.put("variables", (n) -> { this.setVariables(n.getObjectValue(JsonObject::createFromDiscriminatorValue)); });
         return deserializerMap;
+    }
+    /**
+     * Gets the replyTo property value. Where a reply goes; left out, the Sending domain&apos;s default Reply-To
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getReplyTo() {
+        return this.backingStore.get("replyTo");
     }
     /**
      * Gets the templateId property value. The Template to render at send time (bound by reference, not copied)
@@ -95,10 +131,21 @@ public class SendTransactionalEmailInput implements BackedModel, Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeCollectionOfObjectValues("attachments", this.getAttachments());
+        writer.writeCollectionOfPrimitiveValues("bcc", this.getBcc());
+        writer.writeCollectionOfPrimitiveValues("cc", this.getCc());
         writer.writeStringValue("destination", this.getDestination());
+        writer.writeStringValue("replyTo", this.getReplyTo());
         writer.writeStringValue("templateId", this.getTemplateId());
         writer.writeBooleanValue("track", this.getTrack());
         writer.writeObjectValue("variables", this.getVariables());
+    }
+    /**
+     * Sets the attachments property value. Files sent with the email. They are not kept: the Message does not name them
+     * @param value Value to set for the attachments property.
+     */
+    public void setAttachments(@jakarta.annotation.Nullable final java.util.List<EmailAttachmentInput> value) {
+        this.backingStore.set("attachments", value);
     }
     /**
      * Sets the backingStore property value. Stores model information.
@@ -109,11 +156,32 @@ public class SendTransactionalEmailInput implements BackedModel, Parsable {
         this.backingStore = value;
     }
     /**
+     * Sets the bcc property value. Addresses that get a copy no other recipient sees, under the rules of `cc`
+     * @param value Value to set for the bcc property.
+     */
+    public void setBcc(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.backingStore.set("bcc", value);
+    }
+    /**
+     * Sets the cc property value. Addresses that get a copy and that every recipient sees. The Message is the destination&apos;salone and names no copy. A copy to an address in Suppression is left out and the rest goes; asuppressed `destination` sends nothing to anyone. Copies cannot go with `track`, which could nottell who opened the email.
+     * @param value Value to set for the cc property.
+     */
+    public void setCc(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.backingStore.set("cc", value);
+    }
+    /**
      * Sets the destination property value. The destination email address
      * @param value Value to set for the destination property.
      */
     public void setDestination(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("destination", value);
+    }
+    /**
+     * Sets the replyTo property value. Where a reply goes; left out, the Sending domain&apos;s default Reply-To
+     * @param value Value to set for the replyTo property.
+     */
+    public void setReplyTo(@jakarta.annotation.Nullable final String value) {
+        this.backingStore.set("replyTo", value);
     }
     /**
      * Sets the templateId property value. The Template to render at send time (bound by reference, not copied)

@@ -16,6 +16,7 @@ import com.microsoft.kiota.RequestInformation;
 import com.microsoft.kiota.RequestOption;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
+import java.time.OffsetDateTime;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -59,7 +60,7 @@ public class ContactsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public ContactsRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/contacts{?page,pageSize}", pathParameters);
+        super(requestAdapter, "{+baseurl}/contacts{?createdAfter,page,pageSize,segmentId,tag,updatedAfter}", pathParameters);
     }
     /**
      * Instantiates a new {@link ContactsRequestBuilder} and sets the default values.
@@ -67,7 +68,7 @@ public class ContactsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public ContactsRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/contacts{?page,pageSize}", rawUrl);
+        super(requestAdapter, "{+baseurl}/contacts{?createdAfter,page,pageSize,segmentId,tag,updatedAfter}", rawUrl);
     }
     /**
      * List Contacts, a page at a time
@@ -182,6 +183,11 @@ public class ContactsRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {
         /**
+         * Only the Contacts created at or after this time
+         */
+        @jakarta.annotation.Nullable
+        public OffsetDateTime createdAfter;
+        /**
          * The number of the page, from 1: 1 when absent. A page past the last one is empty
          */
         @jakarta.annotation.Nullable
@@ -192,14 +198,33 @@ public class ContactsRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nullable
         public Integer pageSize;
         /**
+         * Only the Contacts this Segment matches now, for a token that has `segments:read` too. An unknown Segment answers 404
+         */
+        @jakarta.annotation.Nullable
+        public String segmentId;
+        /**
+         * Only the Contacts that carry the Tag of this name, whatever its case
+         */
+        @jakarta.annotation.Nullable
+        public String tag;
+        /**
+         * Only the Contacts whose `updatedAt` is at or after this time
+         */
+        @jakarta.annotation.Nullable
+        public OffsetDateTime updatedAfter;
+        /**
          * Extracts the query parameters into a map for the URI template parsing.
          * @return a {@link Map<String, Object>}
          */
         @jakarta.annotation.Nonnull
         public Map<String, Object> toQueryParameters() {
             final Map<String, Object> allQueryParams = new HashMap();
+            allQueryParams.put("createdAfter", createdAfter);
             allQueryParams.put("page", page);
             allQueryParams.put("pageSize", pageSize);
+            allQueryParams.put("segmentId", segmentId);
+            allQueryParams.put("tag", tag);
+            allQueryParams.put("updatedAfter", updatedAfter);
             return allQueryParams;
         }
     }

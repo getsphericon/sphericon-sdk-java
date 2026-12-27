@@ -16,6 +16,7 @@ import com.microsoft.kiota.RequestInformation;
 import com.microsoft.kiota.RequestOption;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
+import java.time.OffsetDateTime;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -59,7 +60,7 @@ public class EventsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public EventsRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/events{?action,automationId,broadcastId,contactId,includeMachine,page,pageSize}", pathParameters);
+        super(requestAdapter, "{+baseurl}/events{?action,automationId,broadcastId,contactId,createdAfter,createdBefore,includeMachine,page,pageSize}", pathParameters);
     }
     /**
      * Instantiates a new {@link EventsRequestBuilder} and sets the default values.
@@ -67,7 +68,7 @@ public class EventsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public EventsRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/events{?action,automationId,broadcastId,contactId,includeMachine,page,pageSize}", rawUrl);
+        super(requestAdapter, "{+baseurl}/events{?action,automationId,broadcastId,contactId,createdAfter,createdBefore,includeMachine,page,pageSize}", rawUrl);
     }
     /**
      * List the Workspace&apos;s Events, the last recorded first: a customer&apos;s own and the System events,such as a message opened or a Contact created. A row says what happened, to which Contact andwhen; read the Event for its properties.
@@ -95,7 +96,7 @@ public class EventsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, EventPage::createFromDiscriminatorValue);
     }
     /**
-     * Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription. The consent a customer collectedis recorded only through `POST /confirmations`.
+     * Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.An Event names its person by `subjectId`, `email` or `phone`. It attaches to the Contact thatholds one of them and changes nothing on it. A live Event of a person the Workspace does notknow creates the Contact with the keys the Event carries; it fails when its only key is an emailaddress at a domain that cannot receive mail or a phone that is no international number. Events with `backfill: true` create noContact: those of an unknown person are recorded without one and are not linked later, so loadthe Contacts first, through `POST /contacts/batch`.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription, and it gets no marketing emailuntil a consent is recorded. Record the consent you collected through `POST /confirmations`, orwith the Contact in `POST /contacts/batch`.
      * @param body Request body for recording events
      * @return a {@link RecordEventsResult}
      * @throws ProblemDetails When receiving a 429 status code
@@ -106,7 +107,7 @@ public class EventsRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription. The consent a customer collectedis recorded only through `POST /confirmations`.
+     * Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.An Event names its person by `subjectId`, `email` or `phone`. It attaches to the Contact thatholds one of them and changes nothing on it. A live Event of a person the Workspace does notknow creates the Contact with the keys the Event carries; it fails when its only key is an emailaddress at a domain that cannot receive mail or a phone that is no international number. Events with `backfill: true` create noContact: those of an unknown person are recorded without one and are not linked later, so loadthe Contacts first, through `POST /contacts/batch`.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription, and it gets no marketing emailuntil a consent is recorded. Record the consent you collected through `POST /confirmations`, orwith the Contact in `POST /contacts/batch`.
      * @param body Request body for recording events
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RecordEventsResult}
@@ -143,7 +144,7 @@ public class EventsRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription. The consent a customer collectedis recorded only through `POST /confirmations`.
+     * Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.An Event names its person by `subjectId`, `email` or `phone`. It attaches to the Contact thatholds one of them and changes nothing on it. A live Event of a person the Workspace does notknow creates the Contact with the keys the Event carries; it fails when its only key is an emailaddress at a domain that cannot receive mail or a phone that is no international number. Events with `backfill: true` create noContact: those of an unknown person are recorded without one and are not linked later, so loadthe Contacts first, through `POST /contacts/batch`.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription, and it gets no marketing emailuntil a consent is recorded. Record the consent you collected through `POST /confirmations`, orwith the Contact in `POST /contacts/batch`.
      * @param body Request body for recording events
      * @return a {@link RequestInformation}
      */
@@ -152,7 +153,7 @@ public class EventsRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription. The consent a customer collectedis recorded only through `POST /confirmations`.
+     * Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.An Event names its person by `subjectId`, `email` or `phone`. It attaches to the Contact thatholds one of them and changes nothing on it. A live Event of a person the Workspace does notknow creates the Contact with the keys the Event carries; it fails when its only key is an emailaddress at a domain that cannot receive mail or a phone that is no international number. Events with `backfill: true` create noContact: those of an unknown person are recorded without one and are not linked later, so loadthe Contacts first, through `POST /contacts/batch`.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription, and it gets no marketing emailuntil a consent is recorded. Record the consent you collected through `POST /confirmations`, orwith the Contact in `POST /contacts/batch`.
      * @param body Request body for recording events
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
@@ -202,6 +203,16 @@ public class EventsRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nullable
         public String contactId;
         /**
+         * Only the Events recorded at or after this time (`createdAt`, not when they happened)
+         */
+        @jakarta.annotation.Nullable
+        public OffsetDateTime createdAfter;
+        /**
+         * Only the Events recorded strictly before this time (`createdAt`, not when they happened)
+         */
+        @jakarta.annotation.Nullable
+        public OffsetDateTime createdBefore;
+        /**
          * true lists the opens and clicks made by software too; the default leaves them out
          */
         @jakarta.annotation.Nullable
@@ -227,6 +238,8 @@ public class EventsRequestBuilder extends BaseRequestBuilder {
             allQueryParams.put("automationId", automationId);
             allQueryParams.put("broadcastId", broadcastId);
             allQueryParams.put("contactId", contactId);
+            allQueryParams.put("createdAfter", createdAfter);
+            allQueryParams.put("createdBefore", createdBefore);
             allQueryParams.put("includeMachine", includeMachine);
             allQueryParams.put("page", page);
             allQueryParams.put("pageSize", pageSize);

@@ -11,31 +11,31 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * A page of the messages of a Contact, newest first, with the exact totals of the Contact&apos;s messages (ADR 0342)
+ * A page of Messages, newest first, with the exact totals of the list (ADR 0342)
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public class ContactMessagePage implements AdditionalDataHolder, BackedModel, Parsable {
+public class MessagePage implements AdditionalDataHolder, BackedModel, Parsable {
     /**
      * Stores model information.
      */
     @jakarta.annotation.Nonnull
     protected BackingStore backingStore;
     /**
-     * Instantiates a new {@link ContactMessagePage} and sets the default values.
+     * Instantiates a new {@link MessagePage} and sets the default values.
      */
-    public ContactMessagePage() {
+    public MessagePage() {
         this.backingStore = BackingStoreFactorySingleton.instance.createBackingStore();
         this.setAdditionalData(new HashMap<>());
     }
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
-     * @return a {@link ContactMessagePage}
+     * @return a {@link MessagePage}
      */
     @jakarta.annotation.Nonnull
-    public static ContactMessagePage createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+    public static MessagePage createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
         Objects.requireNonNull(parseNode);
-        return new ContactMessagePage();
+        return new MessagePage();
     }
     /**
      * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

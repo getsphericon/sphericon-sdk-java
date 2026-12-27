@@ -62,7 +62,7 @@ public class EventInput implements BackedModel, Parsable {
         return this.backingStore.get("clientEventId");
     }
     /**
-     * Gets the email property value. Email address associated with the event
+     * Gets the email property value. Email address of the person
      * @return a {@link EmailAddress}
      */
     @jakarta.annotation.Nullable
@@ -82,7 +82,7 @@ public class EventInput implements BackedModel, Parsable {
         deserializerMap.put("occurredAt", (n) -> { this.setOccurredAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         deserializerMap.put("phone", (n) -> { this.setPhone(n.getObjectValue(EventInputPhone::createFromDiscriminatorValue)); });
         deserializerMap.put("properties", (n) -> { this.setProperties(n.getObjectValue(JsonObject::createFromDiscriminatorValue)); });
-        deserializerMap.put("subjectId", (n) -> { this.setSubjectId(n.getStringValue()); });
+        deserializerMap.put("subjectId", (n) -> { this.setSubjectId(n.getObjectValue(EventInputSubjectId::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
@@ -94,7 +94,7 @@ public class EventInput implements BackedModel, Parsable {
         return this.backingStore.get("occurredAt");
     }
     /**
-     * Gets the phone property value. Phone number associated with the event
+     * Gets the phone property value. Phone number of the person, in the international form: `+14155550100`
      * @return a {@link EventInputPhone}
      */
     @jakarta.annotation.Nullable
@@ -110,11 +110,11 @@ public class EventInput implements BackedModel, Parsable {
         return this.backingStore.get("properties");
     }
     /**
-     * Gets the subjectId property value. Canonical subject identifier
-     * @return a {@link String}
+     * Gets the subjectId property value. Your own id of the person. An Event names its Contact by `subjectId`, `email` or `phone`, atleast one of them; with several, the first that names a Contact wins, in that order
+     * @return a {@link EventInputSubjectId}
      */
     @jakarta.annotation.Nullable
-    public String getSubjectId() {
+    public EventInputSubjectId getSubjectId() {
         return this.backingStore.get("subjectId");
     }
     /**
@@ -129,7 +129,7 @@ public class EventInput implements BackedModel, Parsable {
         writer.writeObjectValue("occurredAt", this.getOccurredAt());
         writer.writeObjectValue("phone", this.getPhone());
         writer.writeObjectValue("properties", this.getProperties());
-        writer.writeStringValue("subjectId", this.getSubjectId());
+        writer.writeObjectValue("subjectId", this.getSubjectId());
     }
     /**
      * Sets the action property value. Customer Event action. System events and Instance activity actions are reserved.
@@ -154,7 +154,7 @@ public class EventInput implements BackedModel, Parsable {
         this.backingStore.set("clientEventId", value);
     }
     /**
-     * Sets the email property value. Email address associated with the event
+     * Sets the email property value. Email address of the person
      * @param value Value to set for the email property.
      */
     public void setEmail(@jakarta.annotation.Nullable final EmailAddress value) {
@@ -168,7 +168,7 @@ public class EventInput implements BackedModel, Parsable {
         this.backingStore.set("occurredAt", value);
     }
     /**
-     * Sets the phone property value. Phone number associated with the event
+     * Sets the phone property value. Phone number of the person, in the international form: `+14155550100`
      * @param value Value to set for the phone property.
      */
     public void setPhone(@jakarta.annotation.Nullable final EventInputPhone value) {
@@ -182,10 +182,10 @@ public class EventInput implements BackedModel, Parsable {
         this.backingStore.set("properties", value);
     }
     /**
-     * Sets the subjectId property value. Canonical subject identifier
+     * Sets the subjectId property value. Your own id of the person. An Event names its Contact by `subjectId`, `email` or `phone`, atleast one of them; with several, the first that names a Contact wins, in that order
      * @param value Value to set for the subjectId property.
      */
-    public void setSubjectId(@jakarta.annotation.Nullable final String value) {
+    public void setSubjectId(@jakarta.annotation.Nullable final EventInputSubjectId value) {
         this.backingStore.set("subjectId", value);
     }
     /**
@@ -281,6 +281,108 @@ public class EventInput implements BackedModel, Parsable {
          */
         public void setEventInputPhoneMember1(@jakarta.annotation.Nullable final EventInputPhoneMember1 value) {
             this.backingStore.set("eventInputPhoneMember1", value);
+        }
+        /**
+         * Sets the string property value. Composed type representation for type {@link String}
+         * @param value Value to set for the string property.
+         */
+        public void setString(@jakarta.annotation.Nullable final String value) {
+            this.backingStore.set("string", value);
+        }
+    }
+    /**
+     * Composed type wrapper for classes {@link EventInputSubjectIdMember1}, {@link String}
+     */
+    @jakarta.annotation.Generated("com.microsoft.kiota")
+    public static class EventInputSubjectId implements BackedModel, ComposedTypeWrapper, Parsable {
+        /**
+         * Stores model information.
+         */
+        @jakarta.annotation.Nonnull
+        protected BackingStore backingStore;
+        /**
+         * Instantiates a new {@link EventInputSubjectId} and sets the default values.
+         */
+        public EventInputSubjectId() {
+            this.backingStore = BackingStoreFactorySingleton.instance.createBackingStore();
+        }
+        /**
+         * Creates a new instance of the appropriate class based on discriminator value
+         * @param parseNode The parse node to use to read the discriminator value and create the object
+         * @return a {@link EventInputSubjectId}
+         */
+        @jakarta.annotation.Nonnull
+        public static EventInputSubjectId createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+            Objects.requireNonNull(parseNode);
+            final EventInputSubjectId result = new EventInputSubjectId();
+            if (parseNode.getStringValue() != null) {
+                result.setString(parseNode.getStringValue());
+            } else {
+                result.setEventInputSubjectIdMember1(new EventInputSubjectIdMember1());
+            }
+            return result;
+        }
+        /**
+         * Gets the backingStore property value. Stores model information.
+         * @return a {@link BackingStore}
+         */
+        @jakarta.annotation.Nonnull
+        public BackingStore getBackingStore() {
+            return this.backingStore;
+        }
+        /**
+         * Gets the EventInput_subjectIdMember1 property value. Composed type representation for type {@link EventInputSubjectIdMember1}
+         * @return a {@link EventInputSubjectIdMember1}
+         */
+        @jakarta.annotation.Nullable
+        public EventInputSubjectIdMember1 getEventInputSubjectIdMember1() {
+            return this.backingStore.get("eventInputSubjectIdMember1");
+        }
+        /**
+         * The deserialization information for the current model
+         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
+         */
+        @jakarta.annotation.Nonnull
+        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
+            if (this.getEventInputSubjectIdMember1() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getEventInputSubjectIdMember1());
+            }
+            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
+        }
+        /**
+         * Gets the string property value. Composed type representation for type {@link String}
+         * @return a {@link String}
+         */
+        @jakarta.annotation.Nullable
+        public String getString() {
+            return this.backingStore.get("string");
+        }
+        /**
+         * Serializes information the current object
+         * @param writer Serialization writer to use to serialize this model
+         */
+        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
+            Objects.requireNonNull(writer);
+            if (this.getString() != null) {
+                writer.writeStringValue(null, this.getString());
+            } else {
+                writer.writeObjectValue(null, this.getEventInputSubjectIdMember1());
+            }
+        }
+        /**
+         * Sets the backingStore property value. Stores model information.
+         * @param value Value to set for the backingStore property.
+         */
+        public void setBackingStore(@jakarta.annotation.Nonnull final BackingStore value) {
+            Objects.requireNonNull(value);
+            this.backingStore = value;
+        }
+        /**
+         * Sets the EventInput_subjectIdMember1 property value. Composed type representation for type {@link EventInputSubjectIdMember1}
+         * @param value Value to set for the EventInput_subjectIdMember1 property.
+         */
+        public void setEventInputSubjectIdMember1(@jakarta.annotation.Nullable final EventInputSubjectIdMember1 value) {
+            this.backingStore.set("eventInputSubjectIdMember1", value);
         }
         /**
          * Sets the string property value. Composed type representation for type {@link String}

@@ -1,6 +1,6 @@
 package com.getsphericon.generated.contacts.item.messages;
 
-import com.getsphericon.generated.models.ContactMessagePage;
+import com.getsphericon.generated.models.MessagePage;
 import com.getsphericon.generated.models.ProblemDetails;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.BaseRequestConfiguration;
@@ -38,28 +38,28 @@ public class MessagesRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * List the messages of a Contact, newest first: what was sent, and what was skipped or failed andwhy. A message exists once a send was decided for the Contact. One missing here was neverdecided: the Contact was not in the Broadcast&apos;s audience, or the send still waits.
-     * @return a {@link ContactMessagePage}
+     * @return a {@link MessagePage}
      * @throws ProblemDetails When receiving a 429 status code
      * @throws ProblemDetails When receiving a 4XX or 5XX status code
      */
     @jakarta.annotation.Nullable
-    public ContactMessagePage get() {
+    public MessagePage get() {
         return get(null);
     }
     /**
      * List the messages of a Contact, newest first: what was sent, and what was skipped or failed andwhy. A message exists once a send was decided for the Contact. One missing here was neverdecided: the Contact was not in the Broadcast&apos;s audience, or the send still waits.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return a {@link ContactMessagePage}
+     * @return a {@link MessagePage}
      * @throws ProblemDetails When receiving a 429 status code
      * @throws ProblemDetails When receiving a 4XX or 5XX status code
      */
     @jakarta.annotation.Nullable
-    public ContactMessagePage get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
+    public MessagePage get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = toGetRequestInformation(requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
         errorMapping.put("429", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("XXX", ProblemDetails::createFromDiscriminatorValue);
-        return this.requestAdapter.send(requestInfo, errorMapping, ContactMessagePage::createFromDiscriminatorValue);
+        return this.requestAdapter.send(requestInfo, errorMapping, MessagePage::createFromDiscriminatorValue);
     }
     /**
      * List the messages of a Contact, newest first: what was sent, and what was skipped or failed andwhy. A message exists once a send was decided for the Contact. One missing here was neverdecided: the Contact was not in the Broadcast&apos;s audience, or the send still waits.

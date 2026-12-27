@@ -103,7 +103,7 @@ public class UpsertContactInput implements BackedModel, Parsable {
         return this.backingStore.get("emailConsent");
     }
     /**
-     * Gets the engagementTracking property value. The Engagement tracking consent the contact&apos;s Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-consents` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone
+     * Gets the engagementTracking property value. The Engagement tracking consent the contact&apos;s Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-grants` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone
      * @return a {@link ContactEngagementTrackingInput}
      */
     @jakarta.annotation.Nullable
@@ -280,7 +280,7 @@ public class UpsertContactInput implements BackedModel, Parsable {
         this.backingStore.set("emailConsent", value);
     }
     /**
-     * Sets the engagementTracking property value. The Engagement tracking consent the contact&apos;s Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-consents` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone
+     * Sets the engagementTracking property value. The Engagement tracking consent the contact&apos;s Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-grants` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone
      * @param value Value to set for the engagementTracking property.
      */
     public void setEngagementTracking(@jakarta.annotation.Nullable final ContactEngagementTrackingInput value) {

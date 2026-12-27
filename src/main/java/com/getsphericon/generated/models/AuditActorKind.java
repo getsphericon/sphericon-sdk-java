@@ -4,7 +4,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * Who performed an audited change: the kinds of actor /site, /staff and /api share; the Staff consolespreads them and names one more
+ * Who performed an audited change: the kinds of actor /ui, /ui-staff and /api share; the Staff consolespreads them and names one more
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum AuditActorKind implements ValuedEnum {

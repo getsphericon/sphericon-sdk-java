@@ -89,7 +89,7 @@ public class SegmentUse implements AdditionalDataHolder, BackedModel, Parsable {
         return this.backingStore.get("id");
     }
     /**
-     * Gets the kind property value. What kind of use this is: a scheduled or sending `broadcast` or a published `onsiteForm` whose audience is in or outside the segment. No other kind is a use
+     * Gets the kind property value. What kind of use this is: a scheduled or sending `broadcast`, a published `onsiteForm` whose audience is in or outside the segment, or an `adAudience` that keeps its people at an ad platform. No other kind is a use
      * @return a {@link UsedByKind}
      */
     @jakarta.annotation.Nullable
@@ -97,7 +97,7 @@ public class SegmentUse implements AdditionalDataHolder, BackedModel, Parsable {
         return this.backingStore.get("kind");
     }
     /**
-     * Gets the name property value. The name of the broadcast or on-site form
+     * Gets the name property value. The name of the broadcast or on-site form; for an ad audience, the name of its connection
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -155,14 +155,14 @@ public class SegmentUse implements AdditionalDataHolder, BackedModel, Parsable {
         this.backingStore.set("id", value);
     }
     /**
-     * Sets the kind property value. What kind of use this is: a scheduled or sending `broadcast` or a published `onsiteForm` whose audience is in or outside the segment. No other kind is a use
+     * Sets the kind property value. What kind of use this is: a scheduled or sending `broadcast`, a published `onsiteForm` whose audience is in or outside the segment, or an `adAudience` that keeps its people at an ad platform. No other kind is a use
      * @param value Value to set for the kind property.
      */
     public void setKind(@jakarta.annotation.Nullable final UsedByKind value) {
         this.backingStore.set("kind", value);
     }
     /**
-     * Sets the name property value. The name of the broadcast or on-site form
+     * Sets the name property value. The name of the broadcast or on-site form; for an ad audience, the name of its connection
      * @param value Value to set for the name property.
      */
     public void setName(@jakarta.annotation.Nullable final String value) {

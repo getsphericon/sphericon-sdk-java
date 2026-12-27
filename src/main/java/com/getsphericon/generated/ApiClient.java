@@ -22,6 +22,7 @@ import com.getsphericon.generated.engagementtrackingrefusals.EngagementTrackingR
 import com.getsphericon.generated.enrollments.EnrollmentsRequestBuilder;
 import com.getsphericon.generated.events.EventsRequestBuilder;
 import com.getsphericon.generated.httpsteppreviews.HttpStepPreviewsRequestBuilder;
+import com.getsphericon.generated.images.ImagesRequestBuilder;
 import com.getsphericon.generated.initialtokens.InitialTokensRequestBuilder;
 import com.getsphericon.generated.integrations.IntegrationsRequestBuilder;
 import com.getsphericon.generated.me.MeRequestBuilder;
@@ -243,6 +244,14 @@ public class ApiClient extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public HttpStepPreviewsRequestBuilder httpStepPreviews() {
         return new HttpStepPreviewsRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The images property
+     * @return a {@link ImagesRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public ImagesRequestBuilder images() {
+        return new ImagesRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The initialTokens property

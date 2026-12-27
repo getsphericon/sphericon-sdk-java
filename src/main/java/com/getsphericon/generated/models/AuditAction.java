@@ -54,6 +54,7 @@ public enum AuditAction implements ValuedEnum {
     WorkspaceControl_group_change("workspace.control_group_change"),
     ContactImport("contact.import"),
     SegmentErasure("segment.erasure"),
+    ContactErasure("contact.erasure"),
     ContactExport("contact.export"),
     UnsubscribeLift("unsubscribe.lift"),
     Audit_logExport("audit_log.export"),
@@ -207,6 +208,7 @@ public enum AuditAction implements ValuedEnum {
             case "workspace.control_group_change": return WorkspaceControl_group_change;
             case "contact.import": return ContactImport;
             case "segment.erasure": return SegmentErasure;
+            case "contact.erasure": return ContactErasure;
             case "contact.export": return ContactExport;
             case "unsubscribe.lift": return UnsubscribeLift;
             case "audit_log.export": return Audit_logExport;
