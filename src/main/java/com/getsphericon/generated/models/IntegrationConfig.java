@@ -38,6 +38,14 @@ public class IntegrationConfig implements AdditionalDataHolder, BackedModel, Par
         return new IntegrationConfig();
     }
     /**
+     * Gets the accountCallback property value. The Callback setup of the Connection&apos;s own address, where the Provider also posts to it; absent elsewhere.
+     * @return a {@link AccountCallback}
+     */
+    @jakarta.annotation.Nullable
+    public AccountCallback getAccountCallback() {
+        return this.backingStore.get("accountCallback");
+    }
+    /**
      * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
      * @return a {@link Map<String, Object>}
      */
@@ -67,7 +75,7 @@ public class IntegrationConfig implements AdditionalDataHolder, BackedModel, Par
         return this.backingStore;
     }
     /**
-     * Gets the callbackSetup property value. How an SMS sender&apos;s callbacks reach the Integration&apos;s hook; absent for a sender of another Channel.
+     * Gets the callbackSetup property value. How an SMS or a WhatsApp sender&apos;s callbacks reach the Integration&apos;s hook; absent for a sender ofanother Channel.
      * @return a {@link CallbackSetup}
      */
     @jakarta.annotation.Nullable
@@ -96,7 +104,8 @@ public class IntegrationConfig implements AdditionalDataHolder, BackedModel, Par
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
+        deserializerMap.put("accountCallback", (n) -> { this.setAccountCallback(n.getObjectValue(AccountCallback::createFromDiscriminatorValue)); });
         deserializerMap.put("address", (n) -> { this.setAddress(n.getStringValue()); });
         deserializerMap.put("callbackSetup", (n) -> { this.setCallbackSetup(n.getEnumValue(CallbackSetup::forValue)); });
         deserializerMap.put("channel", (n) -> { this.setChannel(n.getEnumValue(IntegrationChannel::forValue)); });
@@ -104,6 +113,7 @@ public class IntegrationConfig implements AdditionalDataHolder, BackedModel, Par
         deserializerMap.put("kind", (n) -> { this.setKind(n.getEnumValue(IntegrationConfigKind::forValue)); });
         deserializerMap.put("providerId", (n) -> { this.setProviderId(n.getStringValue()); });
         deserializerMap.put("values", (n) -> { this.setValues(n.getObjectValue(SenderValues::createFromDiscriminatorValue)); });
+        deserializerMap.put("verifyToken", (n) -> { this.setVerifyToken(n.getStringValue()); });
         return deserializerMap;
     }
     /**
@@ -131,11 +141,20 @@ public class IntegrationConfig implements AdditionalDataHolder, BackedModel, Par
         return this.backingStore.get("values");
     }
     /**
+     * Gets the verifyToken property value. The token to paste into the Provider beside `hookUrl`, where the Provider asks for one; presentonly while `callbackSetup` is `manual`.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getVerifyToken() {
+        return this.backingStore.get("verifyToken");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeObjectValue("accountCallback", this.getAccountCallback());
         writer.writeStringValue("address", this.getAddress());
         writer.writeEnumValue("callbackSetup", this.getCallbackSetup());
         writer.writeEnumValue("channel", this.getChannel());
@@ -143,7 +162,15 @@ public class IntegrationConfig implements AdditionalDataHolder, BackedModel, Par
         writer.writeEnumValue("kind", this.getKind());
         writer.writeStringValue("providerId", this.getProviderId());
         writer.writeObjectValue("values", this.getValues());
+        writer.writeStringValue("verifyToken", this.getVerifyToken());
         writer.writeAdditionalData(this.getAdditionalData());
+    }
+    /**
+     * Sets the accountCallback property value. The Callback setup of the Connection&apos;s own address, where the Provider also posts to it; absent elsewhere.
+     * @param value Value to set for the accountCallback property.
+     */
+    public void setAccountCallback(@jakarta.annotation.Nullable final AccountCallback value) {
+        this.backingStore.set("accountCallback", value);
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -168,7 +195,7 @@ public class IntegrationConfig implements AdditionalDataHolder, BackedModel, Par
         this.backingStore = value;
     }
     /**
-     * Sets the callbackSetup property value. How an SMS sender&apos;s callbacks reach the Integration&apos;s hook; absent for a sender of another Channel.
+     * Sets the callbackSetup property value. How an SMS or a WhatsApp sender&apos;s callbacks reach the Integration&apos;s hook; absent for a sender ofanother Channel.
      * @param value Value to set for the callbackSetup property.
      */
     public void setCallbackSetup(@jakarta.annotation.Nullable final CallbackSetup value) {
@@ -208,5 +235,12 @@ public class IntegrationConfig implements AdditionalDataHolder, BackedModel, Par
      */
     public void setValues(@jakarta.annotation.Nullable final SenderValues value) {
         this.backingStore.set("values", value);
+    }
+    /**
+     * Sets the verifyToken property value. The token to paste into the Provider beside `hookUrl`, where the Provider asks for one; presentonly while `callbackSetup` is `manual`.
+     * @param value Value to set for the verifyToken property.
+     */
+    public void setVerifyToken(@jakarta.annotation.Nullable final String value) {
+        this.backingStore.set("verifyToken", value);
     }
 }

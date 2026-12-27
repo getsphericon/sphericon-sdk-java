@@ -30,6 +30,12 @@ public enum AutomationGoalAction implements ValuedEnum {
     SmsReceived("sms.received"),
     SmsConfirmed("sms.confirmed"),
     SmsUnsubscribed("sms.unsubscribed"),
+    WhatsappReceived("whatsapp.received"),
+    WhatsappConfirmed("whatsapp.confirmed"),
+    WhatsappUnsubscribed("whatsapp.unsubscribed"),
+    WhatsappNumber_changed("whatsapp.number_changed"),
+    WhatsappEngagement_tracking_granted("whatsapp.engagement_tracking_granted"),
+    WhatsappEngagement_tracking_denied("whatsapp.engagement_tracking_denied"),
     EmailEngagement_tracking_granted("email.engagement_tracking_granted"),
     EmailEngagement_tracking_denied("email.engagement_tracking_denied"),
     SmsEngagement_tracking_granted("sms.engagement_tracking_granted"),
@@ -68,6 +74,12 @@ public enum AutomationGoalAction implements ValuedEnum {
             case "sms.received": return SmsReceived;
             case "sms.confirmed": return SmsConfirmed;
             case "sms.unsubscribed": return SmsUnsubscribed;
+            case "whatsapp.received": return WhatsappReceived;
+            case "whatsapp.confirmed": return WhatsappConfirmed;
+            case "whatsapp.unsubscribed": return WhatsappUnsubscribed;
+            case "whatsapp.number_changed": return WhatsappNumber_changed;
+            case "whatsapp.engagement_tracking_granted": return WhatsappEngagement_tracking_granted;
+            case "whatsapp.engagement_tracking_denied": return WhatsappEngagement_tracking_denied;
             case "email.engagement_tracking_granted": return EmailEngagement_tracking_granted;
             case "email.engagement_tracking_denied": return EmailEngagement_tracking_denied;
             case "sms.engagement_tracking_granted": return SmsEngagement_tracking_granted;

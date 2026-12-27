@@ -10,7 +10,8 @@ import java.util.Objects;
 public enum ConsentChannel implements ValuedEnum {
     Email("email"),
     Telegram("telegram"),
-    Sms("sms");
+    Sms("sms"),
+    Whatsapp("whatsapp");
     public final String value;
     ConsentChannel(final String value) {
         this.value = value;
@@ -24,6 +25,7 @@ public enum ConsentChannel implements ValuedEnum {
             case "email": return Email;
             case "telegram": return Telegram;
             case "sms": return Sms;
+            case "whatsapp": return Whatsapp;
             default: return null;
         }
     }

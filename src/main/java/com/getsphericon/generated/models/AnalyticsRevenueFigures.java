@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * The revenue of the Orders the Workspace sent, over some Report days, in the minor unit of theReporting currency (cents for USD). Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
+ * The revenue of the Orders the Workspace sent, over some Report days, in the Reportingcurrency. Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class AnalyticsRevenueFigures implements AdditionalDataHolder, BackedModel, Parsable {
@@ -60,10 +60,10 @@ public class AnalyticsRevenueFigures implements AdditionalDataHolder, BackedMode
     }
     /**
      * Gets the attributedRevenue property value. The part of `revenue` from Orders credited to a click of a Broadcast&apos;s or an Automation&apos;s message
-     * @return a {@link Long}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public Long getAttributedRevenue() {
+    public String getAttributedRevenue() {
         return this.backingStore.get("attributedRevenue");
     }
     /**
@@ -82,10 +82,10 @@ public class AnalyticsRevenueFigures implements AdditionalDataHolder, BackedMode
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
         deserializerMap.put("attributedOrders", (n) -> { this.setAttributedOrders(n.getIntegerValue()); });
-        deserializerMap.put("attributedRevenue", (n) -> { this.setAttributedRevenue(n.getLongValue()); });
+        deserializerMap.put("attributedRevenue", (n) -> { this.setAttributedRevenue(n.getStringValue()); });
         deserializerMap.put("from", (n) -> { this.setFrom(n.getStringValue()); });
         deserializerMap.put("orders", (n) -> { this.setOrders(n.getIntegerValue()); });
-        deserializerMap.put("revenue", (n) -> { this.setRevenue(n.getLongValue()); });
+        deserializerMap.put("revenue", (n) -> { this.setRevenue(n.getStringValue()); });
         deserializerMap.put("to", (n) -> { this.setTo(n.getStringValue()); });
         return deserializerMap;
     }
@@ -107,10 +107,10 @@ public class AnalyticsRevenueFigures implements AdditionalDataHolder, BackedMode
     }
     /**
      * Gets the revenue property value. Net revenue of every Order, whether or not a message led to it
-     * @return a {@link Long}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public Long getRevenue() {
+    public String getRevenue() {
         return this.backingStore.get("revenue");
     }
     /**
@@ -128,10 +128,10 @@ public class AnalyticsRevenueFigures implements AdditionalDataHolder, BackedMode
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeIntegerValue("attributedOrders", this.getAttributedOrders());
-        writer.writeLongValue("attributedRevenue", this.getAttributedRevenue());
+        writer.writeStringValue("attributedRevenue", this.getAttributedRevenue());
         writer.writeStringValue("from", this.getFrom());
         writer.writeIntegerValue("orders", this.getOrders());
-        writer.writeLongValue("revenue", this.getRevenue());
+        writer.writeStringValue("revenue", this.getRevenue());
         writer.writeStringValue("to", this.getTo());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -153,7 +153,7 @@ public class AnalyticsRevenueFigures implements AdditionalDataHolder, BackedMode
      * Sets the attributedRevenue property value. The part of `revenue` from Orders credited to a click of a Broadcast&apos;s or an Automation&apos;s message
      * @param value Value to set for the attributedRevenue property.
      */
-    public void setAttributedRevenue(@jakarta.annotation.Nullable final Long value) {
+    public void setAttributedRevenue(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("attributedRevenue", value);
     }
     /**
@@ -182,7 +182,7 @@ public class AnalyticsRevenueFigures implements AdditionalDataHolder, BackedMode
      * Sets the revenue property value. Net revenue of every Order, whether or not a message led to it
      * @param value Value to set for the revenue property.
      */
-    public void setRevenue(@jakarta.annotation.Nullable final Long value) {
+    public void setRevenue(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("revenue", value);
     }
     /**

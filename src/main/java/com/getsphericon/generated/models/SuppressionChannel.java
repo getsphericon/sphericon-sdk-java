@@ -10,7 +10,8 @@ import java.util.Objects;
 public enum SuppressionChannel implements ValuedEnum {
     Email("email"),
     Telegram("telegram"),
-    Sms("sms");
+    Sms("sms"),
+    Whatsapp("whatsapp");
     public final String value;
     SuppressionChannel(final String value) {
         this.value = value;
@@ -24,6 +25,7 @@ public enum SuppressionChannel implements ValuedEnum {
             case "email": return Email;
             case "telegram": return Telegram;
             case "sms": return Sms;
+            case "whatsapp": return Whatsapp;
             default: return null;
         }
     }

@@ -76,14 +76,6 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("channel");
     }
     /**
-     * Gets the content property value. What the broadcast says, in the shape of its Channel
-     * @return a {@link SmsBroadcastContent}
-     */
-    @jakarta.annotation.Nullable
-    public SmsBroadcastContent getContent() {
-        return this.backingStore.get("content");
-    }
-    /**
      * Gets the createdAt property value. Creation timestamp
      * @return a {@link OffsetDateTime}
      */
@@ -108,7 +100,6 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(15);
         deserializerMap.put("archivedAt", (n) -> { this.setArchivedAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         deserializerMap.put("channel", (n) -> { this.setChannel(n.getEnumValue(SmsBroadcastResourceChannel::forValue)); });
-        deserializerMap.put("content", (n) -> { this.setContent(n.getObjectValue(SmsBroadcastContent::createFromDiscriminatorValue)); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("failedAt", (n) -> { this.setFailedAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
@@ -121,6 +112,7 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
         deserializerMap.put("sentAt", (n) -> { this.setSentAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         deserializerMap.put("topicId", (n) -> { this.setTopicId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("variants", (n) -> { this.setVariants(n.getCollectionOfObjectValues(SmsBroadcastVariant::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
@@ -204,6 +196,14 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("updatedAt");
     }
     /**
+     * Gets the variants property value. What the broadcast says: its Variants, each in the shape of its Channel (ADR 0152). One for now.
+     * @return a {@link java.util.List<SmsBroadcastVariant>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<SmsBroadcastVariant> getVariants() {
+        return this.backingStore.get("variants");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -211,7 +211,6 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
         Objects.requireNonNull(writer);
         writer.writeObjectValue("archivedAt", this.getArchivedAt());
         writer.writeEnumValue("channel", this.getChannel());
-        writer.writeObjectValue("content", this.getContent());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeObjectValue("failedAt", this.getFailedAt());
         writer.writeStringValue("id", this.getId());
@@ -224,6 +223,7 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
         writer.writeObjectValue("sentAt", this.getSentAt());
         writer.writeObjectValue("topicId", this.getTopicId());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
+        writer.writeCollectionOfObjectValues("variants", this.getVariants());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -254,13 +254,6 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
      */
     public void setChannel(@jakarta.annotation.Nullable final SmsBroadcastResourceChannel value) {
         this.backingStore.set("channel", value);
-    }
-    /**
-     * Sets the content property value. What the broadcast says, in the shape of its Channel
-     * @param value Value to set for the content property.
-     */
-    public void setContent(@jakarta.annotation.Nullable final SmsBroadcastContent value) {
-        this.backingStore.set("content", value);
     }
     /**
      * Sets the createdAt property value. Creation timestamp
@@ -345,5 +338,12 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("updatedAt", value);
+    }
+    /**
+     * Sets the variants property value. What the broadcast says: its Variants, each in the shape of its Channel (ADR 0152). One for now.
+     * @param value Value to set for the variants property.
+     */
+    public void setVariants(@jakarta.annotation.Nullable final java.util.List<SmsBroadcastVariant> value) {
+        this.backingStore.set("variants", value);
     }
 }

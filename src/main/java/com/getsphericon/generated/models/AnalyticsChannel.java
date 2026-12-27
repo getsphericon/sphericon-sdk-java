@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Composed type wrapper for classes {@link AnalyticsEmailRow}, {@link AnalyticsSmsRow}, {@link AnalyticsTelegramRow}
+ * Composed type wrapper for classes {@link AnalyticsEmailRow}, {@link AnalyticsSmsRow}, {@link AnalyticsTelegramRow}, {@link AnalyticsWhatsAppRow}
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class AnalyticsChannel implements BackedModel, ComposedTypeWrapper, Parsable {
@@ -44,6 +44,8 @@ public class AnalyticsChannel implements BackedModel, ComposedTypeWrapper, Parsa
                 result.setAnalyticsSmsRow(new AnalyticsSmsRow());
             } else if ("telegram".equalsIgnoreCase(mappingValue)) {
                 result.setAnalyticsTelegramRow(new AnalyticsTelegramRow());
+            } else if ("whatsapp".equalsIgnoreCase(mappingValue)) {
+                result.setAnalyticsWhatsAppRow(new AnalyticsWhatsAppRow());
             }
         }
         return result;
@@ -73,6 +75,14 @@ public class AnalyticsChannel implements BackedModel, ComposedTypeWrapper, Parsa
         return this.backingStore.get("analyticsTelegramRow");
     }
     /**
+     * Gets the AnalyticsWhatsAppRow property value. Composed type representation for type {@link AnalyticsWhatsAppRow}
+     * @return a {@link AnalyticsWhatsAppRow}
+     */
+    @jakarta.annotation.Nullable
+    public AnalyticsWhatsAppRow getAnalyticsWhatsAppRow() {
+        return this.backingStore.get("analyticsWhatsAppRow");
+    }
+    /**
      * Gets the backingStore property value. Stores model information.
      * @return a {@link BackingStore}
      */
@@ -92,6 +102,8 @@ public class AnalyticsChannel implements BackedModel, ComposedTypeWrapper, Parsa
             return this.getAnalyticsSmsRow().getFieldDeserializers();
         } else if (this.getAnalyticsTelegramRow() != null) {
             return this.getAnalyticsTelegramRow().getFieldDeserializers();
+        } else if (this.getAnalyticsWhatsAppRow() != null) {
+            return this.getAnalyticsWhatsAppRow().getFieldDeserializers();
         }
         return new HashMap<String, java.util.function.Consumer<ParseNode>>();
     }
@@ -107,6 +119,8 @@ public class AnalyticsChannel implements BackedModel, ComposedTypeWrapper, Parsa
             writer.writeObjectValue(null, this.getAnalyticsSmsRow());
         } else if (this.getAnalyticsTelegramRow() != null) {
             writer.writeObjectValue(null, this.getAnalyticsTelegramRow());
+        } else if (this.getAnalyticsWhatsAppRow() != null) {
+            writer.writeObjectValue(null, this.getAnalyticsWhatsAppRow());
         }
     }
     /**
@@ -129,6 +143,13 @@ public class AnalyticsChannel implements BackedModel, ComposedTypeWrapper, Parsa
      */
     public void setAnalyticsTelegramRow(@jakarta.annotation.Nullable final AnalyticsTelegramRow value) {
         this.backingStore.set("analyticsTelegramRow", value);
+    }
+    /**
+     * Sets the AnalyticsWhatsAppRow property value. Composed type representation for type {@link AnalyticsWhatsAppRow}
+     * @param value Value to set for the AnalyticsWhatsAppRow property.
+     */
+    public void setAnalyticsWhatsAppRow(@jakarta.annotation.Nullable final AnalyticsWhatsAppRow value) {
+        this.backingStore.set("analyticsWhatsAppRow", value);
     }
     /**
      * Sets the backingStore property value. Stores model information.

@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * The data of `email.engagement_tracking_granted`, `email.engagement_tracking_denied` and their `sms.` and `telegram.` siblings
+ * The data of `email.engagement_tracking_granted`, `email.engagement_tracking_denied` and their `sms.`, `telegram.` and `whatsapp.` siblings
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class EngagementTrackingWebhookData implements AdditionalDataHolder, BackedModel, Parsable {

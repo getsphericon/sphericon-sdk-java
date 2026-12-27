@@ -9,8 +9,9 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum EngagementTrackingChannel implements ValuedEnum {
     Email("email"),
+    Telegram("telegram"),
     Sms("sms"),
-    Telegram("telegram");
+    Whatsapp("whatsapp");
     public final String value;
     EngagementTrackingChannel(final String value) {
         this.value = value;
@@ -22,8 +23,9 @@ public enum EngagementTrackingChannel implements ValuedEnum {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
             case "email": return Email;
-            case "sms": return Sms;
             case "telegram": return Telegram;
+            case "sms": return Sms;
+            case "whatsapp": return Whatsapp;
             default: return null;
         }
     }

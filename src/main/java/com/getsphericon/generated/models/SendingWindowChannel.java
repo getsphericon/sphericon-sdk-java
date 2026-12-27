@@ -4,11 +4,12 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * A Channel a Sending window holds (ADR 0134): only SMS, since email and Telegram go out at anyhour
+ * A Channel a Sending window holds (ADR 0134): SMS and WhatsApp, since email and Telegram go out atany hour
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum SendingWindowChannel implements ValuedEnum {
-    Sms("sms");
+    Sms("sms"),
+    Whatsapp("whatsapp");
     public final String value;
     SendingWindowChannel(final String value) {
         this.value = value;
@@ -20,6 +21,7 @@ public enum SendingWindowChannel implements ValuedEnum {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
             case "sms": return Sms;
+            case "whatsapp": return Whatsapp;
             default: return null;
         }
     }

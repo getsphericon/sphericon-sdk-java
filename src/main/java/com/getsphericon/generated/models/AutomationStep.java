@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Composed type wrapper for classes {@link ApplyTagStep}, {@link BranchStep}, {@link EmailStep}, {@link EndStep}, {@link EnrollStep}, {@link HttpStep}, {@link NotifyStep}, {@link RecordOptOutStep}, {@link RemoveTagStep}, {@link SetFieldStep}, {@link SmsStep}, {@link SplitStep}, {@link TelegramStep}, {@link WaitForEventStep}, {@link WaitStep}, {@link WaitUntilStep}
+ * Composed type wrapper for classes {@link ApplyTagStep}, {@link BranchStep}, {@link EmailStep}, {@link EndStep}, {@link EnrollStep}, {@link HttpStep}, {@link NotifyStep}, {@link RecordOptOutStep}, {@link RemoveTagStep}, {@link SetFieldStep}, {@link SmsStep}, {@link SplitStep}, {@link TelegramStep}, {@link WaitForEventStep}, {@link WaitStep}, {@link WaitUntilStep}, {@link WhatsAppStep}
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class AutomationStep implements BackedModel, ComposedTypeWrapper, Parsable {
@@ -70,6 +70,8 @@ public class AutomationStep implements BackedModel, ComposedTypeWrapper, Parsabl
                 result.setWaitStep(new WaitStep());
             } else if ("wait_until".equalsIgnoreCase(mappingValue)) {
                 result.setWaitUntilStep(new WaitUntilStep());
+            } else if ("whatsapp".equalsIgnoreCase(mappingValue)) {
+                result.setWhatsAppStep(new WhatsAppStep());
             }
         }
         return result;
@@ -160,6 +162,8 @@ public class AutomationStep implements BackedModel, ComposedTypeWrapper, Parsabl
             return this.getWaitStep().getFieldDeserializers();
         } else if (this.getWaitUntilStep() != null) {
             return this.getWaitUntilStep().getFieldDeserializers();
+        } else if (this.getWhatsAppStep() != null) {
+            return this.getWhatsAppStep().getFieldDeserializers();
         }
         return new HashMap<String, java.util.function.Consumer<ParseNode>>();
     }
@@ -252,6 +256,14 @@ public class AutomationStep implements BackedModel, ComposedTypeWrapper, Parsabl
         return this.backingStore.get("waitUntilStep");
     }
     /**
+     * Gets the WhatsAppStep property value. Composed type representation for type {@link WhatsAppStep}
+     * @return a {@link WhatsAppStep}
+     */
+    @jakarta.annotation.Nullable
+    public WhatsAppStep getWhatsAppStep() {
+        return this.backingStore.get("whatsAppStep");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -289,6 +301,8 @@ public class AutomationStep implements BackedModel, ComposedTypeWrapper, Parsabl
             writer.writeObjectValue(null, this.getWaitStep());
         } else if (this.getWaitUntilStep() != null) {
             writer.writeObjectValue(null, this.getWaitUntilStep());
+        } else if (this.getWhatsAppStep() != null) {
+            writer.writeObjectValue(null, this.getWhatsAppStep());
         }
     }
     /**
@@ -410,5 +424,12 @@ public class AutomationStep implements BackedModel, ComposedTypeWrapper, Parsabl
      */
     public void setWaitUntilStep(@jakarta.annotation.Nullable final WaitUntilStep value) {
         this.backingStore.set("waitUntilStep", value);
+    }
+    /**
+     * Sets the WhatsAppStep property value. Composed type representation for type {@link WhatsAppStep}
+     * @param value Value to set for the WhatsAppStep property.
+     */
+    public void setWhatsAppStep(@jakarta.annotation.Nullable final WhatsAppStep value) {
+        this.backingStore.set("whatsAppStep", value);
     }
 }

@@ -12,6 +12,7 @@ public enum AttentionKind implements ValuedEnum {
     SendingDomainEnvelopeBroken("sendingDomainEnvelopeBroken"),
     ConnectionProviderStopped("connectionProviderStopped"),
     ConnectionProviderRefused("connectionProviderRefused"),
+    IntegrationProviderRefused("integrationProviderRefused"),
     ConnectionSettingsUnusable("connectionSettingsUnusable"),
     ConnectionImportStreamNotOffered("connectionImportStreamNotOffered"),
     ConnectionTopicNotOffered("connectionTopicNotOffered"),
@@ -29,6 +30,7 @@ public enum AttentionKind implements ValuedEnum {
     SendingDomainNotBulkReady("sendingDomainNotBulkReady"),
     IntegrationNoInboundAdapter("integrationNoInboundAdapter"),
     IntegrationSilentIngestHook("integrationSilentIngestHook"),
+    IntegrationNumberlessMessages("integrationNumberlessMessages"),
     PostalAddressMissing("postalAddressMissing"),
     ConsentStatementMissing("consentStatementMissing"),
     NotifyCapReached("notifyCapReached"),
@@ -49,6 +51,7 @@ public enum AttentionKind implements ValuedEnum {
             case "sendingDomainEnvelopeBroken": return SendingDomainEnvelopeBroken;
             case "connectionProviderStopped": return ConnectionProviderStopped;
             case "connectionProviderRefused": return ConnectionProviderRefused;
+            case "integrationProviderRefused": return IntegrationProviderRefused;
             case "connectionSettingsUnusable": return ConnectionSettingsUnusable;
             case "connectionImportStreamNotOffered": return ConnectionImportStreamNotOffered;
             case "connectionTopicNotOffered": return ConnectionTopicNotOffered;
@@ -66,6 +69,7 @@ public enum AttentionKind implements ValuedEnum {
             case "sendingDomainNotBulkReady": return SendingDomainNotBulkReady;
             case "integrationNoInboundAdapter": return IntegrationNoInboundAdapter;
             case "integrationSilentIngestHook": return IntegrationSilentIngestHook;
+            case "integrationNumberlessMessages": return IntegrationNumberlessMessages;
             case "postalAddressMissing": return PostalAddressMissing;
             case "consentStatementMissing": return ConsentStatementMissing;
             case "notifyCapReached": return NotifyCapReached;

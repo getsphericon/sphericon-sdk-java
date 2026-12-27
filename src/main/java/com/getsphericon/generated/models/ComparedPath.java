@@ -97,7 +97,7 @@ public class ComparedPath implements AdditionalDataHolder, BackedModel, Parsable
         return this.backingStore.get("successes");
     }
     /**
-     * Gets the value property value. The figure&apos;s value over the samples: a rate in [0,1], or revenue per message in the minor unit of the Reporting currency
+     * Gets the value property value. The figure&apos;s value over the samples: a rate in [0,1], or revenue per message in the main unit of the Reporting currency (dollars for USD)
      * @return a {@link Double}
      */
     @jakarta.annotation.Nullable
@@ -153,7 +153,7 @@ public class ComparedPath implements AdditionalDataHolder, BackedModel, Parsable
         this.backingStore.set("successes", value);
     }
     /**
-     * Sets the value property value. The figure&apos;s value over the samples: a rate in [0,1], or revenue per message in the minor unit of the Reporting currency
+     * Sets the value property value. The figure&apos;s value over the samples: a rate in [0,1], or revenue per message in the main unit of the Reporting currency (dollars for USD)
      * @param value Value to set for the value property.
      */
     public void setValue(@jakarta.annotation.Nullable final Double value) {

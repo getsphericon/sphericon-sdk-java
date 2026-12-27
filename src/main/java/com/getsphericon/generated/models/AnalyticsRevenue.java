@@ -59,7 +59,7 @@ public class AnalyticsRevenue implements AdditionalDataHolder, BackedModel, Pars
         return this.backingStore;
     }
     /**
-     * Gets the current property value. The revenue of the Orders the Workspace sent, over some Report days, in the minor unit of theReporting currency (cents for USD). Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
+     * Gets the current property value. The revenue of the Orders the Workspace sent, over some Report days, in the Reportingcurrency. Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
      * @return a {@link AnalyticsRevenueFigures}
      */
     @jakarta.annotation.Nullable
@@ -80,7 +80,7 @@ public class AnalyticsRevenue implements AdditionalDataHolder, BackedModel, Pars
         return deserializerMap;
     }
     /**
-     * Gets the previous property value. The revenue of the Orders the Workspace sent, over some Report days, in the minor unit of theReporting currency (cents for USD). Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
+     * Gets the previous property value. The revenue of the Orders the Workspace sent, over some Report days, in the Reportingcurrency. Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
      * @return a {@link AnalyticsRevenueFigures}
      */
     @jakarta.annotation.Nullable
@@ -131,14 +131,14 @@ public class AnalyticsRevenue implements AdditionalDataHolder, BackedModel, Pars
         this.backingStore = value;
     }
     /**
-     * Sets the current property value. The revenue of the Orders the Workspace sent, over some Report days, in the minor unit of theReporting currency (cents for USD). Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
+     * Sets the current property value. The revenue of the Orders the Workspace sent, over some Report days, in the Reportingcurrency. Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
      * @param value Value to set for the current property.
      */
     public void setCurrent(@jakarta.annotation.Nullable final AnalyticsRevenueFigures value) {
         this.backingStore.set("current", value);
     }
     /**
-     * Sets the previous property value. The revenue of the Orders the Workspace sent, over some Report days, in the minor unit of theReporting currency (cents for USD). Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
+     * Sets the previous property value. The revenue of the Orders the Workspace sent, over some Report days, in the Reportingcurrency. Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
      * @param value Value to set for the previous property.
      */
     public void setPrevious(@jakarta.annotation.Nullable final AnalyticsRevenueFigures value) {

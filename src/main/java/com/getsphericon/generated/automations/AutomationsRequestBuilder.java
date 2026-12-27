@@ -169,12 +169,12 @@ public class AutomationsRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nullable
         public Boolean archived;
         /**
-         * The number of the page, from 1: 1 when absent. A page past the last one is empty
+         * From 1; a page past the last one is empty
          */
         @jakarta.annotation.Nullable
         public Integer page;
         /**
-         * Most items on the page: 25 when absent, at most 100; a larger size is refused
+         * Most items on the page
          */
         @jakarta.annotation.Nullable
         public Integer pageSize;

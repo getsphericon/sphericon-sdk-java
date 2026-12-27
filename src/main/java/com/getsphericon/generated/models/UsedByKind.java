@@ -15,7 +15,8 @@ public enum UsedByKind implements ValuedEnum {
     Rule("rule"),
     Enrollment("enrollment"),
     OnsiteForm("onsiteForm"),
-    AdAudience("adAudience");
+    AdAudience("adAudience"),
+    WorkspaceResult("workspaceResult");
     public final String value;
     UsedByKind(final String value) {
         this.value = value;
@@ -34,6 +35,7 @@ public enum UsedByKind implements ValuedEnum {
             case "enrollment": return Enrollment;
             case "onsiteForm": return OnsiteForm;
             case "adAudience": return AdAudience;
+            case "workspaceResult": return WorkspaceResult;
             default: return null;
         }
     }

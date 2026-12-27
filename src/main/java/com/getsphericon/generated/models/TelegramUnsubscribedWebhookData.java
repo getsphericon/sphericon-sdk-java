@@ -104,7 +104,7 @@ public class TelegramUnsubscribedWebhookData implements AdditionalDataHolder, Ba
         deserializerMap.put("contactId", (n) -> { this.setContactId(n.getStringValue()); });
         deserializerMap.put("email", (n) -> { this.setEmail(n.getObjectValue(TelegramUnsubscribedWebhookDataEmail::createFromDiscriminatorValue)); });
         deserializerMap.put("integrationId", (n) -> { this.setIntegrationId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
-        deserializerMap.put("scope", (n) -> { this.setScope(n.getObjectValue(TelegramOptOutWebhookScope::createFromDiscriminatorValue)); });
+        deserializerMap.put("scope", (n) -> { this.setScope(n.getObjectValue(OptOutWebhookScope::createFromDiscriminatorValue)); });
         deserializerMap.put("via", (n) -> { this.setVia(n.getEnumValue(OptOutVia::forValue)); });
         return deserializerMap;
     }
@@ -118,10 +118,10 @@ public class TelegramUnsubscribedWebhookData implements AdditionalDataHolder, Ba
     }
     /**
      * Gets the scope property value. The Sending source the Telegram user left. Chat and provider stops cover everything.
-     * @return a {@link TelegramOptOutWebhookScope}
+     * @return a {@link OptOutWebhookScope}
      */
     @jakarta.annotation.Nullable
-    public TelegramOptOutWebhookScope getScope() {
+    public OptOutWebhookScope getScope() {
         return this.backingStore.get("scope");
     }
     /**
@@ -201,7 +201,7 @@ public class TelegramUnsubscribedWebhookData implements AdditionalDataHolder, Ba
      * Sets the scope property value. The Sending source the Telegram user left. Chat and provider stops cover everything.
      * @param value Value to set for the scope property.
      */
-    public void setScope(@jakarta.annotation.Nullable final TelegramOptOutWebhookScope value) {
+    public void setScope(@jakarta.annotation.Nullable final OptOutWebhookScope value) {
         this.backingStore.set("scope", value);
     }
     /**

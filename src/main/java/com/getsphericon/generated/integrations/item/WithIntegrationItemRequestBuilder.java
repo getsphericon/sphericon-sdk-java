@@ -1,6 +1,8 @@
 package com.getsphericon.generated.integrations.item;
 
 import com.getsphericon.generated.integrations.item.keyrotations.KeyRotationsRequestBuilder;
+import com.getsphericon.generated.integrations.item.whatsapptemplates.WhatsappTemplatesRequestBuilder;
+import com.getsphericon.generated.integrations.item.whatsapptestsend.WhatsappTestSendRequestBuilder;
 import com.getsphericon.generated.models.IntegrationResource;
 import com.getsphericon.generated.models.ProblemDetails;
 import com.getsphericon.generated.models.UpdateIntegrationInput;
@@ -28,6 +30,22 @@ public class WithIntegrationItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public KeyRotationsRequestBuilder keyRotations() {
         return new KeyRotationsRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The whatsappTemplates property
+     * @return a {@link WhatsappTemplatesRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public WhatsappTemplatesRequestBuilder whatsappTemplates() {
+        return new WhatsappTemplatesRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The whatsappTestSend property
+     * @return a {@link WhatsappTestSendRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public WhatsappTestSendRequestBuilder whatsappTestSend() {
+        return new WhatsappTestSendRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Instantiates a new {@link WithIntegrationItemRequestBuilder} and sets the default values.

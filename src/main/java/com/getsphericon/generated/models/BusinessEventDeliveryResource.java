@@ -39,7 +39,7 @@ public class BusinessEventDeliveryResource implements AdditionalDataHolder, Back
         return new BusinessEventDeliveryResource();
     }
     /**
-     * Gets the acknowledgedAt property value. When a Member acknowledged this Conflict; only a conflicting delivery has it.
+     * Gets the acknowledgedAt property value. When a Member acknowledged this Conflict or the deletion of its Connection settled it; only a conflicting delivery has it.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -147,7 +147,7 @@ public class BusinessEventDeliveryResource implements AdditionalDataHolder, Back
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
-     * Sets the acknowledgedAt property value. When a Member acknowledged this Conflict; only a conflicting delivery has it.
+     * Sets the acknowledgedAt property value. When a Member acknowledged this Conflict or the deletion of its Connection settled it; only a conflicting delivery has it.
      * @param value Value to set for the acknowledgedAt property.
      */
     public void setAcknowledgedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {

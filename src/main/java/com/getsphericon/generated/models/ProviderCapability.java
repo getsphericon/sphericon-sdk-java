@@ -12,7 +12,8 @@ public enum ProviderCapability implements ValuedEnum {
     DeliveryCallbacks("deliveryCallbacks"),
     HookSetup("hookSetup"),
     TelegramBot("telegramBot"),
-    EmailSend("emailSend");
+    EmailSend("emailSend"),
+    WhatsappSend("whatsappSend");
     public final String value;
     ProviderCapability(final String value) {
         this.value = value;
@@ -28,6 +29,7 @@ public enum ProviderCapability implements ValuedEnum {
             case "hookSetup": return HookSetup;
             case "telegramBot": return TelegramBot;
             case "emailSend": return EmailSend;
+            case "whatsappSend": return WhatsappSend;
             default: return null;
         }
     }

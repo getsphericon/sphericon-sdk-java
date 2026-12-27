@@ -151,7 +151,10 @@ public enum AuditAction implements ValuedEnum {
     Tracking_domainDelete("tracking_domain.delete"),
     Webhook_endpointCreate("webhook_endpoint.create"),
     Webhook_endpointUpdate("webhook_endpoint.update"),
-    Webhook_endpointDelete("webhook_endpoint.delete");
+    Webhook_endpointDelete("webhook_endpoint.delete"),
+    Workspace_resultCreate("workspace_result.create"),
+    Workspace_resultUpdate("workspace_result.update"),
+    Workspace_resultDelete("workspace_result.delete");
     public final String value;
     AuditAction(final String value) {
         this.value = value;
@@ -306,6 +309,9 @@ public enum AuditAction implements ValuedEnum {
             case "webhook_endpoint.create": return Webhook_endpointCreate;
             case "webhook_endpoint.update": return Webhook_endpointUpdate;
             case "webhook_endpoint.delete": return Webhook_endpointDelete;
+            case "workspace_result.create": return Workspace_resultCreate;
+            case "workspace_result.update": return Workspace_resultUpdate;
+            case "workspace_result.delete": return Workspace_resultDelete;
             default: return null;
         }
     }

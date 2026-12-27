@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Composed type wrapper for classes {@link AutomationEmailFigures}, {@link AutomationSmsFigures}, {@link AutomationTelegramFigures}
+ * Composed type wrapper for classes {@link AutomationEmailFigures}, {@link AutomationSmsFigures}, {@link AutomationTelegramFigures}, {@link AutomationWhatsAppFigures}
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class AutomationChannelFigures implements BackedModel, ComposedTypeWrapper, Parsable {
@@ -44,6 +44,8 @@ public class AutomationChannelFigures implements BackedModel, ComposedTypeWrappe
                 result.setAutomationSmsFigures(new AutomationSmsFigures());
             } else if ("telegram".equalsIgnoreCase(mappingValue)) {
                 result.setAutomationTelegramFigures(new AutomationTelegramFigures());
+            } else if ("whatsapp".equalsIgnoreCase(mappingValue)) {
+                result.setAutomationWhatsAppFigures(new AutomationWhatsAppFigures());
             }
         }
         return result;
@@ -73,6 +75,14 @@ public class AutomationChannelFigures implements BackedModel, ComposedTypeWrappe
         return this.backingStore.get("automationTelegramFigures");
     }
     /**
+     * Gets the AutomationWhatsAppFigures property value. Composed type representation for type {@link AutomationWhatsAppFigures}
+     * @return a {@link AutomationWhatsAppFigures}
+     */
+    @jakarta.annotation.Nullable
+    public AutomationWhatsAppFigures getAutomationWhatsAppFigures() {
+        return this.backingStore.get("automationWhatsAppFigures");
+    }
+    /**
      * Gets the backingStore property value. Stores model information.
      * @return a {@link BackingStore}
      */
@@ -92,6 +102,8 @@ public class AutomationChannelFigures implements BackedModel, ComposedTypeWrappe
             return this.getAutomationSmsFigures().getFieldDeserializers();
         } else if (this.getAutomationTelegramFigures() != null) {
             return this.getAutomationTelegramFigures().getFieldDeserializers();
+        } else if (this.getAutomationWhatsAppFigures() != null) {
+            return this.getAutomationWhatsAppFigures().getFieldDeserializers();
         }
         return new HashMap<String, java.util.function.Consumer<ParseNode>>();
     }
@@ -107,6 +119,8 @@ public class AutomationChannelFigures implements BackedModel, ComposedTypeWrappe
             writer.writeObjectValue(null, this.getAutomationSmsFigures());
         } else if (this.getAutomationTelegramFigures() != null) {
             writer.writeObjectValue(null, this.getAutomationTelegramFigures());
+        } else if (this.getAutomationWhatsAppFigures() != null) {
+            writer.writeObjectValue(null, this.getAutomationWhatsAppFigures());
         }
     }
     /**
@@ -129,6 +143,13 @@ public class AutomationChannelFigures implements BackedModel, ComposedTypeWrappe
      */
     public void setAutomationTelegramFigures(@jakarta.annotation.Nullable final AutomationTelegramFigures value) {
         this.backingStore.set("automationTelegramFigures", value);
+    }
+    /**
+     * Sets the AutomationWhatsAppFigures property value. Composed type representation for type {@link AutomationWhatsAppFigures}
+     * @param value Value to set for the AutomationWhatsAppFigures property.
+     */
+    public void setAutomationWhatsAppFigures(@jakarta.annotation.Nullable final AutomationWhatsAppFigures value) {
+        this.backingStore.set("automationWhatsAppFigures", value);
     }
     /**
      * Sets the backingStore property value. Stores model information.

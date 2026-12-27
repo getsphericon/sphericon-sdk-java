@@ -88,12 +88,13 @@ public class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsa
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
         deserializerMap.put("access", (n) -> { this.setAccess(n.getEnumValue(ConnectionCheckState::forValue)); });
         deserializerMap.put("accountBalance", (n) -> { this.setAccountBalance(n.getObjectValue(ConnectionAccountBalance::createFromDiscriminatorValue)); });
         deserializerMap.put("features", (n) -> { this.setFeatures(n.getCollectionOfObjectValues(ConnectionFeatureCheck::createFromDiscriminatorValue)); });
         deserializerMap.put("issue", (n) -> { this.setIssue(n.getEnumValue(ConnectionCheckIssue::forValue)); });
         deserializerMap.put("permissions", (n) -> { this.setPermissions(n.getCollectionOfObjectValues(ConnectionPermissionCheck::createFromDiscriminatorValue)); });
+        deserializerMap.put("senders", (n) -> { this.setSenders(n.getCollectionOfObjectValues(ConnectionSenderCheck::createFromDiscriminatorValue)); });
         deserializerMap.put("warnings", (n) -> { this.setWarnings(n.getCollectionOfObjectValues(SenderWarning::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
@@ -114,6 +115,14 @@ public class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsa
         return this.backingStore.get("permissions");
     }
     /**
+     * Gets the senders property value. What the Provider says of each sender of the account that it is asked about on its own, such as a WhatsApp business phone number (ADR 0403); absent where it asks about none. The check stores what it reads, as the hourly read does.
+     * @return a {@link java.util.List<ConnectionSenderCheck>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<ConnectionSenderCheck> getSenders() {
+        return this.backingStore.get("senders");
+    }
+    /**
      * Gets the warnings property value. What the check found wrong with a setting, by code and property.
      * @return a {@link java.util.List<SenderWarning>}
      */
@@ -132,6 +141,7 @@ public class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsa
         writer.writeCollectionOfObjectValues("features", this.getFeatures());
         writer.writeEnumValue("issue", this.getIssue());
         writer.writeCollectionOfObjectValues("permissions", this.getPermissions());
+        writer.writeCollectionOfObjectValues("senders", this.getSenders());
         writer.writeCollectionOfObjectValues("warnings", this.getWarnings());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -184,6 +194,13 @@ public class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsa
      */
     public void setPermissions(@jakarta.annotation.Nullable final java.util.List<ConnectionPermissionCheck> value) {
         this.backingStore.set("permissions", value);
+    }
+    /**
+     * Sets the senders property value. What the Provider says of each sender of the account that it is asked about on its own, such as a WhatsApp business phone number (ADR 0403); absent where it asks about none. The check stores what it reads, as the hourly read does.
+     * @param value Value to set for the senders property.
+     */
+    public void setSenders(@jakarta.annotation.Nullable final java.util.List<ConnectionSenderCheck> value) {
+        this.backingStore.set("senders", value);
     }
     /**
      * Sets the warnings property value. What the check found wrong with a setting, by code and property.

@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 /**
- * A Step that records an opt-out, as a request writes it. It is checked when saved as the API&apos;s create of an Unsubscribe is: `sms` and `telegram` take `everything` only, `email` takes `everything`, `broadcasts` or an Automation of the Workspace, archived or not.
+ * A Step that records an opt-out, as a request writes it. It is checked when saved as the API&apos;s create of an Unsubscribe is: `sms`, `telegram` and `whatsapp` take `everything` only, `email` takes `everything`, `broadcasts` or an Automation of the Workspace, archived or not.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class RecordOptOutStepInput implements BackedModel, Parsable {

@@ -47,7 +47,9 @@ import com.getsphericon.generated.unsubscribes.UnsubscribesRequestBuilder;
 import com.getsphericon.generated.visitors.VisitorsRequestBuilder;
 import com.getsphericon.generated.webhookattempts.WebhookAttemptsRequestBuilder;
 import com.getsphericon.generated.webhooks.WebhooksRequestBuilder;
+import com.getsphericon.generated.whatsappbroadcasts.WhatsappBroadcastsRequestBuilder;
 import com.getsphericon.generated.workspace.WorkspaceRequestBuilder;
+import com.getsphericon.generated.workspaceresults.WorkspaceResultsRequestBuilder;
 import com.microsoft.kiota.ApiClientBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.RequestAdapter;
@@ -446,12 +448,28 @@ public class ApiClient extends BaseRequestBuilder {
         return new WebhooksRequestBuilder(pathParameters, requestAdapter);
     }
     /**
+     * The whatsappBroadcasts property
+     * @return a {@link WhatsappBroadcastsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public WhatsappBroadcastsRequestBuilder whatsappBroadcasts() {
+        return new WhatsappBroadcastsRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
      * The workspace property
      * @return a {@link WorkspaceRequestBuilder}
      */
     @jakarta.annotation.Nonnull
     public WorkspaceRequestBuilder workspace() {
         return new WorkspaceRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The workspaceResults property
+     * @return a {@link WorkspaceResultsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public WorkspaceResultsRequestBuilder workspaceResults() {
+        return new WorkspaceResultsRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Instantiates a new {@link ApiClient} and sets the default values.

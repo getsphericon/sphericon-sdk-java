@@ -9,7 +9,8 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum MessageDeliveryChannel implements ValuedEnum {
     Email("email"),
-    Sms("sms");
+    Sms("sms"),
+    Whatsapp("whatsapp");
     public final String value;
     MessageDeliveryChannel(final String value) {
         this.value = value;
@@ -22,6 +23,7 @@ public enum MessageDeliveryChannel implements ValuedEnum {
         switch(searchValue) {
             case "email": return Email;
             case "sms": return Sms;
+            case "whatsapp": return Whatsapp;
             default: return null;
         }
     }

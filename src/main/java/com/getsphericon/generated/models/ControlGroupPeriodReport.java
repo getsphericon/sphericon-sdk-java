@@ -126,7 +126,7 @@ public class ControlGroupPeriodReport implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("restContacts");
     }
     /**
-     * Gets the revenuePerContact property value. Net revenue per Contact of the Orders&apos; Movements in the period, in the minor unit of theReporting currency (cents for USD); Orders in another currency count nowhere
+     * Gets the revenuePerContact property value. Net revenue per Contact of the Orders&apos; Movements in the period, in the main unit of theReporting currency (dollars for USD); Orders in another currency count nowhere
      * @return a {@link ControlGroupComparison}
      */
     @jakarta.annotation.Nullable
@@ -224,7 +224,7 @@ public class ControlGroupPeriodReport implements AdditionalDataHolder, BackedMod
         this.backingStore.set("restContacts", value);
     }
     /**
-     * Sets the revenuePerContact property value. Net revenue per Contact of the Orders&apos; Movements in the period, in the minor unit of theReporting currency (cents for USD); Orders in another currency count nowhere
+     * Sets the revenuePerContact property value. Net revenue per Contact of the Orders&apos; Movements in the period, in the main unit of theReporting currency (dollars for USD); Orders in another currency count nowhere
      * @param value Value to set for the revenuePerContact property.
      */
     public void setRevenuePerContact(@jakarta.annotation.Nullable final ControlGroupComparison value) {

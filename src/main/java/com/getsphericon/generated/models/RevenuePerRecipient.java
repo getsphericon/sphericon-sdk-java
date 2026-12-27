@@ -53,11 +53,11 @@ public class RevenuePerRecipient implements AdditionalDataHolder, BackedModel, P
         return value;
     }
     /**
-     * Gets the amount property value. Net revenue of the Orders credited to clicks of the tracked messages, refunds included, in the minor unit of the Reporting currency
-     * @return a {@link Long}
+     * Gets the amount property value. Net revenue of the Orders credited to clicks of the tracked messages, refunds included
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public Long getAmount() {
+    public String getAmount() {
         return this.backingStore.get("amount");
     }
     /**
@@ -83,7 +83,7 @@ public class RevenuePerRecipient implements AdditionalDataHolder, BackedModel, P
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
-        deserializerMap.put("amount", (n) -> { this.setAmount(n.getLongValue()); });
+        deserializerMap.put("amount", (n) -> { this.setAmount(n.getStringValue()); });
         deserializerMap.put("creditClosesAt", (n) -> { this.setCreditClosesAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         deserializerMap.put("reportingCurrency", (n) -> { this.setReportingCurrency(n.getObjectValue(CurrencyCode::createFromDiscriminatorValue)); });
         deserializerMap.put("trackedMessages", (n) -> { this.setTrackedMessages(n.getIntegerValue()); });
@@ -107,7 +107,7 @@ public class RevenuePerRecipient implements AdditionalDataHolder, BackedModel, P
         return this.backingStore.get("trackedMessages");
     }
     /**
-     * Gets the value property value. `amount` over `trackedMessages`, in the minor unit of the Reporting currency, unrounded; null with no Reporting currency or no tracked message
+     * Gets the value property value. `amount` over `trackedMessages`, in the main unit of the Reporting currency (dollars for USD), unrounded; null with no Reporting currency or no tracked message
      * @return a {@link RevenuePerRecipientValue}
      */
     @jakarta.annotation.Nullable
@@ -120,7 +120,7 @@ public class RevenuePerRecipient implements AdditionalDataHolder, BackedModel, P
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeLongValue("amount", this.getAmount());
+        writer.writeStringValue("amount", this.getAmount());
         writer.writeObjectValue("creditClosesAt", this.getCreditClosesAt());
         writer.writeObjectValue("reportingCurrency", this.getReportingCurrency());
         writer.writeIntegerValue("trackedMessages", this.getTrackedMessages());
@@ -135,10 +135,10 @@ public class RevenuePerRecipient implements AdditionalDataHolder, BackedModel, P
         this.backingStore.set("additionalData", value);
     }
     /**
-     * Sets the amount property value. Net revenue of the Orders credited to clicks of the tracked messages, refunds included, in the minor unit of the Reporting currency
+     * Sets the amount property value. Net revenue of the Orders credited to clicks of the tracked messages, refunds included
      * @param value Value to set for the amount property.
      */
-    public void setAmount(@jakarta.annotation.Nullable final Long value) {
+    public void setAmount(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("amount", value);
     }
     /**
@@ -171,7 +171,7 @@ public class RevenuePerRecipient implements AdditionalDataHolder, BackedModel, P
         this.backingStore.set("trackedMessages", value);
     }
     /**
-     * Sets the value property value. `amount` over `trackedMessages`, in the minor unit of the Reporting currency, unrounded; null with no Reporting currency or no tracked message
+     * Sets the value property value. `amount` over `trackedMessages`, in the main unit of the Reporting currency (dollars for USD), unrounded; null with no Reporting currency or no tracked message
      * @param value Value to set for the value property.
      */
     public void setValue(@jakarta.annotation.Nullable final RevenuePerRecipientValue value) {

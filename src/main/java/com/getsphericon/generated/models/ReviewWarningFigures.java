@@ -82,7 +82,7 @@ public class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, 
         return deserializerMap;
     }
     /**
-     * Gets the finishesAt property value. When the send cap would have let the broadcast out in full (`send_cap`)
+     * Gets the finishesAt property value. About when the broadcast would have gone out in full (`send_cap`)
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -90,7 +90,7 @@ public class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("finishesAt");
     }
     /**
-     * Gets the perDay property value. The messages per 24 hours the send cap lets out (`send_cap`)
+     * Gets the perDay property value. The messages per 24 hours the send cap lets broadcasts send (`send_cap`)
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -149,14 +149,14 @@ public class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, 
         this.backingStore.set("busiestDay", value);
     }
     /**
-     * Sets the finishesAt property value. When the send cap would have let the broadcast out in full (`send_cap`)
+     * Sets the finishesAt property value. About when the broadcast would have gone out in full (`send_cap`)
      * @param value Value to set for the finishesAt property.
      */
     public void setFinishesAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("finishesAt", value);
     }
     /**
-     * Sets the perDay property value. The messages per 24 hours the send cap lets out (`send_cap`)
+     * Sets the perDay property value. The messages per 24 hours the send cap lets broadcasts send (`send_cap`)
      * @param value Value to set for the perDay property.
      */
     public void setPerDay(@jakarta.annotation.Nullable final Integer value) {

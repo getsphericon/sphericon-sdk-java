@@ -80,11 +80,12 @@ public class ContactBatchItemResult implements AdditionalDataHolder, BackedModel
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
         deserializerMap.put("contactId", (n) -> { this.setContactId(n.getStringValue()); });
         deserializerMap.put("error", (n) -> { this.setError(n.getObjectValue(ProblemDetails::createFromDiscriminatorValue)); });
         deserializerMap.put("index", (n) -> { this.setIndex(n.getIntegerValue()); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(ContactBatchStatus::forValue)); });
+        deserializerMap.put("suggestedEmail", (n) -> { this.setSuggestedEmail(n.getObjectValue(EmailAddress::createFromDiscriminatorValue)); });
         deserializerMap.put("warnings", (n) -> { this.setWarnings(n.getCollectionOfEnumValues(ContactBatchWarning::forValue)); });
         return deserializerMap;
     }
@@ -105,6 +106,14 @@ public class ContactBatchItemResult implements AdditionalDataHolder, BackedModel
         return this.backingStore.get("status");
     }
     /**
+     * Gets the suggestedEmail property value. The address the item likely meant, set with the `email_typo` warning; null otherwise and whenthe item failed. The suggestion is never written to the contact
+     * @return a {@link EmailAddress}
+     */
+    @jakarta.annotation.Nullable
+    public EmailAddress getSuggestedEmail() {
+        return this.backingStore.get("suggestedEmail");
+    }
+    /**
      * Gets the warnings property value. Traits of the item worth a look; absent when there are none or the item failed
      * @return a {@link java.util.List<ContactBatchWarning>}
      */
@@ -122,6 +131,7 @@ public class ContactBatchItemResult implements AdditionalDataHolder, BackedModel
         writer.writeObjectValue("error", this.getError());
         writer.writeIntegerValue("index", this.getIndex());
         writer.writeEnumValue("status", this.getStatus());
+        writer.writeObjectValue("suggestedEmail", this.getSuggestedEmail());
         writer.writeCollectionOfEnumValues("warnings", this.getWarnings());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -167,6 +177,13 @@ public class ContactBatchItemResult implements AdditionalDataHolder, BackedModel
      */
     public void setStatus(@jakarta.annotation.Nullable final ContactBatchStatus value) {
         this.backingStore.set("status", value);
+    }
+    /**
+     * Sets the suggestedEmail property value. The address the item likely meant, set with the `email_typo` warning; null otherwise and whenthe item failed. The suggestion is never written to the contact
+     * @param value Value to set for the suggestedEmail property.
+     */
+    public void setSuggestedEmail(@jakarta.annotation.Nullable final EmailAddress value) {
+        this.backingStore.set("suggestedEmail", value);
     }
     /**
      * Sets the warnings property value. Traits of the item worth a look; absent when there are none or the item failed

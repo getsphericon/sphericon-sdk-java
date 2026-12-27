@@ -60,12 +60,21 @@ public class AutomationStepFigures implements AdditionalDataHolder, BackedModel,
         return this.backingStore;
     }
     /**
+     * Gets the clicked property value. Tracked messages a person clicked, each once; over `revenuePerRecipient.trackedMessages` itis the Step&apos;s click rate
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getClicked() {
+        return this.backingStore.get("clicked");
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(11);
+        deserializerMap.put("clicked", (n) -> { this.setClicked(n.getIntegerValue()); });
         deserializerMap.put("figures", (n) -> { this.setFigures(n.getObjectValue(AutomationChannelFigures::createFromDiscriminatorValue)); });
         deserializerMap.put("revenuePerRecipient", (n) -> { this.setRevenuePerRecipient(n.getObjectValue(RevenuePerRecipient::createFromDiscriminatorValue)); });
         deserializerMap.put("sent", (n) -> { this.setSent(n.getIntegerValue()); });
@@ -75,6 +84,7 @@ public class AutomationStepFigures implements AdditionalDataHolder, BackedModel,
         deserializerMap.put("stepId", (n) -> { this.setStepId(n.getUUIDValue()); });
         deserializerMap.put("unconfirmed", (n) -> { this.setUnconfirmed(n.getIntegerValue()); });
         deserializerMap.put("waitingByCause", (n) -> { this.setWaitingByCause(n.getCollectionOfObjectValues(DeferralCauseCount::createFromDiscriminatorValue)); });
+        deserializerMap.put("workspaceResults", (n) -> { this.setWorkspaceResults(n.getCollectionOfObjectValues(WorkspaceResultNamedFigure::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
@@ -150,11 +160,20 @@ public class AutomationStepFigures implements AdditionalDataHolder, BackedModel,
         return this.backingStore.get("waitingByCause");
     }
     /**
+     * Gets the workspaceResults property value. Each Result after a click of these messages (ADR 0404): its rate is over the same trackedmessages as the click rate
+     * @return a {@link java.util.List<WorkspaceResultNamedFigure>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<WorkspaceResultNamedFigure> getWorkspaceResults() {
+        return this.backingStore.get("workspaceResults");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeIntegerValue("clicked", this.getClicked());
         writer.writeObjectValue("figures", this.getFigures());
         writer.writeObjectValue("revenuePerRecipient", this.getRevenuePerRecipient());
         writer.writeIntegerValue("sent", this.getSent());
@@ -164,6 +183,7 @@ public class AutomationStepFigures implements AdditionalDataHolder, BackedModel,
         writer.writeUUIDValue("stepId", this.getStepId());
         writer.writeIntegerValue("unconfirmed", this.getUnconfirmed());
         writer.writeCollectionOfObjectValues("waitingByCause", this.getWaitingByCause());
+        writer.writeCollectionOfObjectValues("workspaceResults", this.getWorkspaceResults());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -180,6 +200,13 @@ public class AutomationStepFigures implements AdditionalDataHolder, BackedModel,
     public void setBackingStore(@jakarta.annotation.Nonnull final BackingStore value) {
         Objects.requireNonNull(value);
         this.backingStore = value;
+    }
+    /**
+     * Sets the clicked property value. Tracked messages a person clicked, each once; over `revenuePerRecipient.trackedMessages` itis the Step&apos;s click rate
+     * @param value Value to set for the clicked property.
+     */
+    public void setClicked(@jakarta.annotation.Nullable final Integer value) {
+        this.backingStore.set("clicked", value);
     }
     /**
      * Sets the figures property value. Delivery and engagement on the Step&apos;s Channel across its sending versions
@@ -243,5 +270,12 @@ public class AutomationStepFigures implements AdditionalDataHolder, BackedModel,
      */
     public void setWaitingByCause(@jakarta.annotation.Nullable final java.util.List<DeferralCauseCount> value) {
         this.backingStore.set("waitingByCause", value);
+    }
+    /**
+     * Sets the workspaceResults property value. Each Result after a click of these messages (ADR 0404): its rate is over the same trackedmessages as the click rate
+     * @param value Value to set for the workspaceResults property.
+     */
+    public void setWorkspaceResults(@jakarta.annotation.Nullable final java.util.List<WorkspaceResultNamedFigure> value) {
+        this.backingStore.set("workspaceResults", value);
     }
 }

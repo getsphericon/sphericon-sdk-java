@@ -89,12 +89,13 @@ public class AnalyticsOverviewResource implements AdditionalDataHolder, BackedMo
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
         deserializerMap.put("asOf", (n) -> { this.setAsOf(n.getOffsetDateTimeValue()); });
         deserializerMap.put("channels", (n) -> { this.setChannels(n.getCollectionOfObjectValues(AnalyticsChannel::createFromDiscriminatorValue)); });
         deserializerMap.put("contacts", (n) -> { this.setContacts(n.getObjectValue(AnalyticsContacts::createFromDiscriminatorValue)); });
         deserializerMap.put("period", (n) -> { this.setPeriod(n.getObjectValue(AnalyticsDays::createFromDiscriminatorValue)); });
         deserializerMap.put("previousPeriod", (n) -> { this.setPreviousPeriod(n.getObjectValue(AnalyticsDays::createFromDiscriminatorValue)); });
+        deserializerMap.put("result", (n) -> { this.setResult(n.getObjectValue(AnalyticsResult::createFromDiscriminatorValue)); });
         deserializerMap.put("revenue", (n) -> { this.setRevenue(n.getObjectValue(AnalyticsRevenue::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
@@ -115,6 +116,14 @@ public class AnalyticsOverviewResource implements AdditionalDataHolder, BackedMo
         return this.backingStore.get("previousPeriod");
     }
     /**
+     * Gets the result property value. The Result asked for by `resultId`, else the first of the list; null while the list is empty
+     * @return a {@link AnalyticsResult}
+     */
+    @jakarta.annotation.Nullable
+    public AnalyticsResult getResult() {
+        return this.backingStore.get("result");
+    }
+    /**
      * Gets the revenue property value. Revenue of the whole Workspace
      * @return a {@link AnalyticsRevenue}
      */
@@ -133,6 +142,7 @@ public class AnalyticsOverviewResource implements AdditionalDataHolder, BackedMo
         writer.writeObjectValue("contacts", this.getContacts());
         writer.writeObjectValue("period", this.getPeriod());
         writer.writeObjectValue("previousPeriod", this.getPreviousPeriod());
+        writer.writeObjectValue("result", this.getResult());
         writer.writeObjectValue("revenue", this.getRevenue());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -185,6 +195,13 @@ public class AnalyticsOverviewResource implements AdditionalDataHolder, BackedMo
      */
     public void setPreviousPeriod(@jakarta.annotation.Nullable final AnalyticsDays value) {
         this.backingStore.set("previousPeriod", value);
+    }
+    /**
+     * Sets the result property value. The Result asked for by `resultId`, else the first of the list; null while the list is empty
+     * @param value Value to set for the result property.
+     */
+    public void setResult(@jakarta.annotation.Nullable final AnalyticsResult value) {
+        this.backingStore.set("result", value);
     }
     /**
      * Sets the revenue property value. Revenue of the whole Workspace

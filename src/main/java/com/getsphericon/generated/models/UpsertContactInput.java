@@ -116,7 +116,7 @@ public class UpsertContactInput implements BackedModel, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(16);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(17);
         deserializerMap.put("avatar", (n) -> { this.setAvatar(n.getObjectValue(ImageUrl::createFromDiscriminatorValue)); });
         deserializerMap.put("birthday", (n) -> { this.setBirthday(n.getObjectValue(UpsertContactInputBirthday::createFromDiscriminatorValue)); });
         deserializerMap.put("city", (n) -> { this.setCity(n.getObjectValue(ContactCity::createFromDiscriminatorValue)); });
@@ -133,6 +133,7 @@ public class UpsertContactInput implements BackedModel, Parsable {
         deserializerMap.put("subjectId", (n) -> { this.setSubjectId(n.getObjectValue(UpsertContactInputSubjectId::createFromDiscriminatorValue)); });
         deserializerMap.put("tags", (n) -> { this.setTags(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("timeZone", (n) -> { this.setTimeZone(n.getObjectValue(TimeZoneName::createFromDiscriminatorValue)); });
+        deserializerMap.put("whatsappConsent", (n) -> { this.setWhatsappConsent(n.getObjectValue(ImportedConsentEvidence::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
@@ -200,6 +201,14 @@ public class UpsertContactInput implements BackedModel, Parsable {
         return this.backingStore.get("timeZone");
     }
     /**
+     * Gets the whatsappConsent property value. The evidence of the WhatsApp consent the contact&apos;s phone gave outside sphericon: records an`imported` WhatsApp confirmation for the phone, as `POST /confirmations` does. Without it aphone stays unreachable on WhatsApp. An item with it and no phone fails
+     * @return a {@link ImportedConsentEvidence}
+     */
+    @jakarta.annotation.Nullable
+    public ImportedConsentEvidence getWhatsappConsent() {
+        return this.backingStore.get("whatsappConsent");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -221,6 +230,7 @@ public class UpsertContactInput implements BackedModel, Parsable {
         writer.writeObjectValue("subjectId", this.getSubjectId());
         writer.writeCollectionOfPrimitiveValues("tags", this.getTags());
         writer.writeObjectValue("timeZone", this.getTimeZone());
+        writer.writeObjectValue("whatsappConsent", this.getWhatsappConsent());
     }
     /**
      * Sets the avatar property value. https URL of the contact&apos;s photo
@@ -341,6 +351,13 @@ public class UpsertContactInput implements BackedModel, Parsable {
      */
     public void setTimeZone(@jakarta.annotation.Nullable final TimeZoneName value) {
         this.backingStore.set("timeZone", value);
+    }
+    /**
+     * Sets the whatsappConsent property value. The evidence of the WhatsApp consent the contact&apos;s phone gave outside sphericon: records an`imported` WhatsApp confirmation for the phone, as `POST /confirmations` does. Without it aphone stays unreachable on WhatsApp. An item with it and no phone fails
+     * @param value Value to set for the whatsappConsent property.
+     */
+    public void setWhatsappConsent(@jakarta.annotation.Nullable final ImportedConsentEvidence value) {
+        this.backingStore.set("whatsappConsent", value);
     }
     /**
      * Composed type wrapper for classes {@link LocalDate}, {@link UpsertContactInputBirthdayMember1}

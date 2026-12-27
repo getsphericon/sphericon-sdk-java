@@ -195,7 +195,7 @@ public class ContactExportOutboundMessage implements AdditionalDataHolder, Backe
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(31);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(32);
         deserializerMap.put("automationId", (n) -> { this.setAutomationId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
         deserializerMap.put("automationStepId", (n) -> { this.setAutomationStepId(n.getObjectValue(StepId::createFromDiscriminatorValue)); });
         deserializerMap.put("bouncedAt", (n) -> { this.setBouncedAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
@@ -216,6 +216,7 @@ public class ContactExportOutboundMessage implements AdditionalDataHolder, Backe
         deserializerMap.put("kind", (n) -> { this.setKind(n.getStringValue()); });
         deserializerMap.put("openedAt", (n) -> { this.setOpenedAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         deserializerMap.put("providerMessageId", (n) -> { this.setProviderMessageId(n.getObjectValue(ContactExportOutboundMessageProviderMessageId::createFromDiscriminatorValue)); });
+        deserializerMap.put("readAt", (n) -> { this.setReadAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         deserializerMap.put("sendingDomain", (n) -> { this.setSendingDomain(n.getObjectValue(ContactExportOutboundMessageSendingDomain::createFromDiscriminatorValue)); });
         deserializerMap.put("sendingSource", (n) -> { this.setSendingSource(n.getObjectValue(SendingSource::createFromDiscriminatorValue)); });
         deserializerMap.put("sentAt", (n) -> { this.setSentAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
@@ -260,6 +261,14 @@ public class ContactExportOutboundMessage implements AdditionalDataHolder, Backe
     @jakarta.annotation.Nullable
     public ContactExportOutboundMessageProviderMessageId getProviderMessageId() {
         return this.backingStore.get("providerMessageId");
+    }
+    /**
+     * Gets the readAt property value. When the person read the message (WhatsApp)
+     * @return a {@link Timestamp}
+     */
+    @jakarta.annotation.Nullable
+    public Timestamp getReadAt() {
+        return this.backingStore.get("readAt");
     }
     /**
      * Gets the sendingDomain property value. Sending domain
@@ -375,6 +384,7 @@ public class ContactExportOutboundMessage implements AdditionalDataHolder, Backe
         writer.writeStringValue("kind", this.getKind());
         writer.writeObjectValue("openedAt", this.getOpenedAt());
         writer.writeObjectValue("providerMessageId", this.getProviderMessageId());
+        writer.writeObjectValue("readAt", this.getReadAt());
         writer.writeObjectValue("sendingDomain", this.getSendingDomain());
         writer.writeObjectValue("sendingSource", this.getSendingSource());
         writer.writeObjectValue("sentAt", this.getSentAt());
@@ -542,6 +552,13 @@ public class ContactExportOutboundMessage implements AdditionalDataHolder, Backe
      */
     public void setProviderMessageId(@jakarta.annotation.Nullable final ContactExportOutboundMessageProviderMessageId value) {
         this.backingStore.set("providerMessageId", value);
+    }
+    /**
+     * Sets the readAt property value. When the person read the message (WhatsApp)
+     * @param value Value to set for the readAt property.
+     */
+    public void setReadAt(@jakarta.annotation.Nullable final Timestamp value) {
+        this.backingStore.set("readAt", value);
     }
     /**
      * Sets the sendingDomain property value. Sending domain

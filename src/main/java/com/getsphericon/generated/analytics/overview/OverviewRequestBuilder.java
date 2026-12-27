@@ -28,7 +28,7 @@ public class OverviewRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public OverviewRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/analytics/overview{?from,interval,to}", pathParameters);
+        super(requestAdapter, "{+baseurl}/analytics/overview{?from,interval,resultId,to}", pathParameters);
     }
     /**
      * Instantiates a new {@link OverviewRequestBuilder} and sets the default values.
@@ -36,7 +36,7 @@ public class OverviewRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public OverviewRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/analytics/overview{?from,interval,to}", rawUrl);
+        super(requestAdapter, "{+baseurl}/analytics/overview{?from,interval,resultId,to}", rawUrl);
     }
     /**
      * Read how the Workspace did over a period and over as many days just before it: Contacts,revenue, and for each Channel what was sent, opened, clicked, lost and earned. Without dates itis the last 30 days, today included. Never add up or average a rate of two Channels, and tell`revenue`, all the sales, from `attributedRevenue`, the ones messages led to. To compare calendarmonths, ask once for all of them with `interval=month`. Needs the analytics:read scope.
@@ -109,6 +109,11 @@ public class OverviewRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nullable
         public AnalyticsInterval interval;
         /**
+         * The Result `result` is of. Without it, the first of the list.
+         */
+        @jakarta.annotation.Nullable
+        public String resultId;
+        /**
          * The last Report day, included, at most 366 days from `from`. Not after today, and today without it.
          */
         @jakarta.annotation.Nullable
@@ -122,6 +127,7 @@ public class OverviewRequestBuilder extends BaseRequestBuilder {
             final Map<String, Object> allQueryParams = new HashMap();
             allQueryParams.put("interval", interval);
             allQueryParams.put("from", from);
+            allQueryParams.put("resultId", resultId);
             allQueryParams.put("to", to);
             return allQueryParams;
         }

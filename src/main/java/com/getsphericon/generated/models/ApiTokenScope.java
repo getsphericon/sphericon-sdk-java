@@ -20,6 +20,8 @@ public enum ApiTokenScope implements ValuedEnum {
     SegmentsWrite("segments:write"),
     TopicsRead("topics:read"),
     TopicsWrite("topics:write"),
+    ResultsRead("results:read"),
+    ResultsWrite("results:write"),
     BroadcastsRead("broadcasts:read"),
     BroadcastsWrite("broadcasts:write"),
     AutomationsRead("automations:read"),
@@ -75,6 +77,8 @@ public enum ApiTokenScope implements ValuedEnum {
             case "segments:write": return SegmentsWrite;
             case "topics:read": return TopicsRead;
             case "topics:write": return TopicsWrite;
+            case "results:read": return ResultsRead;
+            case "results:write": return ResultsWrite;
             case "broadcasts:read": return BroadcastsRead;
             case "broadcasts:write": return BroadcastsWrite;
             case "automations:read": return AutomationsRead;

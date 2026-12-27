@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Composed type wrapper for classes {@link ApplyTagStepInput}, {@link BranchStepInput}, {@link EmailStepInput}, {@link EndStepInput}, {@link EnrollStepInput}, {@link HttpStepInput}, {@link NotifyStepInput}, {@link RecordOptOutStepInput}, {@link RemoveTagStepInput}, {@link SetFieldStepInput}, {@link SmsStepInput}, {@link SplitStepInput}, {@link TelegramStepInput}, {@link WaitForEventStepInput}, {@link WaitStepInput}, {@link WaitUntilStepInput}
+ * Composed type wrapper for classes {@link ApplyTagStepInput}, {@link BranchStepInput}, {@link EmailStepInput}, {@link EndStepInput}, {@link EnrollStepInput}, {@link HttpStepInput}, {@link NotifyStepInput}, {@link RecordOptOutStepInput}, {@link RemoveTagStepInput}, {@link SetFieldStepInput}, {@link SmsStepInput}, {@link SplitStepInput}, {@link TelegramStepInput}, {@link WaitForEventStepInput}, {@link WaitStepInput}, {@link WaitUntilStepInput}, {@link WhatsAppStepInput}
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class PathStepInput implements BackedModel, ComposedTypeWrapper, Parsable {
@@ -70,6 +70,8 @@ public class PathStepInput implements BackedModel, ComposedTypeWrapper, Parsable
                 result.setWaitStepInput(new WaitStepInput());
             } else if ("wait_until".equalsIgnoreCase(mappingValue)) {
                 result.setWaitUntilStepInput(new WaitUntilStepInput());
+            } else if ("whatsapp".equalsIgnoreCase(mappingValue)) {
+                result.setWhatsAppStepInput(new WhatsAppStepInput());
             }
         }
         return result;
@@ -160,6 +162,8 @@ public class PathStepInput implements BackedModel, ComposedTypeWrapper, Parsable
             return this.getWaitStepInput().getFieldDeserializers();
         } else if (this.getWaitUntilStepInput() != null) {
             return this.getWaitUntilStepInput().getFieldDeserializers();
+        } else if (this.getWhatsAppStepInput() != null) {
+            return this.getWhatsAppStepInput().getFieldDeserializers();
         }
         return new HashMap<String, java.util.function.Consumer<ParseNode>>();
     }
@@ -252,6 +256,14 @@ public class PathStepInput implements BackedModel, ComposedTypeWrapper, Parsable
         return this.backingStore.get("waitUntilStepInput");
     }
     /**
+     * Gets the WhatsAppStepInput property value. Composed type representation for type {@link WhatsAppStepInput}
+     * @return a {@link WhatsAppStepInput}
+     */
+    @jakarta.annotation.Nullable
+    public WhatsAppStepInput getWhatsAppStepInput() {
+        return this.backingStore.get("whatsAppStepInput");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -289,6 +301,8 @@ public class PathStepInput implements BackedModel, ComposedTypeWrapper, Parsable
             writer.writeObjectValue(null, this.getWaitStepInput());
         } else if (this.getWaitUntilStepInput() != null) {
             writer.writeObjectValue(null, this.getWaitUntilStepInput());
+        } else if (this.getWhatsAppStepInput() != null) {
+            writer.writeObjectValue(null, this.getWhatsAppStepInput());
         }
     }
     /**
@@ -410,5 +424,12 @@ public class PathStepInput implements BackedModel, ComposedTypeWrapper, Parsable
      */
     public void setWaitUntilStepInput(@jakarta.annotation.Nullable final WaitUntilStepInput value) {
         this.backingStore.set("waitUntilStepInput", value);
+    }
+    /**
+     * Sets the WhatsAppStepInput property value. Composed type representation for type {@link WhatsAppStepInput}
+     * @param value Value to set for the WhatsAppStepInput property.
+     */
+    public void setWhatsAppStepInput(@jakarta.annotation.Nullable final WhatsAppStepInput value) {
+        this.backingStore.set("whatsAppStepInput", value);
     }
 }

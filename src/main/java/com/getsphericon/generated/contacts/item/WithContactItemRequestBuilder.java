@@ -6,6 +6,7 @@ import com.getsphericon.generated.contacts.item.dataexports.DataExportsRequestBu
 import com.getsphericon.generated.contacts.item.messages.MessagesRequestBuilder;
 import com.getsphericon.generated.contacts.item.tags.TagsRequestBuilder;
 import com.getsphericon.generated.contacts.item.telegramstartlinks.TelegramStartLinksRequestBuilder;
+import com.getsphericon.generated.contacts.item.whatsappstartlinks.WhatsappStartLinksRequestBuilder;
 import com.getsphericon.generated.models.ContactResource;
 import com.getsphericon.generated.models.ProblemDetails;
 import com.getsphericon.generated.models.UpdateContactInput;
@@ -73,6 +74,14 @@ public class WithContactItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public TelegramStartLinksRequestBuilder telegramStartLinks() {
         return new TelegramStartLinksRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The whatsappStartLinks property
+     * @return a {@link WhatsappStartLinksRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public WhatsappStartLinksRequestBuilder whatsappStartLinks() {
+        return new WhatsappStartLinksRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Instantiates a new {@link WithContactItemRequestBuilder} and sets the default values.

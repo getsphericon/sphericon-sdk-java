@@ -57,9 +57,10 @@ public class ContactEngagementTrackingInput implements BackedModel, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
         deserializerMap.put("email", (n) -> { this.setEmail(n.getObjectValue(EngagementTrackingObservationInput::createFromDiscriminatorValue)); });
         deserializerMap.put("sms", (n) -> { this.setSms(n.getObjectValue(EngagementTrackingObservationInput::createFromDiscriminatorValue)); });
+        deserializerMap.put("whatsapp", (n) -> { this.setWhatsapp(n.getObjectValue(EngagementTrackingObservationInput::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
@@ -71,6 +72,14 @@ public class ContactEngagementTrackingInput implements BackedModel, Parsable {
         return this.backingStore.get("sms");
     }
     /**
+     * Gets the whatsapp property value. The consent of the contact&apos;s phone on WhatsApp: the item&apos;s, else the one the contact has
+     * @return a {@link EngagementTrackingObservationInput}
+     */
+    @jakarta.annotation.Nullable
+    public EngagementTrackingObservationInput getWhatsapp() {
+        return this.backingStore.get("whatsapp");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -78,6 +87,7 @@ public class ContactEngagementTrackingInput implements BackedModel, Parsable {
         Objects.requireNonNull(writer);
         writer.writeObjectValue("email", this.getEmail());
         writer.writeObjectValue("sms", this.getSms());
+        writer.writeObjectValue("whatsapp", this.getWhatsapp());
     }
     /**
      * Sets the backingStore property value. Stores model information.
@@ -100,5 +110,12 @@ public class ContactEngagementTrackingInput implements BackedModel, Parsable {
      */
     public void setSms(@jakarta.annotation.Nullable final EngagementTrackingObservationInput value) {
         this.backingStore.set("sms", value);
+    }
+    /**
+     * Sets the whatsapp property value. The consent of the contact&apos;s phone on WhatsApp: the item&apos;s, else the one the contact has
+     * @param value Value to set for the whatsapp property.
+     */
+    public void setWhatsapp(@jakarta.annotation.Nullable final EngagementTrackingObservationInput value) {
+        this.backingStore.set("whatsapp", value);
     }
 }

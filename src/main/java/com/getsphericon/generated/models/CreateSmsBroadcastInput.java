@@ -44,25 +44,17 @@ public class CreateSmsBroadcastInput implements BackedModel, Parsable {
         return this.backingStore;
     }
     /**
-     * Gets the content property value. What the broadcast says; omitted is an empty text with link tracking on
-     * @return a {@link SmsBroadcastContentInput}
-     */
-    @jakarta.annotation.Nullable
-    public SmsBroadcastContentInput getContent() {
-        return this.backingStore.get("content");
-    }
-    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
-        deserializerMap.put("content", (n) -> { this.setContent(n.getObjectValue(SmsBroadcastContentInput::createFromDiscriminatorValue)); });
         deserializerMap.put("integrationId", (n) -> { this.setIntegrationId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("segmentId", (n) -> { this.setSegmentId(n.getStringValue()); });
         deserializerMap.put("topicId", (n) -> { this.setTopicId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
+        deserializerMap.put("variants", (n) -> { this.setVariants(n.getCollectionOfObjectValues(SmsBroadcastVariantInput::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
@@ -98,16 +90,24 @@ public class CreateSmsBroadcastInput implements BackedModel, Parsable {
         return this.backingStore.get("topicId");
     }
     /**
+     * Gets the variants property value. What the broadcast says, one Variant for now; omitted is an empty text with link tracking on
+     * @return a {@link java.util.List<SmsBroadcastVariantInput>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<SmsBroadcastVariantInput> getVariants() {
+        return this.backingStore.get("variants");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("content", this.getContent());
         writer.writeObjectValue("integrationId", this.getIntegrationId());
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("segmentId", this.getSegmentId());
         writer.writeObjectValue("topicId", this.getTopicId());
+        writer.writeCollectionOfObjectValues("variants", this.getVariants());
     }
     /**
      * Sets the backingStore property value. Stores model information.
@@ -116,13 +116,6 @@ public class CreateSmsBroadcastInput implements BackedModel, Parsable {
     public void setBackingStore(@jakarta.annotation.Nonnull final BackingStore value) {
         Objects.requireNonNull(value);
         this.backingStore = value;
-    }
-    /**
-     * Sets the content property value. What the broadcast says; omitted is an empty text with link tracking on
-     * @param value Value to set for the content property.
-     */
-    public void setContent(@jakarta.annotation.Nullable final SmsBroadcastContentInput value) {
-        this.backingStore.set("content", value);
     }
     /**
      * Sets the integrationId property value. Sending integration, of the broadcast&apos;s Channel; null or omitted means the Channel&apos;s default. An archived integration, or one of another Channel, is refused with 400.
@@ -151,5 +144,12 @@ public class CreateSmsBroadcastInput implements BackedModel, Parsable {
      */
     public void setTopicId(@jakarta.annotation.Nullable final EntityId value) {
         this.backingStore.set("topicId", value);
+    }
+    /**
+     * Sets the variants property value. What the broadcast says, one Variant for now; omitted is an empty text with link tracking on
+     * @param value Value to set for the variants property.
+     */
+    public void setVariants(@jakarta.annotation.Nullable final java.util.List<SmsBroadcastVariantInput> value) {
+        this.backingStore.set("variants", value);
     }
 }

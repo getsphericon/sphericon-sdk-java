@@ -110,7 +110,7 @@ public class OptOutsCarriedWebhookData implements AdditionalDataHolder, BackedMo
         return this.backingStore.get("observedAt");
     }
     /**
-     * Gets the phone property value. The Contact&apos;s new number, on sms
+     * Gets the phone property value. The Contact&apos;s new number, on sms and whatsapp
      * @return a {@link OptOutsCarriedWebhookDataPhone}
      */
     @jakarta.annotation.Nullable
@@ -192,7 +192,7 @@ public class OptOutsCarriedWebhookData implements AdditionalDataHolder, BackedMo
         this.backingStore.set("observedAt", value);
     }
     /**
-     * Sets the phone property value. The Contact&apos;s new number, on sms
+     * Sets the phone property value. The Contact&apos;s new number, on sms and whatsapp
      * @param value Value to set for the phone property.
      */
     public void setPhone(@jakarta.annotation.Nullable final OptOutsCarriedWebhookDataPhone value) {

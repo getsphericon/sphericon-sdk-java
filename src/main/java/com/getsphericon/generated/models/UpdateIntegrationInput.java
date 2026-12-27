@@ -91,7 +91,7 @@ public class UpdateIntegrationInput implements BackedModel, Parsable {
         return this.backingStore.get("isDefault");
     }
     /**
-     * Gets the name property value. At most 100 characters; surrounding spaces are trimmed, and a name empty then is refused (400)
+     * Gets the name property value. Surrounding spaces are trimmed; a name empty then is refused (400)
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -156,7 +156,7 @@ public class UpdateIntegrationInput implements BackedModel, Parsable {
         this.backingStore.set("isDefault", value);
     }
     /**
-     * Sets the name property value. At most 100 characters; surrounding spaces are trimmed, and a name empty then is refused (400)
+     * Sets the name property value. Surrounding spaces are trimmed; a name empty then is refused (400)
      * @param value Value to set for the name property.
      */
     public void setName(@jakarta.annotation.Nullable final String value) {

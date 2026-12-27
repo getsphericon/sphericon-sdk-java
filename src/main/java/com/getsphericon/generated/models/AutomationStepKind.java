@@ -18,6 +18,7 @@ public enum AutomationStepKind implements ValuedEnum {
     Email("email"),
     Telegram("telegram"),
     Sms("sms"),
+    Whatsapp("whatsapp"),
     Wait("wait"),
     Wait_until("wait_until"),
     End("end"),
@@ -44,6 +45,7 @@ public enum AutomationStepKind implements ValuedEnum {
             case "email": return Email;
             case "telegram": return Telegram;
             case "sms": return Sms;
+            case "whatsapp": return Whatsapp;
             case "wait": return Wait;
             case "wait_until": return Wait_until;
             case "end": return End;

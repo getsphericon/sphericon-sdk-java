@@ -80,9 +80,10 @@ public class AutomationReport implements AdditionalDataHolder, BackedModel, Pars
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(14);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(16);
         deserializerMap.put("channels", (n) -> { this.setChannels(n.getCollectionOfObjectValues(AutomationChannelFigures::createFromDiscriminatorValue)); });
         deserializerMap.put("enrollSteps", (n) -> { this.setEnrollSteps(n.getCollectionOfObjectValues(AutomationEnrollFigures::createFromDiscriminatorValue)); });
+        deserializerMap.put("goalResultId", (n) -> { this.setGoalResultId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
         deserializerMap.put("links", (n) -> { this.setLinks(n.getCollectionOfObjectValues(LinkClicks::createFromDiscriminatorValue)); });
         deserializerMap.put("notifySteps", (n) -> { this.setNotifySteps(n.getCollectionOfObjectValues(AutomationNotifyFigures::createFromDiscriminatorValue)); });
         deserializerMap.put("optOutSteps", (n) -> { this.setOptOutSteps(n.getCollectionOfObjectValues(AutomationOptOutFigures::createFromDiscriminatorValue)); });
@@ -95,7 +96,16 @@ public class AutomationReport implements AdditionalDataHolder, BackedModel, Pars
         deserializerMap.put("steps", (n) -> { this.setSteps(n.getCollectionOfObjectValues(AutomationStepFigures::createFromDiscriminatorValue)); });
         deserializerMap.put("versionSteps", (n) -> { this.setVersionSteps(n.getCollectionOfObjectValues(AutomationVersionStepFigures::createFromDiscriminatorValue)); });
         deserializerMap.put("waitUntilSteps", (n) -> { this.setWaitUntilSteps(n.getCollectionOfObjectValues(AutomationWaitUntilFigures::createFromDiscriminatorValue)); });
+        deserializerMap.put("workspaceResults", (n) -> { this.setWorkspaceResults(n.getCollectionOfObjectValues(AutomationWorkspaceResult::createFromDiscriminatorValue)); });
         return deserializerMap;
+    }
+    /**
+     * Gets the goalResultId property value. The Result whose matcher is that of the goal of the live version, else of the draft, filterincluded; null when the goal is no Result
+     * @return a {@link EntityId}
+     */
+    @jakarta.annotation.Nullable
+    public EntityId getGoalResultId() {
+        return this.backingStore.get("goalResultId");
     }
     /**
      * Gets the links property value. One entry per clicked link, most clicked first
@@ -194,6 +204,14 @@ public class AutomationReport implements AdditionalDataHolder, BackedModel, Pars
         return this.backingStore.get("waitUntilSteps");
     }
     /**
+     * Gets the workspaceResults property value. Each Result after a click of any of the Automation&apos;s messages, over its whole historywhatever the period (ADR 0404), in the list&apos;s order; empty while the list is
+     * @return a {@link java.util.List<AutomationWorkspaceResult>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<AutomationWorkspaceResult> getWorkspaceResults() {
+        return this.backingStore.get("workspaceResults");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -201,6 +219,7 @@ public class AutomationReport implements AdditionalDataHolder, BackedModel, Pars
         Objects.requireNonNull(writer);
         writer.writeCollectionOfObjectValues("channels", this.getChannels());
         writer.writeCollectionOfObjectValues("enrollSteps", this.getEnrollSteps());
+        writer.writeObjectValue("goalResultId", this.getGoalResultId());
         writer.writeCollectionOfObjectValues("links", this.getLinks());
         writer.writeCollectionOfObjectValues("notifySteps", this.getNotifySteps());
         writer.writeCollectionOfObjectValues("optOutSteps", this.getOptOutSteps());
@@ -213,6 +232,7 @@ public class AutomationReport implements AdditionalDataHolder, BackedModel, Pars
         writer.writeCollectionOfObjectValues("steps", this.getSteps());
         writer.writeCollectionOfObjectValues("versionSteps", this.getVersionSteps());
         writer.writeCollectionOfObjectValues("waitUntilSteps", this.getWaitUntilSteps());
+        writer.writeCollectionOfObjectValues("workspaceResults", this.getWorkspaceResults());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -243,6 +263,13 @@ public class AutomationReport implements AdditionalDataHolder, BackedModel, Pars
      */
     public void setEnrollSteps(@jakarta.annotation.Nullable final java.util.List<AutomationEnrollFigures> value) {
         this.backingStore.set("enrollSteps", value);
+    }
+    /**
+     * Sets the goalResultId property value. The Result whose matcher is that of the goal of the live version, else of the draft, filterincluded; null when the goal is no Result
+     * @param value Value to set for the goalResultId property.
+     */
+    public void setGoalResultId(@jakarta.annotation.Nullable final EntityId value) {
+        this.backingStore.set("goalResultId", value);
     }
     /**
      * Sets the links property value. One entry per clicked link, most clicked first
@@ -327,5 +354,12 @@ public class AutomationReport implements AdditionalDataHolder, BackedModel, Pars
      */
     public void setWaitUntilSteps(@jakarta.annotation.Nullable final java.util.List<AutomationWaitUntilFigures> value) {
         this.backingStore.set("waitUntilSteps", value);
+    }
+    /**
+     * Sets the workspaceResults property value. Each Result after a click of any of the Automation&apos;s messages, over its whole historywhatever the period (ADR 0404), in the list&apos;s order; empty while the list is
+     * @param value Value to set for the workspaceResults property.
+     */
+    public void setWorkspaceResults(@jakarta.annotation.Nullable final java.util.List<AutomationWorkspaceResult> value) {
+        this.backingStore.set("workspaceResults", value);
     }
 }

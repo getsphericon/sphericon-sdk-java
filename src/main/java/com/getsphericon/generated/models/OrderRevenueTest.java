@@ -51,11 +51,11 @@ public class OrderRevenueTest implements AdditionalDataHolder, BackedModel, Pars
         return value;
     }
     /**
-     * Gets the amount property value. The bound in the minor unit of `currency` (cents for USD, whole yen for JPY): zero or more
-     * @return a {@link Long}
+     * Gets the amount property value. The bound, a decimal string in the main unit of `currency`, such as `50.00` or `50` for USD: zero ormore, and refused with more decimal places than ISO 4217 gives the currency
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public Long getAmount() {
+    public String getAmount() {
         return this.backingStore.get("amount");
     }
     /**
@@ -81,7 +81,7 @@ public class OrderRevenueTest implements AdditionalDataHolder, BackedModel, Pars
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
-        deserializerMap.put("amount", (n) -> { this.setAmount(n.getLongValue()); });
+        deserializerMap.put("amount", (n) -> { this.setAmount(n.getStringValue()); });
         deserializerMap.put("currency", (n) -> { this.setCurrency(n.getStringValue()); });
         deserializerMap.put("line", (n) -> { this.setLine(n.getObjectValue(LineFilter::createFromDiscriminatorValue)); });
         deserializerMap.put("measure", (n) -> { this.setMeasure(n.getEnumValue(OrderRevenueTestMeasure::forValue)); });
@@ -127,7 +127,7 @@ public class OrderRevenueTest implements AdditionalDataHolder, BackedModel, Pars
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeLongValue("amount", this.getAmount());
+        writer.writeStringValue("amount", this.getAmount());
         writer.writeStringValue("currency", this.getCurrency());
         writer.writeObjectValue("line", this.getLine());
         writer.writeEnumValue("measure", this.getMeasure());
@@ -143,10 +143,10 @@ public class OrderRevenueTest implements AdditionalDataHolder, BackedModel, Pars
         this.backingStore.set("additionalData", value);
     }
     /**
-     * Sets the amount property value. The bound in the minor unit of `currency` (cents for USD, whole yen for JPY): zero or more
+     * Sets the amount property value. The bound, a decimal string in the main unit of `currency`, such as `50.00` or `50` for USD: zero ormore, and refused with more decimal places than ISO 4217 gives the currency
      * @param value Value to set for the amount property.
      */
-    public void setAmount(@jakarta.annotation.Nullable final Long value) {
+    public void setAmount(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("amount", value);
     }
     /**

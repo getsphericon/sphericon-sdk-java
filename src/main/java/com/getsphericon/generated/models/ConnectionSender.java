@@ -78,7 +78,7 @@ public class ConnectionSender implements AdditionalDataHolder, BackedModel, Pars
         return this.backingStore.get("id");
     }
     /**
-     * Gets the name property value. At most 100 characters; surrounding spaces are trimmed, and a name empty then is refused (400)
+     * Gets the name property value. Surrounding spaces are trimmed; a name empty then is refused (400)
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -118,7 +118,7 @@ public class ConnectionSender implements AdditionalDataHolder, BackedModel, Pars
         this.backingStore.set("id", value);
     }
     /**
-     * Sets the name property value. At most 100 characters; surrounding spaces are trimmed, and a name empty then is refused (400)
+     * Sets the name property value. Surrounding spaces are trimmed; a name empty then is refused (400)
      * @param value Value to set for the name property.
      */
     public void setName(@jakarta.annotation.Nullable final String value) {

@@ -96,7 +96,7 @@ public class ContactExportDocument implements AdditionalDataHolder, BackedModel,
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
         deserializerMap.put("broadcastRecipients", (n) -> { this.setBroadcastRecipients(n.getCollectionOfObjectValues(ContactExportBroadcastRecipient::createFromDiscriminatorValue)); });
         deserializerMap.put("confirmations", (n) -> { this.setConfirmations(n.getCollectionOfObjectValues(ContactExportConfirmation::createFromDiscriminatorValue)); });
         deserializerMap.put("contact", (n) -> { this.setContact(n.getObjectValue(ContactExportContact::createFromDiscriminatorValue)); });
@@ -106,6 +106,7 @@ public class ContactExportDocument implements AdditionalDataHolder, BackedModel,
         deserializerMap.put("tags", (n) -> { this.setTags(n.getCollectionOfObjectValues(ContactExportTag::createFromDiscriminatorValue)); });
         deserializerMap.put("unsubscribes", (n) -> { this.setUnsubscribes(n.getCollectionOfObjectValues(ContactExportUnsubscribe::createFromDiscriminatorValue)); });
         deserializerMap.put("visitors", (n) -> { this.setVisitors(n.getCollectionOfObjectValues(ContactExportVisitor::createFromDiscriminatorValue)); });
+        deserializerMap.put("whatsappUserIds", (n) -> { this.setWhatsappUserIds(n.getCollectionOfObjectValues(ContactExportWhatsappUserId::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
@@ -149,6 +150,14 @@ public class ContactExportDocument implements AdditionalDataHolder, BackedModel,
         return this.backingStore.get("visitors");
     }
     /**
+     * Gets the whatsappUserIds property value. WhatsApp user ids of the contact&apos;s number
+     * @return a {@link java.util.List<ContactExportWhatsappUserId>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<ContactExportWhatsappUserId> getWhatsappUserIds() {
+        return this.backingStore.get("whatsappUserIds");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -163,6 +172,7 @@ public class ContactExportDocument implements AdditionalDataHolder, BackedModel,
         writer.writeCollectionOfObjectValues("tags", this.getTags());
         writer.writeCollectionOfObjectValues("unsubscribes", this.getUnsubscribes());
         writer.writeCollectionOfObjectValues("visitors", this.getVisitors());
+        writer.writeCollectionOfObjectValues("whatsappUserIds", this.getWhatsappUserIds());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -242,5 +252,12 @@ public class ContactExportDocument implements AdditionalDataHolder, BackedModel,
      */
     public void setVisitors(@jakarta.annotation.Nullable final java.util.List<ContactExportVisitor> value) {
         this.backingStore.set("visitors", value);
+    }
+    /**
+     * Sets the whatsappUserIds property value. WhatsApp user ids of the contact&apos;s number
+     * @param value Value to set for the whatsappUserIds property.
+     */
+    public void setWhatsappUserIds(@jakarta.annotation.Nullable final java.util.List<ContactExportWhatsappUserId> value) {
+        this.backingStore.set("whatsappUserIds", value);
     }
 }

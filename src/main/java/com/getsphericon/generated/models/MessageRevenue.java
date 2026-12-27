@@ -51,11 +51,11 @@ public class MessageRevenue implements AdditionalDataHolder, BackedModel, Parsab
         return value;
     }
     /**
-     * Gets the amount property value. Net revenue of those Orders, in the minor unit of the Reporting currency (cents for USD)
-     * @return a {@link Long}
+     * Gets the amount property value. Net revenue of those Orders
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public Long getAmount() {
+    public String getAmount() {
         return this.backingStore.get("amount");
     }
     /**
@@ -73,7 +73,7 @@ public class MessageRevenue implements AdditionalDataHolder, BackedModel, Parsab
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
-        deserializerMap.put("amount", (n) -> { this.setAmount(n.getLongValue()); });
+        deserializerMap.put("amount", (n) -> { this.setAmount(n.getStringValue()); });
         deserializerMap.put("orders", (n) -> { this.setOrders(n.getIntegerValue()); });
         deserializerMap.put("reportingCurrency", (n) -> { this.setReportingCurrency(n.getObjectValue(CurrencyCode::createFromDiscriminatorValue)); });
         return deserializerMap;
@@ -100,7 +100,7 @@ public class MessageRevenue implements AdditionalDataHolder, BackedModel, Parsab
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeLongValue("amount", this.getAmount());
+        writer.writeStringValue("amount", this.getAmount());
         writer.writeIntegerValue("orders", this.getOrders());
         writer.writeObjectValue("reportingCurrency", this.getReportingCurrency());
         writer.writeAdditionalData(this.getAdditionalData());
@@ -113,10 +113,10 @@ public class MessageRevenue implements AdditionalDataHolder, BackedModel, Parsab
         this.backingStore.set("additionalData", value);
     }
     /**
-     * Sets the amount property value. Net revenue of those Orders, in the minor unit of the Reporting currency (cents for USD)
+     * Sets the amount property value. Net revenue of those Orders
      * @param value Value to set for the amount property.
      */
-    public void setAmount(@jakarta.annotation.Nullable final Long value) {
+    public void setAmount(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("amount", value);
     }
     /**

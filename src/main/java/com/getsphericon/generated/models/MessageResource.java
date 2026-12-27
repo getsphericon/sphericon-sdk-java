@@ -171,7 +171,7 @@ public class MessageResource implements AdditionalDataHolder, BackedModel, Parsa
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(24);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(25);
         deserializerMap.put("automationId", (n) -> { this.setAutomationId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
         deserializerMap.put("bouncedAt", (n) -> { this.setBouncedAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         deserializerMap.put("broadcastId", (n) -> { this.setBroadcastId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
@@ -188,6 +188,7 @@ public class MessageResource implements AdditionalDataHolder, BackedModel, Parsa
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("kind", (n) -> { this.setKind(n.getEnumValue(MessageKind::forValue)); });
         deserializerMap.put("openedAt", (n) -> { this.setOpenedAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
+        deserializerMap.put("readAt", (n) -> { this.setReadAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         deserializerMap.put("sentAt", (n) -> { this.setSentAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         deserializerMap.put("skippedReason", (n) -> { this.setSkippedReason(n.getEnumValue(SkippedReason::forValue)); });
         deserializerMap.put("subject", (n) -> { this.setSubject(n.getObjectValue(MessageResourceSubject::createFromDiscriminatorValue)); });
@@ -221,6 +222,14 @@ public class MessageResource implements AdditionalDataHolder, BackedModel, Parsa
     @jakarta.annotation.Nullable
     public Timestamp getOpenedAt() {
         return this.backingStore.get("openedAt");
+    }
+    /**
+     * Gets the readAt property value. When the person read the message (WhatsApp); it is no open
+     * @return a {@link Timestamp}
+     */
+    @jakarta.annotation.Nullable
+    public Timestamp getReadAt() {
+        return this.backingStore.get("readAt");
     }
     /**
      * Gets the sentAt property value. When the provider accepted the message
@@ -263,7 +272,7 @@ public class MessageResource implements AdditionalDataHolder, BackedModel, Parsa
         return this.backingStore.get("tracked");
     }
     /**
-     * Gets the undeliveredAt property value. When the provider reported the message undelivered (SMS)
+     * Gets the undeliveredAt property value. When the provider reported the message undelivered (SMS, WhatsApp)
      * @return a {@link Timestamp}
      */
     @jakarta.annotation.Nullable
@@ -308,6 +317,7 @@ public class MessageResource implements AdditionalDataHolder, BackedModel, Parsa
         writer.writeStringValue("id", this.getId());
         writer.writeEnumValue("kind", this.getKind());
         writer.writeObjectValue("openedAt", this.getOpenedAt());
+        writer.writeObjectValue("readAt", this.getReadAt());
         writer.writeObjectValue("sentAt", this.getSentAt());
         writer.writeEnumValue("skippedReason", this.getSkippedReason());
         writer.writeObjectValue("subject", this.getSubject());
@@ -446,6 +456,13 @@ public class MessageResource implements AdditionalDataHolder, BackedModel, Parsa
         this.backingStore.set("openedAt", value);
     }
     /**
+     * Sets the readAt property value. When the person read the message (WhatsApp); it is no open
+     * @param value Value to set for the readAt property.
+     */
+    public void setReadAt(@jakarta.annotation.Nullable final Timestamp value) {
+        this.backingStore.set("readAt", value);
+    }
+    /**
      * Sets the sentAt property value. When the provider accepted the message
      * @param value Value to set for the sentAt property.
      */
@@ -481,7 +498,7 @@ public class MessageResource implements AdditionalDataHolder, BackedModel, Parsa
         this.backingStore.set("tracked", value);
     }
     /**
-     * Sets the undeliveredAt property value. When the provider reported the message undelivered (SMS)
+     * Sets the undeliveredAt property value. When the provider reported the message undelivered (SMS, WhatsApp)
      * @param value Value to set for the undeliveredAt property.
      */
     public void setUndeliveredAt(@jakarta.annotation.Nullable final Timestamp value) {

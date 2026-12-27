@@ -1,8 +1,10 @@
 package com.getsphericon.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
+import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
+import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.store.BackedModel;
 import com.microsoft.kiota.store.BackingStore;
@@ -113,7 +115,7 @@ public class IntegrationResource implements AdditionalDataHolder, BackedModel, P
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(16);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(18);
         deserializerMap.put("channel", (n) -> { this.setChannel(n.getEnumValue(IntegrationChannel::forValue)); });
         deserializerMap.put("config", (n) -> { this.setConfig(n.getObjectValue(IntegrationConfig::createFromDiscriminatorValue)); });
         deserializerMap.put("connectionHold", (n) -> { this.setConnectionHold(n.getEnumValue(HoldReason::forValue)); });
@@ -128,6 +130,8 @@ public class IntegrationResource implements AdditionalDataHolder, BackedModel, P
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("provider", (n) -> { this.setProvider(n.getStringValue()); });
         deserializerMap.put("revision", (n) -> { this.setRevision(n.getIntegerValue()); });
+        deserializerMap.put("senderHold", (n) -> { this.setSenderHold(n.getEnumValue(HoldReason::forValue)); });
+        deserializerMap.put("throughputPerSecond", (n) -> { this.setThroughputPerSecond(n.getObjectValue(IntegrationResourceThroughputPerSecond::createFromDiscriminatorValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("warnings", (n) -> { this.setWarnings(n.getCollectionOfObjectValues(SenderWarning::createFromDiscriminatorValue)); });
         return deserializerMap;
@@ -197,6 +201,22 @@ public class IntegrationResource implements AdditionalDataHolder, BackedModel, P
         return this.backingStore.get("revision");
     }
     /**
+     * Gets the senderHold property value. Why the Provider holds this sender alone (ADR 0403): `provider_refused` for a blocked number or account of it, its payment, or a number not connected, until the Integration is saved again; null when nothing does. A refusal of the whole account is `connectionHold`.
+     * @return a {@link HoldReason}
+     */
+    @jakarta.annotation.Nullable
+    public HoldReason getSenderHold() {
+        return this.backingStore.get("senderHold");
+    }
+    /**
+     * Gets the throughputPerSecond property value. The messages a second the Provider takes through this sender, its own Provider limit under its Connection&apos;s (ADR 0403), as the Provider reports it; null when it reports none. Nobody sets it by hand.
+     * @return a {@link IntegrationResourceThroughputPerSecond}
+     */
+    @jakarta.annotation.Nullable
+    public IntegrationResourceThroughputPerSecond getThroughputPerSecond() {
+        return this.backingStore.get("throughputPerSecond");
+    }
+    /**
      * Gets the updatedAt property value. Last update timestamp
      * @return a {@link OffsetDateTime}
      */
@@ -232,6 +252,8 @@ public class IntegrationResource implements AdditionalDataHolder, BackedModel, P
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("provider", this.getProvider());
         writer.writeIntegerValue("revision", this.getRevision());
+        writer.writeEnumValue("senderHold", this.getSenderHold());
+        writer.writeObjectValue("throughputPerSecond", this.getThroughputPerSecond());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeCollectionOfObjectValues("warnings", this.getWarnings());
         writer.writeAdditionalData(this.getAdditionalData());
@@ -350,6 +372,20 @@ public class IntegrationResource implements AdditionalDataHolder, BackedModel, P
         this.backingStore.set("revision", value);
     }
     /**
+     * Sets the senderHold property value. Why the Provider holds this sender alone (ADR 0403): `provider_refused` for a blocked number or account of it, its payment, or a number not connected, until the Integration is saved again; null when nothing does. A refusal of the whole account is `connectionHold`.
+     * @param value Value to set for the senderHold property.
+     */
+    public void setSenderHold(@jakarta.annotation.Nullable final HoldReason value) {
+        this.backingStore.set("senderHold", value);
+    }
+    /**
+     * Sets the throughputPerSecond property value. The messages a second the Provider takes through this sender, its own Provider limit under its Connection&apos;s (ADR 0403), as the Provider reports it; null when it reports none. Nobody sets it by hand.
+     * @param value Value to set for the throughputPerSecond property.
+     */
+    public void setThroughputPerSecond(@jakarta.annotation.Nullable final IntegrationResourceThroughputPerSecond value) {
+        this.backingStore.set("throughputPerSecond", value);
+    }
+    /**
      * Sets the updatedAt property value. Last update timestamp
      * @param value Value to set for the updatedAt property.
      */
@@ -362,5 +398,107 @@ public class IntegrationResource implements AdditionalDataHolder, BackedModel, P
      */
     public void setWarnings(@jakarta.annotation.Nullable final java.util.List<SenderWarning> value) {
         this.backingStore.set("warnings", value);
+    }
+    /**
+     * Composed type wrapper for classes {@link Integer}, {@link IntegrationResourceThroughputPerSecondMember1}
+     */
+    @jakarta.annotation.Generated("com.microsoft.kiota")
+    public static class IntegrationResourceThroughputPerSecond implements BackedModel, ComposedTypeWrapper, Parsable {
+        /**
+         * Stores model information.
+         */
+        @jakarta.annotation.Nonnull
+        protected BackingStore backingStore;
+        /**
+         * Instantiates a new {@link IntegrationResourceThroughputPerSecond} and sets the default values.
+         */
+        public IntegrationResourceThroughputPerSecond() {
+            this.backingStore = BackingStoreFactorySingleton.instance.createBackingStore();
+        }
+        /**
+         * Creates a new instance of the appropriate class based on discriminator value
+         * @param parseNode The parse node to use to read the discriminator value and create the object
+         * @return a {@link IntegrationResourceThroughputPerSecond}
+         */
+        @jakarta.annotation.Nonnull
+        public static IntegrationResourceThroughputPerSecond createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+            Objects.requireNonNull(parseNode);
+            final IntegrationResourceThroughputPerSecond result = new IntegrationResourceThroughputPerSecond();
+            if (parseNode.getIntegerValue() != null) {
+                result.setInteger(parseNode.getIntegerValue());
+            } else {
+                result.setIntegrationResourceThroughputPerSecondMember1(new IntegrationResourceThroughputPerSecondMember1());
+            }
+            return result;
+        }
+        /**
+         * Gets the backingStore property value. Stores model information.
+         * @return a {@link BackingStore}
+         */
+        @jakarta.annotation.Nonnull
+        public BackingStore getBackingStore() {
+            return this.backingStore;
+        }
+        /**
+         * The deserialization information for the current model
+         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
+         */
+        @jakarta.annotation.Nonnull
+        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
+            if (this.getIntegrationResourceThroughputPerSecondMember1() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getIntegrationResourceThroughputPerSecondMember1());
+            }
+            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
+        }
+        /**
+         * Gets the integer property value. Composed type representation for type {@link Integer}
+         * @return a {@link Integer}
+         */
+        @jakarta.annotation.Nullable
+        public Integer getInteger() {
+            return this.backingStore.get("integer");
+        }
+        /**
+         * Gets the IntegrationResource_throughputPerSecondMember1 property value. Composed type representation for type {@link IntegrationResourceThroughputPerSecondMember1}
+         * @return a {@link IntegrationResourceThroughputPerSecondMember1}
+         */
+        @jakarta.annotation.Nullable
+        public IntegrationResourceThroughputPerSecondMember1 getIntegrationResourceThroughputPerSecondMember1() {
+            return this.backingStore.get("integrationResourceThroughputPerSecondMember1");
+        }
+        /**
+         * Serializes information the current object
+         * @param writer Serialization writer to use to serialize this model
+         */
+        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
+            Objects.requireNonNull(writer);
+            if (this.getInteger() != null) {
+                writer.writeIntegerValue(null, this.getInteger());
+            } else {
+                writer.writeObjectValue(null, this.getIntegrationResourceThroughputPerSecondMember1());
+            }
+        }
+        /**
+         * Sets the backingStore property value. Stores model information.
+         * @param value Value to set for the backingStore property.
+         */
+        public void setBackingStore(@jakarta.annotation.Nonnull final BackingStore value) {
+            Objects.requireNonNull(value);
+            this.backingStore = value;
+        }
+        /**
+         * Sets the integer property value. Composed type representation for type {@link Integer}
+         * @param value Value to set for the integer property.
+         */
+        public void setInteger(@jakarta.annotation.Nullable final Integer value) {
+            this.backingStore.set("integer", value);
+        }
+        /**
+         * Sets the IntegrationResource_throughputPerSecondMember1 property value. Composed type representation for type {@link IntegrationResourceThroughputPerSecondMember1}
+         * @param value Value to set for the IntegrationResource_throughputPerSecondMember1 property.
+         */
+        public void setIntegrationResourceThroughputPerSecondMember1(@jakarta.annotation.Nullable final IntegrationResourceThroughputPerSecondMember1 value) {
+            this.backingStore.set("integrationResourceThroughputPerSecondMember1", value);
+        }
     }
 }
