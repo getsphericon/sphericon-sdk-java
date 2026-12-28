@@ -14,7 +14,8 @@ public enum SyncRunErrorCode implements ValuedEnum {
     Settings_rejected("settings_rejected"),
     Records_rejected("records_rejected"),
     Stream_unsupported("stream_unsupported"),
-    Service_unavailable("service_unavailable");
+    Service_unavailable("service_unavailable"),
+    Request_refused("request_refused");
     public final String value;
     SyncRunErrorCode(final String value) {
         this.value = value;
@@ -32,6 +33,7 @@ public enum SyncRunErrorCode implements ValuedEnum {
             case "records_rejected": return Records_rejected;
             case "stream_unsupported": return Stream_unsupported;
             case "service_unavailable": return Service_unavailable;
+            case "request_refused": return Request_refused;
             default: return null;
         }
     }

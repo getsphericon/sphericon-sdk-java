@@ -4,7 +4,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * How an SMS sender&apos;s callbacks reach the Integration&apos;s hook (ADR 0308).
+ * How the callbacks of an SMS or a WhatsApp sender reach the Integration&apos;s hook (ADR 0308).
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum CallbackSetup implements ValuedEnum {

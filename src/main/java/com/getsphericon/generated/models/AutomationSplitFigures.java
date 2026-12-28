@@ -89,13 +89,14 @@ public class AutomationSplitFigures implements AdditionalDataHolder, BackedModel
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
         deserializerMap.put("absent", (n) -> { this.setAbsent(n.getCollectionOfObjectValues(AbsentFigure::createFromDiscriminatorValue)); });
         deserializerMap.put("comparisons", (n) -> { this.setComparisons(n.getCollectionOfObjectValues(PathComparison::createFromDiscriminatorValue)); });
         deserializerMap.put("conversionWindowDays", (n) -> { this.setConversionWindowDays(n.getIntegerValue()); });
         deserializerMap.put("paths", (n) -> { this.setPaths(n.getCollectionOfObjectValues(AutomationSplitPathFigures::createFromDiscriminatorValue)); });
         deserializerMap.put("stepId", (n) -> { this.setStepId(n.getUUIDValue()); });
         deserializerMap.put("version", (n) -> { this.setVersion(n.getIntegerValue()); });
+        deserializerMap.put("workspaceResults", (n) -> { this.setWorkspaceResults(n.getCollectionOfObjectValues(AutomationSplitWorkspaceResult::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
@@ -123,6 +124,14 @@ public class AutomationSplitFigures implements AdditionalDataHolder, BackedModel
         return this.backingStore.get("version");
     }
     /**
+     * Gets the workspaceResults property value. Every Result of the Workspace&apos;s list over the Split&apos;s paths, in the list&apos;s order; empty whilethe list is
+     * @return a {@link java.util.List<AutomationSplitWorkspaceResult>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<AutomationSplitWorkspaceResult> getWorkspaceResults() {
+        return this.backingStore.get("workspaceResults");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -134,6 +143,7 @@ public class AutomationSplitFigures implements AdditionalDataHolder, BackedModel
         writer.writeCollectionOfObjectValues("paths", this.getPaths());
         writer.writeUUIDValue("stepId", this.getStepId());
         writer.writeIntegerValue("version", this.getVersion());
+        writer.writeCollectionOfObjectValues("workspaceResults", this.getWorkspaceResults());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -192,5 +202,12 @@ public class AutomationSplitFigures implements AdditionalDataHolder, BackedModel
      */
     public void setVersion(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("version", value);
+    }
+    /**
+     * Sets the workspaceResults property value. Every Result of the Workspace&apos;s list over the Split&apos;s paths, in the list&apos;s order; empty whilethe list is
+     * @param value Value to set for the workspaceResults property.
+     */
+    public void setWorkspaceResults(@jakarta.annotation.Nullable final java.util.List<AutomationSplitWorkspaceResult> value) {
+        this.backingStore.set("workspaceResults", value);
     }
 }

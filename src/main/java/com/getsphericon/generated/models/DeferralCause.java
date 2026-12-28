@@ -11,6 +11,7 @@ public enum DeferralCause implements ValuedEnum {
     Provider_limit("provider_limit"),
     Send_cap("send_cap"),
     Provider("provider"),
+    Provider_not_answering("provider_not_answering"),
     Sending_window("sending_window"),
     Frequency_cap("frequency_cap");
     public final String value;
@@ -26,6 +27,7 @@ public enum DeferralCause implements ValuedEnum {
             case "provider_limit": return Provider_limit;
             case "send_cap": return Send_cap;
             case "provider": return Provider;
+            case "provider_not_answering": return Provider_not_answering;
             case "sending_window": return Sending_window;
             case "frequency_cap": return Frequency_cap;
             default: return null;

@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * One period of the Control group, from when it was set until it was reset or turned off (nullwhile it runs): the Contacts of each side and their Orders over the period, read from the OrderMovements and never stored. A Contact counts on its side from its creation, as long as it wascreated before the period ended.
+ * One period of the Control group, from when it was set until it was reset or turned off (nullwhile it runs): the Contacts of each side, their Orders over the period, read from the OrderMovements, and their Results, read from the Events; nothing of it is stored. A Contact counts on its side from its creation, as long as it wascreated before the period ended.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ControlGroupPeriodReport implements AdditionalDataHolder, BackedModel, Parsable {
@@ -81,13 +81,14 @@ public class ControlGroupPeriodReport implements AdditionalDataHolder, BackedMod
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
         deserializerMap.put("controlGroupContacts", (n) -> { this.setControlGroupContacts(n.getIntegerValue()); });
         deserializerMap.put("endedAt", (n) -> { this.setEndedAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         deserializerMap.put("orderingShare", (n) -> { this.setOrderingShare(n.getObjectValue(ControlGroupComparison::createFromDiscriminatorValue)); });
         deserializerMap.put("ordersPerContact", (n) -> { this.setOrdersPerContact(n.getObjectValue(ControlGroupComparison::createFromDiscriminatorValue)); });
         deserializerMap.put("reportingCurrency", (n) -> { this.setReportingCurrency(n.getObjectValue(CurrencyCode::createFromDiscriminatorValue)); });
         deserializerMap.put("restContacts", (n) -> { this.setRestContacts(n.getIntegerValue()); });
+        deserializerMap.put("results", (n) -> { this.setResults(n.getCollectionOfObjectValues(ControlGroupResultComparison::createFromDiscriminatorValue)); });
         deserializerMap.put("revenuePerContact", (n) -> { this.setRevenuePerContact(n.getObjectValue(ControlGroupComparison::createFromDiscriminatorValue)); });
         deserializerMap.put("share", (n) -> { this.setShare(n.getIntegerValue()); });
         deserializerMap.put("startedAt", (n) -> { this.setStartedAt(n.getOffsetDateTimeValue()); });
@@ -126,6 +127,14 @@ public class ControlGroupPeriodReport implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("restContacts");
     }
     /**
+     * Gets the results property value. Every Result of the Workspace&apos;s Results list, in the list&apos;s order; empty while the list is
+     * @return a {@link java.util.List<ControlGroupResultComparison>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<ControlGroupResultComparison> getResults() {
+        return this.backingStore.get("results");
+    }
+    /**
      * Gets the revenuePerContact property value. Net revenue per Contact of the Orders&apos; Movements in the period, in the main unit of theReporting currency (dollars for USD); Orders in another currency count nowhere
      * @return a {@link ControlGroupComparison}
      */
@@ -161,6 +170,7 @@ public class ControlGroupPeriodReport implements AdditionalDataHolder, BackedMod
         writer.writeObjectValue("ordersPerContact", this.getOrdersPerContact());
         writer.writeObjectValue("reportingCurrency", this.getReportingCurrency());
         writer.writeIntegerValue("restContacts", this.getRestContacts());
+        writer.writeCollectionOfObjectValues("results", this.getResults());
         writer.writeObjectValue("revenuePerContact", this.getRevenuePerContact());
         writer.writeIntegerValue("share", this.getShare());
         writer.writeOffsetDateTimeValue("startedAt", this.getStartedAt());
@@ -222,6 +232,13 @@ public class ControlGroupPeriodReport implements AdditionalDataHolder, BackedMod
      */
     public void setRestContacts(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("restContacts", value);
+    }
+    /**
+     * Sets the results property value. Every Result of the Workspace&apos;s Results list, in the list&apos;s order; empty while the list is
+     * @param value Value to set for the results property.
+     */
+    public void setResults(@jakarta.annotation.Nullable final java.util.List<ControlGroupResultComparison> value) {
+        this.backingStore.set("results", value);
     }
     /**
      * Sets the revenuePerContact property value. Net revenue per Contact of the Orders&apos; Movements in the period, in the main unit of theReporting currency (dollars for USD); Orders in another currency count nowhere

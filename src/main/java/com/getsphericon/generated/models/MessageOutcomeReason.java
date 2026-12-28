@@ -9,7 +9,7 @@ public enum MessageOutcomeReason implements ValuedEnum {
     Unsubscribed_everything("unsubscribed_everything"),
     Unsubscribed_source("unsubscribed_source"),
     Control_group("control_group"),
-    Unconfirmed("unconfirmed"),
+    No_confirmation("no_confirmation"),
     No_destination("no_destination"),
     Contact_erased("contact_erased"),
     No_local_time("no_local_time"),
@@ -35,7 +35,7 @@ public enum MessageOutcomeReason implements ValuedEnum {
             case "unsubscribed_everything": return Unsubscribed_everything;
             case "unsubscribed_source": return Unsubscribed_source;
             case "control_group": return Control_group;
-            case "unconfirmed": return Unconfirmed;
+            case "no_confirmation": return No_confirmation;
             case "no_destination": return No_destination;
             case "contact_erased": return Contact_erased;
             case "no_local_time": return No_local_time;

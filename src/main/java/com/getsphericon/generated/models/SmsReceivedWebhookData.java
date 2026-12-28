@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * The data of `sms.received`
+ * The data of `sms.received`, a message from the person to the Workspace
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class SmsReceivedWebhookData implements AdditionalDataHolder, BackedModel, Parsable {

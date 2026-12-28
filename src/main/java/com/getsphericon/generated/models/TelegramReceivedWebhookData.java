@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * The data of `telegram.received`
+ * The data of `telegram.received`, a message from the person to the Workspace
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class TelegramReceivedWebhookData implements AdditionalDataHolder, BackedModel, Parsable {

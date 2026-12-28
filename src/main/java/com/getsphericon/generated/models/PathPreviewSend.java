@@ -89,7 +89,7 @@ public class PathPreviewSend implements AdditionalDataHolder, BackedModel, Parsa
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(11);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(12);
         deserializerMap.put("buttons", (n) -> { this.setButtons(n.getCollectionOfObjectValues(PreviewMessageButton::createFromDiscriminatorValue)); });
         deserializerMap.put("deferralCause", (n) -> { this.setDeferralCause(n.getEnumValue(DeferralCause::forValue)); });
         deserializerMap.put("deferredUntil", (n) -> { this.setDeferredUntil(n.getOffsetDateTimeValue()); });
@@ -101,10 +101,11 @@ public class PathPreviewSend implements AdditionalDataHolder, BackedModel, Parsa
         deserializerMap.put("subject", (n) -> { this.setSubject(n.getStringValue()); });
         deserializerMap.put("text", (n) -> { this.setText(n.getStringValue()); });
         deserializerMap.put("verdict", (n) -> { this.setVerdict(n.getEnumValue(PreviewSendVerdict::forValue)); });
+        deserializerMap.put("whatsapp", (n) -> { this.setWhatsapp(n.getObjectValue(PathPreviewWhatsApp::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
-     * Gets the holdReason property value. Why the send would be held: its Sending setup is not ready.
+     * Gets the holdReason property value. Why the send would be held: its Sending setup is not ready, or its WhatsApp template cannot be sent.
      * @return a {@link HoldReason}
      */
     @jakarta.annotation.Nullable
@@ -168,6 +169,14 @@ public class PathPreviewSend implements AdditionalDataHolder, BackedModel, Parsa
         return this.backingStore.get("verdict");
     }
     /**
+     * Gets the whatsapp property value. The WhatsApp template message a send Step would send: the values rendered for the Contact. Meta keeps the template&apos;s text, which the Integration&apos;s template list reads.
+     * @return a {@link PathPreviewWhatsApp}
+     */
+    @jakarta.annotation.Nullable
+    public PathPreviewWhatsApp getWhatsapp() {
+        return this.backingStore.get("whatsapp");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -184,6 +193,7 @@ public class PathPreviewSend implements AdditionalDataHolder, BackedModel, Parsa
         writer.writeStringValue("subject", this.getSubject());
         writer.writeStringValue("text", this.getText());
         writer.writeEnumValue("verdict", this.getVerdict());
+        writer.writeObjectValue("whatsapp", this.getWhatsapp());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -223,7 +233,7 @@ public class PathPreviewSend implements AdditionalDataHolder, BackedModel, Parsa
         this.backingStore.set("deferredUntil", value);
     }
     /**
-     * Sets the holdReason property value. Why the send would be held: its Sending setup is not ready.
+     * Sets the holdReason property value. Why the send would be held: its Sending setup is not ready, or its WhatsApp template cannot be sent.
      * @param value Value to set for the holdReason property.
      */
     public void setHoldReason(@jakarta.annotation.Nullable final HoldReason value) {
@@ -277,5 +287,12 @@ public class PathPreviewSend implements AdditionalDataHolder, BackedModel, Parsa
      */
     public void setVerdict(@jakarta.annotation.Nullable final PreviewSendVerdict value) {
         this.backingStore.set("verdict", value);
+    }
+    /**
+     * Sets the whatsapp property value. The WhatsApp template message a send Step would send: the values rendered for the Contact. Meta keeps the template&apos;s text, which the Integration&apos;s template list reads.
+     * @param value Value to set for the whatsapp property.
+     */
+    public void setWhatsapp(@jakarta.annotation.Nullable final PathPreviewWhatsApp value) {
+        this.backingStore.set("whatsapp", value);
     }
 }

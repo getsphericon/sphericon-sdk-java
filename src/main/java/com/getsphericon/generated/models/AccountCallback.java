@@ -71,7 +71,7 @@ public class AccountCallback implements AdditionalDataHolder, BackedModel, Parsa
         return deserializerMap;
     }
     /**
-     * Gets the setup property value. How an SMS sender&apos;s callbacks reach the Integration&apos;s hook (ADR 0308).
+     * Gets the setup property value. How the callbacks of an SMS or a WhatsApp sender reach the Integration&apos;s hook (ADR 0308).
      * @return a {@link CallbackSetup}
      */
     @jakarta.annotation.Nullable
@@ -121,7 +121,7 @@ public class AccountCallback implements AdditionalDataHolder, BackedModel, Parsa
         this.backingStore = value;
     }
     /**
-     * Sets the setup property value. How an SMS sender&apos;s callbacks reach the Integration&apos;s hook (ADR 0308).
+     * Sets the setup property value. How the callbacks of an SMS or a WhatsApp sender reach the Integration&apos;s hook (ADR 0308).
      * @param value Value to set for the setup property.
      */
     public void setSetup(@jakarta.annotation.Nullable final CallbackSetup value) {

@@ -22,6 +22,7 @@ public enum AttentionKind implements ValuedEnum {
     SendCapSpent("sendCapSpent"),
     ProviderLimitSpent("providerLimitSpent"),
     ScheduledBroadcastOverSendCap("scheduledBroadcastOverSendCap"),
+    ScheduledBroadcastOverProviderLimit("scheduledBroadcastOverProviderLimit"),
     ConnectionProviderProbation("connectionProviderProbation"),
     ConnectionProviderSandbox("connectionProviderSandbox"),
     EnrollmentsFailed("enrollmentsFailed"),
@@ -61,6 +62,7 @@ public enum AttentionKind implements ValuedEnum {
             case "sendCapSpent": return SendCapSpent;
             case "providerLimitSpent": return ProviderLimitSpent;
             case "scheduledBroadcastOverSendCap": return ScheduledBroadcastOverSendCap;
+            case "scheduledBroadcastOverProviderLimit": return ScheduledBroadcastOverProviderLimit;
             case "connectionProviderProbation": return ConnectionProviderProbation;
             case "connectionProviderSandbox": return ConnectionProviderSandbox;
             case "enrollmentsFailed": return EnrollmentsFailed;

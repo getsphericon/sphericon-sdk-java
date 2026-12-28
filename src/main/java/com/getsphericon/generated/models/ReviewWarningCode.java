@@ -10,6 +10,7 @@ import java.util.Objects;
 public enum ReviewWarningCode implements ValuedEnum {
     Content("content"),
     Send_cap("send_cap"),
+    Provider_limit("provider_limit"),
     Volume_jump("volume_jump");
     public final String value;
     ReviewWarningCode(final String value) {
@@ -23,6 +24,7 @@ public enum ReviewWarningCode implements ValuedEnum {
         switch(searchValue) {
             case "content": return Content;
             case "send_cap": return Send_cap;
+            case "provider_limit": return Provider_limit;
             case "volume_jump": return Volume_jump;
             default: return null;
         }

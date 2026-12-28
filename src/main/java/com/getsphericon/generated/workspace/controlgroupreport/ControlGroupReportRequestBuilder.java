@@ -36,7 +36,7 @@ public class ControlGroupReportRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/workspace/control-group-report", rawUrl);
     }
     /**
-     * Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that orderedand their Orders per Contact, with each difference (the rest&apos;s minus the Control group&apos;s) andits 95% confidence interval. Use it, not credited revenue, to tell what the marketing adds: acredited Order may have come anyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the console.
+     * Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that ordered,their Orders per Contact and, per Result of the Results list, the share of them with it, witheach difference (the rest&apos;s minus the Control group&apos;s) and its 95% confidence interval. Use it,not credited figures, to tell what the marketing adds: a credited Order or Result may have comeanyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the console.
      * @return a {@link ControlGroupReport}
      * @throws ProblemDetails When receiving a 429 status code
      * @throws ProblemDetails When receiving a 4XX or 5XX status code
@@ -46,7 +46,7 @@ public class ControlGroupReportRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that orderedand their Orders per Contact, with each difference (the rest&apos;s minus the Control group&apos;s) andits 95% confidence interval. Use it, not credited revenue, to tell what the marketing adds: acredited Order may have come anyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the console.
+     * Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that ordered,their Orders per Contact and, per Result of the Results list, the share of them with it, witheach difference (the rest&apos;s minus the Control group&apos;s) and its 95% confidence interval. Use it,not credited figures, to tell what the marketing adds: a credited Order or Result may have comeanyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the console.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link ControlGroupReport}
      * @throws ProblemDetails When receiving a 429 status code
@@ -61,7 +61,7 @@ public class ControlGroupReportRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, ControlGroupReport::createFromDiscriminatorValue);
     }
     /**
-     * Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that orderedand their Orders per Contact, with each difference (the rest&apos;s minus the Control group&apos;s) andits 95% confidence interval. Use it, not credited revenue, to tell what the marketing adds: acredited Order may have come anyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the console.
+     * Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that ordered,their Orders per Contact and, per Result of the Results list, the share of them with it, witheach difference (the rest&apos;s minus the Control group&apos;s) and its 95% confidence interval. Use it,not credited figures, to tell what the marketing adds: a credited Order or Result may have comeanyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the console.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -69,7 +69,7 @@ public class ControlGroupReportRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that orderedand their Orders per Contact, with each difference (the rest&apos;s minus the Control group&apos;s) andits 95% confidence interval. Use it, not credited revenue, to tell what the marketing adds: acredited Order may have come anyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the console.
+     * Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that ordered,their Orders per Contact and, per Result of the Results list, the share of them with it, witheach difference (the rest&apos;s minus the Control group&apos;s) and its 95% confidence interval. Use it,not credited figures, to tell what the marketing adds: a credited Order or Result may have comeanyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the console.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

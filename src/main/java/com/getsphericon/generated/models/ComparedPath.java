@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 /**
- * One side of a comparison: a path, its counted samples, how many of them succeeded and thefigure&apos;s value over them
+ * One side of a comparison: a path, its counted samples, how many of them succeeded and thefigure&apos;s value over them. For a Result the samples are the counted enrollments and the successesthose with the Result
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ComparedPath implements AdditionalDataHolder, BackedModel, Parsable {
@@ -89,7 +89,7 @@ public class ComparedPath implements AdditionalDataHolder, BackedModel, Parsable
         return this.backingStore.get("pathId");
     }
     /**
-     * Gets the successes property value. Samples that succeeded: conversions, clicked messages or credited orders
+     * Gets the successes property value. Samples that succeeded: conversions, enrollments with the Result, clicked messages or creditedorders
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -146,7 +146,7 @@ public class ComparedPath implements AdditionalDataHolder, BackedModel, Parsable
         this.backingStore.set("pathId", value);
     }
     /**
-     * Sets the successes property value. Samples that succeeded: conversions, clicked messages or credited orders
+     * Sets the successes property value. Samples that succeeded: conversions, enrollments with the Result, clicked messages or creditedorders
      * @param value Value to set for the successes property.
      */
     public void setSuccesses(@jakarta.annotation.Nullable final Integer value) {

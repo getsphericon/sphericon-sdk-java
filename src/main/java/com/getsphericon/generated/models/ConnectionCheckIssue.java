@@ -12,6 +12,7 @@ public enum ConnectionCheckIssue implements ValuedEnum {
     InvalidCredentials("invalidCredentials"),
     PermissionDenied("permissionDenied"),
     SetupRequired("setupRequired"),
+    RequestRefused("requestRefused"),
     TemporarilyUnavailable("temporarilyUnavailable");
     public final String value;
     ConnectionCheckIssue(final String value) {
@@ -27,6 +28,7 @@ public enum ConnectionCheckIssue implements ValuedEnum {
             case "invalidCredentials": return InvalidCredentials;
             case "permissionDenied": return PermissionDenied;
             case "setupRequired": return SetupRequired;
+            case "requestRefused": return RequestRefused;
             case "temporarilyUnavailable": return TemporarilyUnavailable;
             default: return null;
         }

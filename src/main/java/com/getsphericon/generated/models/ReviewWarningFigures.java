@@ -68,13 +68,22 @@ public class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("busiestDay");
     }
     /**
+     * Gets the connection property value. The Connection whose Provider limit it is (`provider_limit`)
+     * @return a {@link ReviewWarningConnection}
+     */
+    @jakarta.annotation.Nullable
+    public ReviewWarningConnection getConnection() {
+        return this.backingStore.get("connection");
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
         deserializerMap.put("busiestDay", (n) -> { this.setBusiestDay(n.getIntegerValue()); });
+        deserializerMap.put("connection", (n) -> { this.setConnection(n.getObjectValue(ReviewWarningConnection::createFromDiscriminatorValue)); });
         deserializerMap.put("finishesAt", (n) -> { this.setFinishesAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("perDay", (n) -> { this.setPerDay(n.getIntegerValue()); });
         deserializerMap.put("recipients", (n) -> { this.setRecipients(n.getIntegerValue()); });
@@ -82,7 +91,7 @@ public class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, 
         return deserializerMap;
     }
     /**
-     * Gets the finishesAt property value. About when the broadcast would have gone out in full (`send_cap`)
+     * Gets the finishesAt property value. About when the broadcast would have gone out in full (`send_cap`, `provider_limit`)
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -90,7 +99,7 @@ public class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("finishesAt");
     }
     /**
-     * Gets the perDay property value. The messages per 24 hours the send cap lets broadcasts send (`send_cap`)
+     * Gets the perDay property value. The messages per 24 hours the send cap or the Provider limit lets broadcasts send (`send_cap`, `provider_limit`)
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -98,7 +107,7 @@ public class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("perDay");
     }
     /**
-     * Gets the recipients property value. The recipients the broadcast would take now (`send_cap`, `volume_jump`)
+     * Gets the recipients property value. The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`)
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -120,6 +129,7 @@ public class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, 
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeIntegerValue("busiestDay", this.getBusiestDay());
+        writer.writeObjectValue("connection", this.getConnection());
         writer.writeOffsetDateTimeValue("finishesAt", this.getFinishesAt());
         writer.writeIntegerValue("perDay", this.getPerDay());
         writer.writeIntegerValue("recipients", this.getRecipients());
@@ -149,21 +159,28 @@ public class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, 
         this.backingStore.set("busiestDay", value);
     }
     /**
-     * Sets the finishesAt property value. About when the broadcast would have gone out in full (`send_cap`)
+     * Sets the connection property value. The Connection whose Provider limit it is (`provider_limit`)
+     * @param value Value to set for the connection property.
+     */
+    public void setConnection(@jakarta.annotation.Nullable final ReviewWarningConnection value) {
+        this.backingStore.set("connection", value);
+    }
+    /**
+     * Sets the finishesAt property value. About when the broadcast would have gone out in full (`send_cap`, `provider_limit`)
      * @param value Value to set for the finishesAt property.
      */
     public void setFinishesAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("finishesAt", value);
     }
     /**
-     * Sets the perDay property value. The messages per 24 hours the send cap lets broadcasts send (`send_cap`)
+     * Sets the perDay property value. The messages per 24 hours the send cap or the Provider limit lets broadcasts send (`send_cap`, `provider_limit`)
      * @param value Value to set for the perDay property.
      */
     public void setPerDay(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("perDay", value);
     }
     /**
-     * Sets the recipients property value. The recipients the broadcast would take now (`send_cap`, `volume_jump`)
+     * Sets the recipients property value. The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`)
      * @param value Value to set for the recipients property.
      */
     public void setRecipients(@jakarta.annotation.Nullable final Integer value) {

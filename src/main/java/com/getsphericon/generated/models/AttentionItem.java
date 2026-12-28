@@ -9,6 +9,7 @@ import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.store.BackedModel;
 import com.microsoft.kiota.store.BackingStore;
 import com.microsoft.kiota.store.BackingStoreFactorySingleton;
+import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -93,7 +94,7 @@ public class AttentionItem implements AdditionalDataHolder, BackedModel, Parsabl
         return this.backingStore.get("contentRefusals");
     }
     /**
-     * Gets the count property value. How many the item stands for: failed runs of an Automation, the estimated audience of a `scheduledBroadcastOverSendCap` Broadcast, the Sender rejections of a `mailboxProviderRejectsSendingDomain` item, 1 for every other kind.
+     * Gets the count property value. How many the item stands for: failed runs of an Automation, the estimated audience of a `scheduledBroadcastOverSendCap` or `scheduledBroadcastOverProviderLimit` Broadcast, the Sender rejections of a `mailboxProviderRejectsSendingDomain` item, 1 for every other kind.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -101,21 +102,31 @@ public class AttentionItem implements AdditionalDataHolder, BackedModel, Parsabl
         return this.backingStore.get("count");
     }
     /**
+     * Gets the estimatedCompletionAt property value. When the limits are expected to have let the Broadcast out, set on a `scheduledBroadcastOverSendCap` and a `scheduledBroadcastOverProviderLimit` item only: the same estimate as the Broadcast&apos;s progress once it is sending.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getEstimatedCompletionAt() {
+        return this.backingStore.get("estimatedCompletionAt");
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(16);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(18);
         deserializerMap.put("abuse", (n) -> { this.setAbuse(n.getObjectValue(AbuseWarning::createFromDiscriminatorValue)); });
         deserializerMap.put("affectedAutomations", (n) -> { this.setAffectedAutomations(n.getCollectionOfObjectValues(AttentionAutomationObject::createFromDiscriminatorValue)); });
         deserializerMap.put("bounces", (n) -> { this.setBounces(n.getObjectValue(AttentionBounces::createFromDiscriminatorValue)); });
         deserializerMap.put("contentRefusals", (n) -> { this.setContentRefusals(n.getObjectValue(AttentionContentRefusals::createFromDiscriminatorValue)); });
         deserializerMap.put("count", (n) -> { this.setCount(n.getIntegerValue()); });
+        deserializerMap.put("estimatedCompletionAt", (n) -> { this.setEstimatedCompletionAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("holdReason", (n) -> { this.setHoldReason(n.getEnumValue(HoldReason::forValue)); });
         deserializerMap.put("kind", (n) -> { this.setKind(n.getEnumValue(AttentionKind::forValue)); });
         deserializerMap.put("mailboxProvider", (n) -> { this.setMailboxProvider(n.getEnumValue(MailboxProvider::forValue)); });
         deserializerMap.put("object", (n) -> { this.setObject(n.getObjectValue(AttentionObject::createFromDiscriminatorValue)); });
+        deserializerMap.put("providerLimit", (n) -> { this.setProviderLimit(n.getObjectValue(AttentionProviderLimit::createFromDiscriminatorValue)); });
         deserializerMap.put("severity", (n) -> { this.setSeverity(n.getEnumValue(AttentionSeverity::forValue)); });
         deserializerMap.put("since", (n) -> { this.setSince(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         deserializerMap.put("statusCode", (n) -> { this.setStatusCode(n.getObjectValue(AttentionItemStatusCode::createFromDiscriminatorValue)); });
@@ -156,6 +167,14 @@ public class AttentionItem implements AdditionalDataHolder, BackedModel, Parsabl
     @jakarta.annotation.Nullable
     public AttentionObject getObject() {
         return this.backingStore.get("object");
+    }
+    /**
+     * Gets the providerLimit property value. The Connection and what its Provider limit lets out, set on a `scheduledBroadcastOverProviderLimit` item only.
+     * @return a {@link AttentionProviderLimit}
+     */
+    @jakarta.annotation.Nullable
+    public AttentionProviderLimit getProviderLimit() {
+        return this.backingStore.get("providerLimit");
     }
     /**
      * Gets the severity property value. What happens to sending now; the list orders items by it, most urgent first. A closed set:`blocked` (some mail does not go out at all), `degraded` (mail goes out later, in part or atrisk) and `notice` (sending is not hurt now: something failed or switched itself off).
@@ -224,10 +243,12 @@ public class AttentionItem implements AdditionalDataHolder, BackedModel, Parsabl
         writer.writeObjectValue("bounces", this.getBounces());
         writer.writeObjectValue("contentRefusals", this.getContentRefusals());
         writer.writeIntegerValue("count", this.getCount());
+        writer.writeOffsetDateTimeValue("estimatedCompletionAt", this.getEstimatedCompletionAt());
         writer.writeEnumValue("holdReason", this.getHoldReason());
         writer.writeEnumValue("kind", this.getKind());
         writer.writeEnumValue("mailboxProvider", this.getMailboxProvider());
         writer.writeObjectValue("object", this.getObject());
+        writer.writeObjectValue("providerLimit", this.getProviderLimit());
         writer.writeEnumValue("severity", this.getSeverity());
         writer.writeObjectValue("since", this.getSince());
         writer.writeObjectValue("statusCode", this.getStatusCode());
@@ -281,11 +302,18 @@ public class AttentionItem implements AdditionalDataHolder, BackedModel, Parsabl
         this.backingStore.set("contentRefusals", value);
     }
     /**
-     * Sets the count property value. How many the item stands for: failed runs of an Automation, the estimated audience of a `scheduledBroadcastOverSendCap` Broadcast, the Sender rejections of a `mailboxProviderRejectsSendingDomain` item, 1 for every other kind.
+     * Sets the count property value. How many the item stands for: failed runs of an Automation, the estimated audience of a `scheduledBroadcastOverSendCap` or `scheduledBroadcastOverProviderLimit` Broadcast, the Sender rejections of a `mailboxProviderRejectsSendingDomain` item, 1 for every other kind.
      * @param value Value to set for the count property.
      */
     public void setCount(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("count", value);
+    }
+    /**
+     * Sets the estimatedCompletionAt property value. When the limits are expected to have let the Broadcast out, set on a `scheduledBroadcastOverSendCap` and a `scheduledBroadcastOverProviderLimit` item only: the same estimate as the Broadcast&apos;s progress once it is sending.
+     * @param value Value to set for the estimatedCompletionAt property.
+     */
+    public void setEstimatedCompletionAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.backingStore.set("estimatedCompletionAt", value);
     }
     /**
      * Sets the holdReason property value. The reason a broadcast is held or an automation cannot send.
@@ -314,6 +342,13 @@ public class AttentionItem implements AdditionalDataHolder, BackedModel, Parsabl
      */
     public void setObject(@jakarta.annotation.Nullable final AttentionObject value) {
         this.backingStore.set("object", value);
+    }
+    /**
+     * Sets the providerLimit property value. The Connection and what its Provider limit lets out, set on a `scheduledBroadcastOverProviderLimit` item only.
+     * @param value Value to set for the providerLimit property.
+     */
+    public void setProviderLimit(@jakarta.annotation.Nullable final AttentionProviderLimit value) {
+        this.backingStore.set("providerLimit", value);
     }
     /**
      * Sets the severity property value. What happens to sending now; the list orders items by it, most urgent first. A closed set:`blocked` (some mail does not go out at all), `degraded` (mail goes out later, in part or atrisk) and `notice` (sending is not hurt now: something failed or switched itself off).

@@ -132,7 +132,7 @@ public class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsa
         return this.backingStore.get("segmentVersion");
     }
     /**
-     * Gets the warnings property value. Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap, a jump in the sending domain&apos;s volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap
+     * Gets the warnings property value. Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap or the Provider limit, a jump in the sending domain&apos;s volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap and the Provider limit
      * @return a {@link java.util.List<ReviewWarning>}
      */
     @jakarta.annotation.Nullable
@@ -220,7 +220,7 @@ public class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsa
         this.backingStore.set("segmentVersion", value);
     }
     /**
-     * Sets the warnings property value. Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap, a jump in the sending domain&apos;s volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap
+     * Sets the warnings property value. Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap or the Provider limit, a jump in the sending domain&apos;s volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap and the Provider limit
      * @param value Value to set for the warnings property.
      */
     public void setWarnings(@jakarta.annotation.Nullable final java.util.List<ReviewWarning> value) {
