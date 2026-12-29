@@ -8,6 +8,10 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum AuditAction implements ValuedEnum {
+    Ad_audienceEnable("ad_audience.enable"),
+    Ad_audienceTake_version("ad_audience.take_version"),
+    Ad_audienceTurn_off("ad_audience.turn_off"),
+    Ad_audienceLeave("ad_audience.leave"),
     Api_tokenBootstrap("api_token.bootstrap"),
     ConnectionConfigure("connection.configure"),
     ConnectionSetup_failed("connection.setup_failed"),
@@ -21,6 +25,7 @@ public enum AuditAction implements ValuedEnum {
     MembershipUpdate("membership.update"),
     MembershipDeactivate("membership.deactivate"),
     MembershipReactivate("membership.reactivate"),
+    MembershipTake_ownership("membership.take_ownership"),
     MembershipDelete("membership.delete"),
     MembershipDomain_join("membership.domain_join"),
     MembershipLink_join("membership.link_join"),
@@ -165,6 +170,10 @@ public enum AuditAction implements ValuedEnum {
     public static AuditAction forValue(@jakarta.annotation.Nonnull final String searchValue) {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
+            case "ad_audience.enable": return Ad_audienceEnable;
+            case "ad_audience.take_version": return Ad_audienceTake_version;
+            case "ad_audience.turn_off": return Ad_audienceTurn_off;
+            case "ad_audience.leave": return Ad_audienceLeave;
             case "api_token.bootstrap": return Api_tokenBootstrap;
             case "connection.configure": return ConnectionConfigure;
             case "connection.setup_failed": return ConnectionSetup_failed;
@@ -178,6 +187,7 @@ public enum AuditAction implements ValuedEnum {
             case "membership.update": return MembershipUpdate;
             case "membership.deactivate": return MembershipDeactivate;
             case "membership.reactivate": return MembershipReactivate;
+            case "membership.take_ownership": return MembershipTake_ownership;
             case "membership.delete": return MembershipDelete;
             case "membership.domain_join": return MembershipDomain_join;
             case "membership.link_join": return MembershipLink_join;

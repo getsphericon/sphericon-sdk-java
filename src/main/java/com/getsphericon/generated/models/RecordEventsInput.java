@@ -36,7 +36,7 @@ public class RecordEventsInput implements BackedModel, Parsable {
         return new RecordEventsInput();
     }
     /**
-     * Gets the backfill property value. Load history: the events are only recorded, so segments see them but no Automationenrolls on them and no webhook endpoint receives them. Use it to bring the events ofan earlier system into a new setup. Defaults to false.
+     * Gets the backfill property value. Load history: the events are only recorded, so segments see them but no Automationenrolls on them and no webhook endpoint receives them. Use it to bring the events ofan earlier system into a new setup. Each backfilled Event needs a `clientEventId`, whichmakes a repeated load record nothing twice. Send batches of history one after another, eachwhen the last one is answered: by default one runs at a time in a Workspace. Defaults to false.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -80,7 +80,7 @@ public class RecordEventsInput implements BackedModel, Parsable {
         writer.writeCollectionOfObjectValues("events", this.getEvents());
     }
     /**
-     * Sets the backfill property value. Load history: the events are only recorded, so segments see them but no Automationenrolls on them and no webhook endpoint receives them. Use it to bring the events ofan earlier system into a new setup. Defaults to false.
+     * Sets the backfill property value. Load history: the events are only recorded, so segments see them but no Automationenrolls on them and no webhook endpoint receives them. Use it to bring the events ofan earlier system into a new setup. Each backfilled Event needs a `clientEventId`, whichmakes a repeated load record nothing twice. Send batches of history one after another, eachwhen the last one is answered: by default one runs at a time in a Workspace. Defaults to false.
      * @param value Value to set for the backfill property.
      */
     public void setBackfill(@jakarta.annotation.Nullable final Boolean value) {

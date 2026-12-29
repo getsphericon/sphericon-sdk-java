@@ -25,6 +25,7 @@ public enum AttentionKind implements ValuedEnum {
     ScheduledBroadcastOverProviderLimit("scheduledBroadcastOverProviderLimit"),
     ConnectionProviderProbation("connectionProviderProbation"),
     ConnectionProviderSandbox("connectionProviderSandbox"),
+    ConnectionProviderSilent("connectionProviderSilent"),
     EnrollmentsFailed("enrollmentsFailed"),
     BroadcastFailed("broadcastFailed"),
     WebhookDisabled("webhookDisabled"),
@@ -65,6 +66,7 @@ public enum AttentionKind implements ValuedEnum {
             case "scheduledBroadcastOverProviderLimit": return ScheduledBroadcastOverProviderLimit;
             case "connectionProviderProbation": return ConnectionProviderProbation;
             case "connectionProviderSandbox": return ConnectionProviderSandbox;
+            case "connectionProviderSilent": return ConnectionProviderSilent;
             case "enrollmentsFailed": return EnrollmentsFailed;
             case "broadcastFailed": return BroadcastFailed;
             case "webhookDisabled": return WebhookDisabled;

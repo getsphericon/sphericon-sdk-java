@@ -36,6 +36,14 @@ public class PathPreviewInput implements BackedModel, Parsable {
         return new PathPreviewInput();
     }
     /**
+     * Gets the awaitedSamples property value. Sample properties of the awaited Event by Wait for event name, read by the Steps after a wait onan Event assumed `arrived`, as an Event of the first action it awaits.
+     * @return a {@link PreviewAwaitedSamples}
+     */
+    @jakarta.annotation.Nullable
+    public PreviewAwaitedSamples getAwaitedSamples() {
+        return this.backingStore.get("awaitedSamples");
+    }
+    /**
      * Gets the backingStore property value. Stores model information.
      * @return a {@link BackingStore}
      */
@@ -65,7 +73,8 @@ public class PathPreviewInput implements BackedModel, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        deserializerMap.put("awaitedSamples", (n) -> { this.setAwaitedSamples(n.getObjectValue(PreviewAwaitedSamples::createFromDiscriminatorValue)); });
         deserializerMap.put("contactId", (n) -> { this.setContactId(n.getStringValue()); });
         deserializerMap.put("eventProperties", (n) -> { this.setEventProperties(n.getObjectValue(JsonObject::createFromDiscriminatorValue)); });
         deserializerMap.put("httpSamples", (n) -> { this.setHttpSamples(n.getObjectValue(PreviewHttpSamples::createFromDiscriminatorValue)); });
@@ -103,11 +112,19 @@ public class PathPreviewInput implements BackedModel, Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeObjectValue("awaitedSamples", this.getAwaitedSamples());
         writer.writeStringValue("contactId", this.getContactId());
         writer.writeObjectValue("eventProperties", this.getEventProperties());
         writer.writeObjectValue("httpSamples", this.getHttpSamples());
         writer.writeEnumValue("version", this.getVersion());
         writer.writeObjectValue("waitOutcomes", this.getWaitOutcomes());
+    }
+    /**
+     * Sets the awaitedSamples property value. Sample properties of the awaited Event by Wait for event name, read by the Steps after a wait onan Event assumed `arrived`, as an Event of the first action it awaits.
+     * @param value Value to set for the awaitedSamples property.
+     */
+    public void setAwaitedSamples(@jakarta.annotation.Nullable final PreviewAwaitedSamples value) {
+        this.backingStore.set("awaitedSamples", value);
     }
     /**
      * Sets the backingStore property value. Stores model information.

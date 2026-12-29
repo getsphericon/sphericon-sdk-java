@@ -27,6 +27,7 @@ import com.getsphericon.generated.initialtokens.InitialTokensRequestBuilder;
 import com.getsphericon.generated.integrations.IntegrationsRequestBuilder;
 import com.getsphericon.generated.me.MeRequestBuilder;
 import com.getsphericon.generated.messages.MessagesRequestBuilder;
+import com.getsphericon.generated.organizations.OrganizationsRequestBuilder;
 import com.getsphericon.generated.preferencelinks.PreferenceLinksRequestBuilder;
 import com.getsphericon.generated.privacydataexports.PrivacyDataExportsRequestBuilder;
 import com.getsphericon.generated.privacyerasures.PrivacyErasuresRequestBuilder;
@@ -286,6 +287,14 @@ public class ApiClient extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public MessagesRequestBuilder messages() {
         return new MessagesRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The organizations property
+     * @return a {@link OrganizationsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public OrganizationsRequestBuilder organizations() {
+        return new OrganizationsRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The preferenceLinks property

@@ -36,7 +36,7 @@ public class UpsertContactsInput implements BackedModel, Parsable {
         return new UpsertContactsInput();
     }
     /**
-     * Gets the backfill property value. Load history: the contacts, their tags and their consent are written as in any other call, butthe events this records are history, so segments see them and no Automation, Rule or webhookendpoint reacts to them. Use it to bring the contacts of an earlier system into a new setup,then their events with `backfill` on `POST /events`. Defaults to false.
+     * Gets the backfill property value. Load history: the contacts, their tags and their consent are written as in any other call, butthe events this records are history, so segments see them and no Automation, Rule or webhookendpoint reacts to them. Use it to bring the contacts of an earlier system into a new setup,then their events with `backfill` on `POST /events`. Send batches of history one after another,each when the last one is answered: by default one runs at a time in a Workspace. Defaults to false.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -80,7 +80,7 @@ public class UpsertContactsInput implements BackedModel, Parsable {
         writer.writeCollectionOfObjectValues("contacts", this.getContacts());
     }
     /**
-     * Sets the backfill property value. Load history: the contacts, their tags and their consent are written as in any other call, butthe events this records are history, so segments see them and no Automation, Rule or webhookendpoint reacts to them. Use it to bring the contacts of an earlier system into a new setup,then their events with `backfill` on `POST /events`. Defaults to false.
+     * Sets the backfill property value. Load history: the contacts, their tags and their consent are written as in any other call, butthe events this records are history, so segments see them and no Automation, Rule or webhookendpoint reacts to them. Use it to bring the contacts of an earlier system into a new setup,then their events with `backfill` on `POST /events`. Send batches of history one after another,each when the last one is answered: by default one runs at a time in a Workspace. Defaults to false.
      * @param value Value to set for the backfill property.
      */
     public void setBackfill(@jakarta.annotation.Nullable final Boolean value) {

@@ -3,7 +3,7 @@
 A Java client of Sphericon's external API (`/api`), generated from its OpenAPI document with Kiota.
 It targets Java 17.
 
-Generated from Sphericon v0.28.0.
+Generated from Sphericon v0.29.1.
 
 ## Install
 

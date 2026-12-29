@@ -72,10 +72,11 @@ public class EventResult implements AdditionalDataHolder, BackedModel, Parsable 
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
         deserializerMap.put("error", (n) -> { this.setError(n.getObjectValue(ProblemDetails::createFromDiscriminatorValue)); });
         deserializerMap.put("index", (n) -> { this.setIndex(n.getIntegerValue()); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(EventResultStatus::forValue)); });
+        deserializerMap.put("warnings", (n) -> { this.setWarnings(n.getCollectionOfEnumValues(EventWarning::forValue)); });
         return deserializerMap;
     }
     /**
@@ -95,6 +96,14 @@ public class EventResult implements AdditionalDataHolder, BackedModel, Parsable 
         return this.backingStore.get("status");
     }
     /**
+     * Gets the warnings property value. Traits of the Event worth a look; absent when there are none or the Event failed
+     * @return a {@link java.util.List<EventWarning>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<EventWarning> getWarnings() {
+        return this.backingStore.get("warnings");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -103,6 +112,7 @@ public class EventResult implements AdditionalDataHolder, BackedModel, Parsable 
         writer.writeObjectValue("error", this.getError());
         writer.writeIntegerValue("index", this.getIndex());
         writer.writeEnumValue("status", this.getStatus());
+        writer.writeCollectionOfEnumValues("warnings", this.getWarnings());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -140,5 +150,12 @@ public class EventResult implements AdditionalDataHolder, BackedModel, Parsable 
      */
     public void setStatus(@jakarta.annotation.Nullable final EventResultStatus value) {
         this.backingStore.set("status", value);
+    }
+    /**
+     * Sets the warnings property value. Traits of the Event worth a look; absent when there are none or the Event failed
+     * @param value Value to set for the warnings property.
+     */
+    public void setWarnings(@jakarta.annotation.Nullable final java.util.List<EventWarning> value) {
+        this.backingStore.set("warnings", value);
     }
 }

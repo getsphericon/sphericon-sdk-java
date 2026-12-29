@@ -11,7 +11,8 @@ public enum AuditCredentialKind implements ValuedEnum {
     Session("session"),
     Personal_token("personal_token"),
     Agent_connection("agent_connection"),
-    Api_token("api_token");
+    Api_token("api_token"),
+    Organization_token("organization_token");
     public final String value;
     AuditCredentialKind(final String value) {
         this.value = value;
@@ -26,6 +27,7 @@ public enum AuditCredentialKind implements ValuedEnum {
             case "personal_token": return Personal_token;
             case "agent_connection": return Agent_connection;
             case "api_token": return Api_token;
+            case "organization_token": return Organization_token;
             default: return null;
         }
     }

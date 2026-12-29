@@ -13,6 +13,8 @@ public enum ProblemCode implements ValuedEnum {
     Unauthorized("unauthorized"),
     License_required("license_required"),
     Forbidden("forbidden"),
+    Organization_token_required("organization_token_required"),
+    Api_token_required("api_token_required"),
     Not_found("not_found"),
     Invalid_state("invalid_state"),
     Already_exists("already_exists"),
@@ -22,8 +24,10 @@ public enum ProblemCode implements ValuedEnum {
     Payload_too_large("payload_too_large"),
     Input_required("input_required"),
     Rate_limited("rate_limited"),
+    Backfill_in_progress("backfill_in_progress"),
     Internal_error("internal_error"),
     Unavailable("unavailable"),
+    Not_processed("not_processed"),
     Required("required"),
     Invalid_type("invalid_type"),
     Invalid_value("invalid_value"),
@@ -45,6 +49,7 @@ public enum ProblemCode implements ValuedEnum {
     Consent_statement_required("consent_statement_required"),
     Local_time_passed("local_time_passed"),
     Unverified_from("unverified_from"),
+    Workspace_suspended_in_organization("workspace_suspended_in_organization"),
     Bootstrap_token_spent("bootstrap_token_spent"),
     Confirmation_email_required("confirmation_email_required"),
     Unsubscribe_not_liftable("unsubscribe_not_liftable"),
@@ -67,6 +72,8 @@ public enum ProblemCode implements ValuedEnum {
             case "unauthorized": return Unauthorized;
             case "license_required": return License_required;
             case "forbidden": return Forbidden;
+            case "organization_token_required": return Organization_token_required;
+            case "api_token_required": return Api_token_required;
             case "not_found": return Not_found;
             case "invalid_state": return Invalid_state;
             case "already_exists": return Already_exists;
@@ -76,8 +83,10 @@ public enum ProblemCode implements ValuedEnum {
             case "payload_too_large": return Payload_too_large;
             case "input_required": return Input_required;
             case "rate_limited": return Rate_limited;
+            case "backfill_in_progress": return Backfill_in_progress;
             case "internal_error": return Internal_error;
             case "unavailable": return Unavailable;
+            case "not_processed": return Not_processed;
             case "required": return Required;
             case "invalid_type": return Invalid_type;
             case "invalid_value": return Invalid_value;
@@ -99,6 +108,7 @@ public enum ProblemCode implements ValuedEnum {
             case "consent_statement_required": return Consent_statement_required;
             case "local_time_passed": return Local_time_passed;
             case "unverified_from": return Unverified_from;
+            case "workspace_suspended_in_organization": return Workspace_suspended_in_organization;
             case "bootstrap_token_spent": return Bootstrap_token_spent;
             case "confirmation_email_required": return Confirmation_email_required;
             case "unsubscribe_not_liftable": return Unsubscribe_not_liftable;

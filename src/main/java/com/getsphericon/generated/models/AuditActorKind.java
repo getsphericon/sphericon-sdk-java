@@ -10,6 +10,7 @@ import java.util.Objects;
 public enum AuditActorKind implements ValuedEnum {
     User("user"),
     Api_token("api_token"),
+    Organization_token("organization_token"),
     Staff("staff"),
     System("system");
     public final String value;
@@ -24,6 +25,7 @@ public enum AuditActorKind implements ValuedEnum {
         switch(searchValue) {
             case "user": return User;
             case "api_token": return Api_token;
+            case "organization_token": return Organization_token;
             case "staff": return Staff;
             case "system": return System;
             default: return null;
