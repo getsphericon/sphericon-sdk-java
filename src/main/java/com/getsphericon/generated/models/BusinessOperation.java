@@ -65,8 +65,9 @@ public class BusinessOperation implements AdditionalDataHolder, BackedModel, Par
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
         deserializerMap.put("kind", (n) -> { this.setKind(n.getEnumValue(BusinessOperationKind::forValue)); });
+        deserializerMap.put("leftOut", (n) -> { this.setLeftOut(n.getCollectionOfEnumValues(BusinessOperationLeftOut::forValue)); });
         deserializerMap.put("outcome", (n) -> { this.setOutcome(n.getEnumValue(BusinessOperationOutcome::forValue)); });
         deserializerMap.put("propertiesAsOf", (n) -> { this.setPropertiesAsOf(n.getOffsetDateTimeValue()); });
         deserializerMap.put("reason", (n) -> { this.setReason(n.getStringValue()); });
@@ -79,6 +80,14 @@ public class BusinessOperation implements AdditionalDataHolder, BackedModel, Par
     @jakarta.annotation.Nullable
     public BusinessOperationKind getKind() {
         return this.backingStore.get("kind");
+    }
+    /**
+     * Gets the leftOut property value. The names of what the claim of a person left out, never their values; only an accepted operation that left something out has them.
+     * @return a {@link java.util.List<BusinessOperationLeftOut>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<BusinessOperationLeftOut> getLeftOut() {
+        return this.backingStore.get("leftOut");
     }
     /**
      * Gets the outcome property value. The outcome property
@@ -111,6 +120,7 @@ public class BusinessOperation implements AdditionalDataHolder, BackedModel, Par
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeEnumValue("kind", this.getKind());
+        writer.writeCollectionOfEnumValues("leftOut", this.getLeftOut());
         writer.writeEnumValue("outcome", this.getOutcome());
         writer.writeOffsetDateTimeValue("propertiesAsOf", this.getPropertiesAsOf());
         writer.writeStringValue("reason", this.getReason());
@@ -137,6 +147,13 @@ public class BusinessOperation implements AdditionalDataHolder, BackedModel, Par
      */
     public void setKind(@jakarta.annotation.Nullable final BusinessOperationKind value) {
         this.backingStore.set("kind", value);
+    }
+    /**
+     * Sets the leftOut property value. The names of what the claim of a person left out, never their values; only an accepted operation that left something out has them.
+     * @param value Value to set for the leftOut property.
+     */
+    public void setLeftOut(@jakarta.annotation.Nullable final java.util.List<BusinessOperationLeftOut> value) {
+        this.backingStore.set("leftOut", value);
     }
     /**
      * Sets the outcome property value. The outcome property

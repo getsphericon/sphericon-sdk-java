@@ -62,6 +62,14 @@ public class ContactConsentSupersededWebhookEvent implements AdditionalDataHolde
         return this.backingStore;
     }
     /**
+     * Gets the changeSource property value. What made the change; a Redelivery sends the source the first delivery had
+     * @return a {@link WebhookChangeSource}
+     */
+    @jakarta.annotation.Nullable
+    public WebhookChangeSource getChangeSource() {
+        return this.backingStore.get("changeSource");
+    }
+    /**
      * Gets the contactId property value. The Contact the event is about; null for an anonymous Event and for an event about no Contact
      * @return a {@link EntityId}
      */
@@ -83,7 +91,8 @@ public class ContactConsentSupersededWebhookEvent implements AdditionalDataHolde
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
+        deserializerMap.put("changeSource", (n) -> { this.setChangeSource(n.getObjectValue(WebhookChangeSource::createFromDiscriminatorValue)); });
         deserializerMap.put("contactId", (n) -> { this.setContactId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
         deserializerMap.put("data", (n) -> { this.setData(n.getObjectValue(ConsentSupersededWebhookData::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
@@ -139,6 +148,7 @@ public class ContactConsentSupersededWebhookEvent implements AdditionalDataHolde
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeObjectValue("changeSource", this.getChangeSource());
         writer.writeObjectValue("contactId", this.getContactId());
         writer.writeObjectValue("data", this.getData());
         writer.writeStringValue("id", this.getId());
@@ -162,6 +172,13 @@ public class ContactConsentSupersededWebhookEvent implements AdditionalDataHolde
     public void setBackingStore(@jakarta.annotation.Nonnull final BackingStore value) {
         Objects.requireNonNull(value);
         this.backingStore = value;
+    }
+    /**
+     * Sets the changeSource property value. What made the change; a Redelivery sends the source the first delivery had
+     * @param value Value to set for the changeSource property.
+     */
+    public void setChangeSource(@jakarta.annotation.Nullable final WebhookChangeSource value) {
+        this.backingStore.set("changeSource", value);
     }
     /**
      * Sets the contactId property value. The Contact the event is about; null for an anonymous Event and for an event about no Contact

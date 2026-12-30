@@ -99,13 +99,13 @@ public class ConnectionResource implements AdditionalDataHolder, BackedModel, Pa
         deserializerMap.put("maxPerDay", (n) -> { this.setMaxPerDay(n.getObjectValue(ConnectionResourceMaxPerDay::createFromDiscriminatorValue)); });
         deserializerMap.put("maxPerSecond", (n) -> { this.setMaxPerSecond(n.getObjectValue(ConnectionResourceMaxPerSecond::createFromDiscriminatorValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
-        deserializerMap.put("needsAttention", (n) -> { this.setNeedsAttention(n.getBooleanValue()); });
         deserializerMap.put("paused", (n) -> { this.setPaused(n.getBooleanValue()); });
         deserializerMap.put("providerId", (n) -> { this.setProviderId(n.getStringValue()); });
         deserializerMap.put("providerLimit", (n) -> { this.setProviderLimit(n.getObjectValue(ProviderLimitStatus::createFromDiscriminatorValue)); });
         deserializerMap.put("revision", (n) -> { this.setRevision(n.getIntegerValue()); });
         deserializerMap.put("settingsVersion", (n) -> { this.setSettingsVersion(n.getIntegerValue()); });
         deserializerMap.put("standing", (n) -> { this.setStanding(n.getObjectValue(ConnectionStanding::createFromDiscriminatorValue)); });
+        deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(ConnectionStatus::forValue)); });
         return deserializerMap;
     }
     /**
@@ -147,14 +147,6 @@ public class ConnectionResource implements AdditionalDataHolder, BackedModel, Pa
     @jakarta.annotation.Nullable
     public String getName() {
         return this.backingStore.get("name");
-    }
-    /**
-     * Gets the needsAttention property value. Whether this account needs a look (ADR 0305), as the server decides it from `standing`: it holds its Integrations, or its provider has put it on probation or in its sandbox. What one Integration through it needs is not counted, nor is a quota that could not be read.
-     * @return a {@link Boolean}
-     */
-    @jakarta.annotation.Nullable
-    public Boolean getNeedsAttention() {
-        return this.backingStore.get("needsAttention");
     }
     /**
      * Gets the paused property value. Whether this Connection suspends every attached use.
@@ -205,6 +197,14 @@ public class ConnectionResource implements AdditionalDataHolder, BackedModel, Pa
         return this.backingStore.get("standing");
     }
     /**
+     * Gets the status property value. The one status of the Connection (ADR 0327): the first of its values that holds, in their order. `standing` says why the account is held or warned.
+     * @return a {@link ConnectionStatus}
+     */
+    @jakarta.annotation.Nullable
+    public ConnectionStatus getStatus() {
+        return this.backingStore.get("status");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -218,13 +218,13 @@ public class ConnectionResource implements AdditionalDataHolder, BackedModel, Pa
         writer.writeObjectValue("maxPerDay", this.getMaxPerDay());
         writer.writeObjectValue("maxPerSecond", this.getMaxPerSecond());
         writer.writeStringValue("name", this.getName());
-        writer.writeBooleanValue("needsAttention", this.getNeedsAttention());
         writer.writeBooleanValue("paused", this.getPaused());
         writer.writeStringValue("providerId", this.getProviderId());
         writer.writeObjectValue("providerLimit", this.getProviderLimit());
         writer.writeIntegerValue("revision", this.getRevision());
         writer.writeIntegerValue("settingsVersion", this.getSettingsVersion());
         writer.writeObjectValue("standing", this.getStanding());
+        writer.writeEnumValue("status", this.getStatus());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -299,13 +299,6 @@ public class ConnectionResource implements AdditionalDataHolder, BackedModel, Pa
         this.backingStore.set("name", value);
     }
     /**
-     * Sets the needsAttention property value. Whether this account needs a look (ADR 0305), as the server decides it from `standing`: it holds its Integrations, or its provider has put it on probation or in its sandbox. What one Integration through it needs is not counted, nor is a quota that could not be read.
-     * @param value Value to set for the needsAttention property.
-     */
-    public void setNeedsAttention(@jakarta.annotation.Nullable final Boolean value) {
-        this.backingStore.set("needsAttention", value);
-    }
-    /**
      * Sets the paused property value. Whether this Connection suspends every attached use.
      * @param value Value to set for the paused property.
      */
@@ -346,6 +339,13 @@ public class ConnectionResource implements AdditionalDataHolder, BackedModel, Pa
      */
     public void setStanding(@jakarta.annotation.Nullable final ConnectionStanding value) {
         this.backingStore.set("standing", value);
+    }
+    /**
+     * Sets the status property value. The one status of the Connection (ADR 0327): the first of its values that holds, in their order. `standing` says why the account is held or warned.
+     * @param value Value to set for the status property.
+     */
+    public void setStatus(@jakarta.annotation.Nullable final ConnectionStatus value) {
+        this.backingStore.set("status", value);
     }
     /**
      * Composed type wrapper for classes {@link ConnectionResourceMaxPerDayMember1}, {@link Integer}

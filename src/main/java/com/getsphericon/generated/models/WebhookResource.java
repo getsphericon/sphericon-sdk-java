@@ -108,6 +108,14 @@ public class WebhookResource implements AdditionalDataHolder, BackedModel, Parsa
         return this.backingStore.get("eventTypes");
     }
     /**
+     * Gets the excludedApiTokenIds property value. The API tokens whose changes the endpoint leaves out, by id: an Event a request with one of them publishes is not sent here, whatever the Event selections. What the app does later in answer, such as an Action of a Rule or a Step of an Automation, and what a background job finishes is sent. What the change does at once is part of it: an Enrollment that an opt-out ends is not sent. Empty when it leaves nothing out. A revoked token stays in the list until it is taken out.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getExcludedApiTokenIds() {
+        return this.backingStore.get("excludedApiTokenIds");
+    }
+    /**
      * Gets the failure property value. Present while deliveries are failing; cleared by the next 2xx
      * @return a {@link WebhookFailure}
      */
@@ -121,18 +129,21 @@ public class WebhookResource implements AdditionalDataHolder, BackedModel, Parsa
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(11);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(14);
         deserializerMap.put("apiVersion", (n) -> { this.setApiVersion(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("disabledAt", (n) -> { this.setDisabledAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("disabledReason", (n) -> { this.setDisabledReason(n.getEnumValue(WebhookDisabledReason::forValue)); });
         deserializerMap.put("enabled", (n) -> { this.setEnabled(n.getBooleanValue()); });
         deserializerMap.put("eventTypes", (n) -> { this.setEventTypes(n.getCollectionOfObjectValues(WebhookEventSelection::createFromDiscriminatorValue)); });
+        deserializerMap.put("excludedApiTokenIds", (n) -> { this.setExcludedApiTokenIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("failure", (n) -> { this.setFailure(n.getObjectValue(WebhookFailure::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
+        deserializerMap.put("pausedUntil", (n) -> { this.setPausedUntil(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         deserializerMap.put("revision", (n) -> { this.setRevision(n.getIntegerValue()); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("url", (n) -> { this.setUrl(n.getStringValue()); });
+        deserializerMap.put("waitingDeliveries", (n) -> { this.setWaitingDeliveries(n.getIntegerValue()); });
         return deserializerMap;
     }
     /**
@@ -142,6 +153,14 @@ public class WebhookResource implements AdditionalDataHolder, BackedModel, Parsa
     @jakarta.annotation.Nullable
     public String getId() {
         return this.backingStore.get("id");
+    }
+    /**
+     * Gets the pausedUntil property value. Until when the receiver is paused: it answered a delivery with `429`, or `503` with `Retry-After`, so queued deliveries wait until then. `null` with no pause, or once the time has passed. Disabling and enabling the endpoint, or changing its URL, ends the pause
+     * @return a {@link Timestamp}
+     */
+    @jakarta.annotation.Nullable
+    public Timestamp getPausedUntil() {
+        return this.backingStore.get("pausedUntil");
     }
     /**
      * Gets the revision property value. The revision of the state this answer shows (ADR 0119, 0222), which is also the answer&apos;s `ETag`: an update names it in `If-Match`
@@ -168,6 +187,14 @@ public class WebhookResource implements AdditionalDataHolder, BackedModel, Parsa
         return this.backingStore.get("url");
     }
     /**
+     * Gets the waitingDeliveries property value. How many deliveries wait: those that have not had their turn, and those a disabled endpointkeeps. A retry after a failure is not counted. Set where the endpoint is answered on its own,absent in a list (ADR 0418)
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getWaitingDeliveries() {
+        return this.backingStore.get("waitingDeliveries");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -179,11 +206,14 @@ public class WebhookResource implements AdditionalDataHolder, BackedModel, Parsa
         writer.writeEnumValue("disabledReason", this.getDisabledReason());
         writer.writeBooleanValue("enabled", this.getEnabled());
         writer.writeCollectionOfObjectValues("eventTypes", this.getEventTypes());
+        writer.writeCollectionOfPrimitiveValues("excludedApiTokenIds", this.getExcludedApiTokenIds());
         writer.writeObjectValue("failure", this.getFailure());
         writer.writeStringValue("id", this.getId());
+        writer.writeObjectValue("pausedUntil", this.getPausedUntil());
         writer.writeIntegerValue("revision", this.getRevision());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("url", this.getUrl());
+        writer.writeIntegerValue("waitingDeliveries", this.getWaitingDeliveries());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -244,6 +274,13 @@ public class WebhookResource implements AdditionalDataHolder, BackedModel, Parsa
         this.backingStore.set("eventTypes", value);
     }
     /**
+     * Sets the excludedApiTokenIds property value. The API tokens whose changes the endpoint leaves out, by id: an Event a request with one of them publishes is not sent here, whatever the Event selections. What the app does later in answer, such as an Action of a Rule or a Step of an Automation, and what a background job finishes is sent. What the change does at once is part of it: an Enrollment that an opt-out ends is not sent. Empty when it leaves nothing out. A revoked token stays in the list until it is taken out.
+     * @param value Value to set for the excludedApiTokenIds property.
+     */
+    public void setExcludedApiTokenIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.backingStore.set("excludedApiTokenIds", value);
+    }
+    /**
      * Sets the failure property value. Present while deliveries are failing; cleared by the next 2xx
      * @param value Value to set for the failure property.
      */
@@ -256,6 +293,13 @@ public class WebhookResource implements AdditionalDataHolder, BackedModel, Parsa
      */
     public void setId(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("id", value);
+    }
+    /**
+     * Sets the pausedUntil property value. Until when the receiver is paused: it answered a delivery with `429`, or `503` with `Retry-After`, so queued deliveries wait until then. `null` with no pause, or once the time has passed. Disabling and enabling the endpoint, or changing its URL, ends the pause
+     * @param value Value to set for the pausedUntil property.
+     */
+    public void setPausedUntil(@jakarta.annotation.Nullable final Timestamp value) {
+        this.backingStore.set("pausedUntil", value);
     }
     /**
      * Sets the revision property value. The revision of the state this answer shows (ADR 0119, 0222), which is also the answer&apos;s `ETag`: an update names it in `If-Match`
@@ -277,5 +321,12 @@ public class WebhookResource implements AdditionalDataHolder, BackedModel, Parsa
      */
     public void setUrl(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("url", value);
+    }
+    /**
+     * Sets the waitingDeliveries property value. How many deliveries wait: those that have not had their turn, and those a disabled endpointkeeps. A retry after a failure is not counted. Set where the endpoint is answered on its own,absent in a list (ADR 0418)
+     * @param value Value to set for the waitingDeliveries property.
+     */
+    public void setWaitingDeliveries(@jakarta.annotation.Nullable final Integer value) {
+        this.backingStore.set("waitingDeliveries", value);
     }
 }

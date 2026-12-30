@@ -60,14 +60,23 @@ public class CreateWebhookInput implements BackedModel, Parsable {
         return this.backingStore.get("eventTypes");
     }
     /**
+     * Gets the excludedApiTokenIds property value. The API tokens whose changes the endpoint leaves out, by id: an Event a request with one of them publishes is not sent here, whatever the Event selections. What the app does later in answer, such as an Action of a Rule or a Step of an Automation, and what a background job finishes is sent. What the change does at once is part of it: an Enrollment that an opt-out ends is not sent. Empty by default, which leaves nothing out. Each is an API token of this Workspace that is not revoked: not a Personal token, an Agent connection or an Organization token.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getExcludedApiTokenIds() {
+        return this.backingStore.get("excludedApiTokenIds");
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
         deserializerMap.put("enabled", (n) -> { this.setEnabled(n.getBooleanValue()); });
         deserializerMap.put("eventTypes", (n) -> { this.setEventTypes(n.getCollectionOfObjectValues(WebhookEventSelectionInput::createFromDiscriminatorValue)); });
+        deserializerMap.put("excludedApiTokenIds", (n) -> { this.setExcludedApiTokenIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("url", (n) -> { this.setUrl(n.getStringValue()); });
         return deserializerMap;
     }
@@ -87,6 +96,7 @@ public class CreateWebhookInput implements BackedModel, Parsable {
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("enabled", this.getEnabled());
         writer.writeCollectionOfObjectValues("eventTypes", this.getEventTypes());
+        writer.writeCollectionOfPrimitiveValues("excludedApiTokenIds", this.getExcludedApiTokenIds());
         writer.writeStringValue("url", this.getUrl());
     }
     /**
@@ -110,6 +120,13 @@ public class CreateWebhookInput implements BackedModel, Parsable {
      */
     public void setEventTypes(@jakarta.annotation.Nullable final java.util.List<WebhookEventSelectionInput> value) {
         this.backingStore.set("eventTypes", value);
+    }
+    /**
+     * Sets the excludedApiTokenIds property value. The API tokens whose changes the endpoint leaves out, by id: an Event a request with one of them publishes is not sent here, whatever the Event selections. What the app does later in answer, such as an Action of a Rule or a Step of an Automation, and what a background job finishes is sent. What the change does at once is part of it: an Enrollment that an opt-out ends is not sent. Empty by default, which leaves nothing out. Each is an API token of this Workspace that is not revoked: not a Personal token, an Agent connection or an Organization token.
+     * @param value Value to set for the excludedApiTokenIds property.
+     */
+    public void setExcludedApiTokenIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.backingStore.set("excludedApiTokenIds", value);
     }
     /**
      * Sets the url property value. Destination URL (absolute http or https)

@@ -110,7 +110,7 @@ public class WithIntegrationItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, IntegrationResource::createFromDiscriminatorValue);
     }
     /**
-     * Update an integration; a deleted one is read-only and answers 404
+     * Update an integration; a deleted one is read-only and answers 404. A `config` that names another Connection moves the sender there, which a paused Connection refuses with 409; one that keeps the sender on its Connection is saved, also while that Connection is paused
      * @param body Update an Integration. Omit `config` to keep stored credentials; blank secret fields inside it keep the stored secret.
      * @return a {@link IntegrationResource}
      * @throws ProblemDetails When receiving a 412 status code
@@ -123,7 +123,7 @@ public class WithIntegrationItemRequestBuilder extends BaseRequestBuilder {
         return patch(body, null);
     }
     /**
-     * Update an integration; a deleted one is read-only and answers 404
+     * Update an integration; a deleted one is read-only and answers 404. A `config` that names another Connection moves the sender there, which a paused Connection refuses with 409; one that keeps the sender on its Connection is saved, also while that Connection is paused
      * @param body Update an Integration. Omit `config` to keep stored credentials; blank secret fields inside it keep the stored secret.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link IntegrationResource}
@@ -184,7 +184,7 @@ public class WithIntegrationItemRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Update an integration; a deleted one is read-only and answers 404
+     * Update an integration; a deleted one is read-only and answers 404. A `config` that names another Connection moves the sender there, which a paused Connection refuses with 409; one that keeps the sender on its Connection is saved, also while that Connection is paused
      * @param body Update an Integration. Omit `config` to keep stored credentials; blank secret fields inside it keep the stored secret.
      * @return a {@link RequestInformation}
      */
@@ -193,7 +193,7 @@ public class WithIntegrationItemRequestBuilder extends BaseRequestBuilder {
         return toPatchRequestInformation(body, null);
     }
     /**
-     * Update an integration; a deleted one is read-only and answers 404
+     * Update an integration; a deleted one is read-only and answers 404. A `config` that names another Connection moves the sender there, which a paused Connection refuses with 409; one that keeps the sender on its Connection is saved, also while that Connection is paused
      * @param body Update an Integration. Omit `config` to keep stored credentials; blank secret fields inside it keep the stored secret.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

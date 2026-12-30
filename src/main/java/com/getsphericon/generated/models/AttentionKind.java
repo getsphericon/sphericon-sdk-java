@@ -29,6 +29,7 @@ public enum AttentionKind implements ValuedEnum {
     EnrollmentsFailed("enrollmentsFailed"),
     BroadcastFailed("broadcastFailed"),
     WebhookDisabled("webhookDisabled"),
+    WebhookDeliveriesLate("webhookDeliveriesLate"),
     SendingDomainNotBulkReady("sendingDomainNotBulkReady"),
     IntegrationNoInboundAdapter("integrationNoInboundAdapter"),
     IntegrationSilentIngestHook("integrationSilentIngestHook"),
@@ -70,6 +71,7 @@ public enum AttentionKind implements ValuedEnum {
             case "enrollmentsFailed": return EnrollmentsFailed;
             case "broadcastFailed": return BroadcastFailed;
             case "webhookDisabled": return WebhookDisabled;
+            case "webhookDeliveriesLate": return WebhookDeliveriesLate;
             case "sendingDomainNotBulkReady": return SendingDomainNotBulkReady;
             case "integrationNoInboundAdapter": return IntegrationNoInboundAdapter;
             case "integrationSilentIngestHook": return IntegrationSilentIngestHook;

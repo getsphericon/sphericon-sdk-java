@@ -38,6 +38,14 @@ public class ConnectionDependencies implements AdditionalDataHolder, BackedModel
         return new ConnectionDependencies();
     }
     /**
+     * Gets the adAudiences property value. An Ad audience uses the Connection: it must be turned off or left before the Connection can be removed.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getAdAudiences() {
+        return this.backingStore.get("adAudiences");
+    }
+    /**
      * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
      * @return a {@link Map<String, Object>}
      */
@@ -64,7 +72,8 @@ public class ConnectionDependencies implements AdditionalDataHolder, BackedModel
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
+        deserializerMap.put("adAudiences", (n) -> { this.setAdAudiences(n.getBooleanValue()); });
         deserializerMap.put("senders", (n) -> { this.setSenders(n.getCollectionOfObjectValues(ConnectionSender::createFromDiscriminatorValue)); });
         deserializerMap.put("topicSubscriptions", (n) -> { this.setTopicSubscriptions(n.getBooleanValue()); });
         return deserializerMap;
@@ -91,9 +100,17 @@ public class ConnectionDependencies implements AdditionalDataHolder, BackedModel
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeBooleanValue("adAudiences", this.getAdAudiences());
         writer.writeCollectionOfObjectValues("senders", this.getSenders());
         writer.writeBooleanValue("topicSubscriptions", this.getTopicSubscriptions());
         writer.writeAdditionalData(this.getAdditionalData());
+    }
+    /**
+     * Sets the adAudiences property value. An Ad audience uses the Connection: it must be turned off or left before the Connection can be removed.
+     * @param value Value to set for the adAudiences property.
+     */
+    public void setAdAudiences(@jakarta.annotation.Nullable final Boolean value) {
+        this.backingStore.set("adAudiences", value);
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

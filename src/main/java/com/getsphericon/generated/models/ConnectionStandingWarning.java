@@ -11,7 +11,8 @@ public enum ConnectionStandingWarning implements ValuedEnum {
     ProviderQuotaUnavailable("providerQuotaUnavailable"),
     ProviderStopped("providerStopped"),
     ProviderProbation("providerProbation"),
-    ProviderSandbox("providerSandbox");
+    ProviderSandbox("providerSandbox"),
+    ProviderSilent("providerSilent");
     public final String value;
     ConnectionStandingWarning(final String value) {
         this.value = value;
@@ -26,6 +27,7 @@ public enum ConnectionStandingWarning implements ValuedEnum {
             case "providerStopped": return ProviderStopped;
             case "providerProbation": return ProviderProbation;
             case "providerSandbox": return ProviderSandbox;
+            case "providerSilent": return ProviderSilent;
             default: return null;
         }
     }

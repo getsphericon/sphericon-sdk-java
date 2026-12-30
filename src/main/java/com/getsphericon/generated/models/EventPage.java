@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * A page of the Workspace&apos;s Events, the last recorded first, with the exact totals of the list (ADR 0342)
+ * A page of the Workspace&apos;s Events, the newest first by `occurredAt`, with the exact totals of the list (ADR 0342)
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class EventPage implements AdditionalDataHolder, BackedModel, Parsable {
