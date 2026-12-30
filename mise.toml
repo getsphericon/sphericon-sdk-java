@@ -1,11 +1,13 @@
 min_version = "2026.12.19"
 
 [tools]
+arbitre = "3.2.0"
 java = "temurin-17"
 maven = "3.10.3"
 
 [tasks.test]
-description = "Build the package and run the tests"
+description = "Check the workflows, build the package and run the tests"
 run = [
+  "arbitre",
   "mvn --batch-mode --no-transfer-progress verify",
 ]
