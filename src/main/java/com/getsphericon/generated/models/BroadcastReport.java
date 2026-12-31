@@ -130,7 +130,7 @@ public class BroadcastReport implements AdditionalDataHolder, BackedModel, Parsa
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(33);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(34);
         deserializerMap.put("bouncedCount", (n) -> { this.setBouncedCount(n.getObjectValue(BroadcastReportBouncedCount::createFromDiscriminatorValue)); });
         deserializerMap.put("cancelledCount", (n) -> { this.setCancelledCount(n.getIntegerValue()); });
         deserializerMap.put("capturedCount", (n) -> { this.setCapturedCount(n.getObjectValue(BroadcastReportCapturedCount::createFromDiscriminatorValue)); });
@@ -163,6 +163,7 @@ public class BroadcastReport implements AdditionalDataHolder, BackedModel, Parsa
         deserializerMap.put("undeliveredCount", (n) -> { this.setUndeliveredCount(n.getObjectValue(BroadcastReportUndeliveredCount::createFromDiscriminatorValue)); });
         deserializerMap.put("unsubscribedCount", (n) -> { this.setUnsubscribedCount(n.getIntegerValue()); });
         deserializerMap.put("untrackedCount", (n) -> { this.setUntrackedCount(n.getIntegerValue()); });
+        deserializerMap.put("variants", (n) -> { this.setVariants(n.getCollectionOfObjectValues(BroadcastVariantFigures::createFromDiscriminatorValue)); });
         deserializerMap.put("waitingByCause", (n) -> { this.setWaitingByCause(n.getCollectionOfObjectValues(DeferralCauseCount::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
@@ -359,6 +360,14 @@ public class BroadcastReport implements AdditionalDataHolder, BackedModel, Parsa
         return this.backingStore.get("untrackedCount");
     }
     /**
+     * Gets the variants property value. The figures of each Variant of a Split test, in the Variants&apos; order; empty for a broadcast that is no Split test
+     * @return a {@link java.util.List<BroadcastVariantFigures>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<BroadcastVariantFigures> getVariants() {
+        return this.backingStore.get("variants");
+    }
+    /**
      * Gets the waitingByCause property value. The pending recipients whose send waits now, by the cause of its latest Deferral (ADR 0178): every cause of the closed list in its order, one none waits for at zero; all zero once the broadcast is no longer sending
      * @return a {@link java.util.List<DeferralCauseCount>}
      */
@@ -404,6 +413,7 @@ public class BroadcastReport implements AdditionalDataHolder, BackedModel, Parsa
         writer.writeObjectValue("undeliveredCount", this.getUndeliveredCount());
         writer.writeIntegerValue("unsubscribedCount", this.getUnsubscribedCount());
         writer.writeIntegerValue("untrackedCount", this.getUntrackedCount());
+        writer.writeCollectionOfObjectValues("variants", this.getVariants());
         writer.writeCollectionOfObjectValues("waitingByCause", this.getWaitingByCause());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -645,6 +655,13 @@ public class BroadcastReport implements AdditionalDataHolder, BackedModel, Parsa
      */
     public void setUntrackedCount(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("untrackedCount", value);
+    }
+    /**
+     * Sets the variants property value. The figures of each Variant of a Split test, in the Variants&apos; order; empty for a broadcast that is no Split test
+     * @param value Value to set for the variants property.
+     */
+    public void setVariants(@jakarta.annotation.Nullable final java.util.List<BroadcastVariantFigures> value) {
+        this.backingStore.set("variants", value);
     }
     /**
      * Sets the waitingByCause property value. The pending recipients whose send waits now, by the cause of its latest Deferral (ADR 0178): every cause of the closed list in its order, one none waits for at zero; all zero once the broadcast is no longer sending

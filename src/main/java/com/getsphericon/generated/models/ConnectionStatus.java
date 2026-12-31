@@ -13,6 +13,7 @@ public enum ConnectionStatus implements ValuedEnum {
     Provider_stopped("provider_stopped"),
     Provider_refused("provider_refused"),
     Needs_attention("needs_attention"),
+    Needs_setup("needs_setup"),
     Working("working");
     public final String value;
     ConnectionStatus(final String value) {
@@ -29,6 +30,7 @@ public enum ConnectionStatus implements ValuedEnum {
             case "provider_stopped": return Provider_stopped;
             case "provider_refused": return Provider_refused;
             case "needs_attention": return Needs_attention;
+            case "needs_setup": return Needs_setup;
             case "working": return Working;
             default: return null;
         }

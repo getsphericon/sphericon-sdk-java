@@ -77,12 +77,23 @@ public class ConnectionFeatureCheck implements AdditionalDataHolder, BackedModel
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
         deserializerMap.put("availability", (n) -> { this.setAvailability(n.getEnumValue(ConnectionCheckState::forValue)); });
         deserializerMap.put("capability", (n) -> { this.setCapability(n.getEnumValue(ProviderCapability::forValue)); });
+        deserializerMap.put("foreignTables", (n) -> { this.setForeignTables(n.getCollectionOfEnumValues(WarehouseFeedTableName::forValue)); });
         deserializerMap.put("hookState", (n) -> { this.setHookState(n.getEnumValue(ConnectionHookState::forValue)); });
         deserializerMap.put("issue", (n) -> { this.setIssue(n.getEnumValue(ConnectionCheckIssue::forValue)); });
+        deserializerMap.put("missingRights", (n) -> { this.setMissingRights(n.getCollectionOfPrimitiveValues(String.class)); });
+        deserializerMap.put("setting", (n) -> { this.setSetting(n.getStringValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the foreignTables property value. The tables of a Warehouse feed whose names are taken in the database by tables the feed did not make: it needs a database of its own. Present for a Warehouse feed only.
+     * @return a {@link java.util.List<WarehouseFeedTableName>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<WarehouseFeedTableName> getForeignTables() {
+        return this.backingStore.get("foreignTables");
     }
     /**
      * Gets the hookState property value. Present for delivery callbacks only.
@@ -101,6 +112,22 @@ public class ConnectionFeatureCheck implements AdditionalDataHolder, BackedModel
         return this.backingStore.get("issue");
     }
     /**
+     * Gets the missingRights property value. The rights the account lacks, as the service names them, such as `CREATE VIEW`; only beside `permissionDenied`, when known.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getMissingRights() {
+        return this.backingStore.get("missingRights");
+    }
+    /**
+     * Gets the setting property value. The property of the account schema that is wrong; only beside `setupRequired`, when known.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getSetting() {
+        return this.backingStore.get("setting");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -108,8 +135,11 @@ public class ConnectionFeatureCheck implements AdditionalDataHolder, BackedModel
         Objects.requireNonNull(writer);
         writer.writeEnumValue("availability", this.getAvailability());
         writer.writeEnumValue("capability", this.getCapability());
+        writer.writeCollectionOfEnumValues("foreignTables", this.getForeignTables());
         writer.writeEnumValue("hookState", this.getHookState());
         writer.writeEnumValue("issue", this.getIssue());
+        writer.writeCollectionOfPrimitiveValues("missingRights", this.getMissingRights());
+        writer.writeStringValue("setting", this.getSetting());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -142,6 +172,13 @@ public class ConnectionFeatureCheck implements AdditionalDataHolder, BackedModel
         this.backingStore.set("capability", value);
     }
     /**
+     * Sets the foreignTables property value. The tables of a Warehouse feed whose names are taken in the database by tables the feed did not make: it needs a database of its own. Present for a Warehouse feed only.
+     * @param value Value to set for the foreignTables property.
+     */
+    public void setForeignTables(@jakarta.annotation.Nullable final java.util.List<WarehouseFeedTableName> value) {
+        this.backingStore.set("foreignTables", value);
+    }
+    /**
      * Sets the hookState property value. Present for delivery callbacks only.
      * @param value Value to set for the hookState property.
      */
@@ -154,5 +191,19 @@ public class ConnectionFeatureCheck implements AdditionalDataHolder, BackedModel
      */
     public void setIssue(@jakarta.annotation.Nullable final ConnectionCheckIssue value) {
         this.backingStore.set("issue", value);
+    }
+    /**
+     * Sets the missingRights property value. The rights the account lacks, as the service names them, such as `CREATE VIEW`; only beside `permissionDenied`, when known.
+     * @param value Value to set for the missingRights property.
+     */
+    public void setMissingRights(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.backingStore.set("missingRights", value);
+    }
+    /**
+     * Sets the setting property value. The property of the account schema that is wrong; only beside `setupRequired`, when known.
+     * @param value Value to set for the setting property.
+     */
+    public void setSetting(@jakarta.annotation.Nullable final String value) {
+        this.backingStore.set("setting", value);
     }
 }

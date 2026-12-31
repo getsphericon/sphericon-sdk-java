@@ -67,6 +67,14 @@ public class ContactCreatedWebhookData implements AdditionalDataHolder, BackedMo
         return this.backingStore.get("contactId");
     }
     /**
+     * Gets the createdVia property value. How the Contact first came to exist.
+     * @return a {@link ContactCreatedVia}
+     */
+    @jakarta.annotation.Nullable
+    public ContactCreatedVia getCreatedVia() {
+        return this.backingStore.get("createdVia");
+    }
+    /**
      * Gets the email property value. The Contact&apos;s email address
      * @return a {@link String}
      */
@@ -82,17 +90,9 @@ public class ContactCreatedWebhookData implements AdditionalDataHolder, BackedMo
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
         deserializerMap.put("contactId", (n) -> { this.setContactId(n.getStringValue()); });
+        deserializerMap.put("createdVia", (n) -> { this.setCreatedVia(n.getEnumValue(ContactCreatedVia::forValue)); });
         deserializerMap.put("email", (n) -> { this.setEmail(n.getStringValue()); });
-        deserializerMap.put("source", (n) -> { this.setSource(n.getEnumValue(ContactExportSource::forValue)); });
         return deserializerMap;
-    }
-    /**
-     * Gets the source property value. How the Contact first came to exist.
-     * @return a {@link ContactExportSource}
-     */
-    @jakarta.annotation.Nullable
-    public ContactExportSource getSource() {
-        return this.backingStore.get("source");
     }
     /**
      * Serializes information the current object
@@ -101,8 +101,8 @@ public class ContactCreatedWebhookData implements AdditionalDataHolder, BackedMo
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeStringValue("contactId", this.getContactId());
+        writer.writeEnumValue("createdVia", this.getCreatedVia());
         writer.writeStringValue("email", this.getEmail());
-        writer.writeEnumValue("source", this.getSource());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -128,17 +128,17 @@ public class ContactCreatedWebhookData implements AdditionalDataHolder, BackedMo
         this.backingStore.set("contactId", value);
     }
     /**
+     * Sets the createdVia property value. How the Contact first came to exist.
+     * @param value Value to set for the createdVia property.
+     */
+    public void setCreatedVia(@jakarta.annotation.Nullable final ContactCreatedVia value) {
+        this.backingStore.set("createdVia", value);
+    }
+    /**
      * Sets the email property value. The Contact&apos;s email address
      * @param value Value to set for the email property.
      */
     public void setEmail(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("email", value);
-    }
-    /**
-     * Sets the source property value. How the Contact first came to exist.
-     * @param value Value to set for the source property.
-     */
-    public void setSource(@jakarta.annotation.Nullable final ContactExportSource value) {
-        this.backingStore.set("source", value);
     }
 }

@@ -1,8 +1,10 @@
 package com.getsphericon.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
+import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
+import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.store.BackedModel;
 import com.microsoft.kiota.store.BackingStore;
@@ -97,7 +99,7 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(15);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(21);
         deserializerMap.put("archivedAt", (n) -> { this.setArchivedAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         deserializerMap.put("channel", (n) -> { this.setChannel(n.getEnumValue(SmsBroadcastResourceChannel::forValue)); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
@@ -110,9 +112,15 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
         deserializerMap.put("segmentVersion", (n) -> { this.setSegmentVersion(n.getObjectValue(VersionNumber::createFromDiscriminatorValue)); });
         deserializerMap.put("sendState", (n) -> { this.setSendState(n.getEnumValue(BroadcastSendState::forValue)); });
         deserializerMap.put("sentAt", (n) -> { this.setSentAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
+        deserializerMap.put("testDuration", (n) -> { this.setTestDuration(n.getObjectValue(SmsBroadcastResourceTestDuration::createFromDiscriminatorValue)); });
+        deserializerMap.put("testEndsAt", (n) -> { this.setTestEndsAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
+        deserializerMap.put("testShare", (n) -> { this.setTestShare(n.getObjectValue(SmsBroadcastResourceTestShare::createFromDiscriminatorValue)); });
         deserializerMap.put("topicId", (n) -> { this.setTopicId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("variants", (n) -> { this.setVariants(n.getCollectionOfObjectValues(SmsBroadcastVariant::createFromDiscriminatorValue)); });
+        deserializerMap.put("winnerMetric", (n) -> { this.setWinnerMetric(n.getEnumValue(WinnerMetric::forValue)); });
+        deserializerMap.put("winnerVariantId", (n) -> { this.setWinnerVariantId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
+        deserializerMap.put("winnerVerdict", (n) -> { this.setWinnerVerdict(n.getEnumValue(WinnerVerdict::forValue)); });
         return deserializerMap;
     }
     /**
@@ -148,7 +156,7 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("schedule");
     }
     /**
-     * Gets the segmentId property value. Segment this broadcast goes to; null while its audience is not chosen, which Schedule refuses (ADR 0202). All contacts is a segment whose condition is empty. Once the broadcast leaves draft it pins the segment&apos;s latest version (`segmentVersion`), which its recipients are resolved from.
+     * Gets the segmentId property value. Segment this broadcast goes to; null while its audience is not chosen, which Schedule refuses (ADR 0149). All contacts is a segment whose condition is empty. Once the broadcast leaves draft it pins the segment&apos;s latest version (`segmentVersion`), which its recipients are resolved from.
      * @return a {@link EntityId}
      */
     @jakarta.annotation.Nullable
@@ -180,6 +188,30 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("sentAt");
     }
     /**
+     * Gets the testDuration property value. How many hours the test window stays open; null for a broadcast that was never a Split test
+     * @return a {@link SmsBroadcastResourceTestDuration}
+     */
+    @jakarta.annotation.Nullable
+    public SmsBroadcastResourceTestDuration getTestDuration() {
+        return this.backingStore.get("testDuration");
+    }
+    /**
+     * Gets the testEndsAt property value. When the Split test&apos;s window ends: the test duration after the last message of the test share went out. Null until it did, and for a broadcast that is no Split test
+     * @return a {@link Timestamp}
+     */
+    @jakarta.annotation.Nullable
+    public Timestamp getTestEndsAt() {
+        return this.backingStore.get("testEndsAt");
+    }
+    /**
+     * Gets the testShare property value. The percent of the audience that receives the test share; null for a broadcast that was never a Split test
+     * @return a {@link SmsBroadcastResourceTestShare}
+     */
+    @jakarta.annotation.Nullable
+    public SmsBroadcastResourceTestShare getTestShare() {
+        return this.backingStore.get("testShare");
+    }
+    /**
      * Gets the topicId property value. The topic the broadcast belongs to (ADR 0276); null for none. An opt-out of it stops the broadcast&apos;s email with an opt-out of all broadcasts, and the broadcast&apos;s unsubscribe link leaves the topic. It is chosen while the broadcast is a draft and fixed with its content.
      * @return a {@link EntityId}
      */
@@ -196,12 +228,36 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("updatedAt");
     }
     /**
-     * Gets the variants property value. What the broadcast says: its Variants, each in the shape of its Channel (ADR 0152). One for now.
+     * Gets the variants property value. What the broadcast says: its Variants, each in the shape of its Channel (ADR 0152). One, or up to 8 for a Split test.
      * @return a {@link java.util.List<SmsBroadcastVariant>}
      */
     @jakarta.annotation.Nullable
     public java.util.List<SmsBroadcastVariant> getVariants() {
         return this.backingStore.get("variants");
+    }
+    /**
+     * Gets the winnerMetric property value. What the Split test&apos;s Winner is picked by; null for a broadcast that was never a Split test
+     * @return a {@link WinnerMetric}
+     */
+    @jakarta.annotation.Nullable
+    public WinnerMetric getWinnerMetric() {
+        return this.backingStore.get("winnerMetric");
+    }
+    /**
+     * Gets the winnerVariantId property value. The Variant picked as the Winner of the Split test; null while none is
+     * @return a {@link EntityId}
+     */
+    @jakarta.annotation.Nullable
+    public EntityId getWinnerVariantId() {
+        return this.backingStore.get("winnerVariantId");
+    }
+    /**
+     * Gets the winnerVerdict property value. How it was picked, read once; null while no Winner is
+     * @return a {@link WinnerVerdict}
+     */
+    @jakarta.annotation.Nullable
+    public WinnerVerdict getWinnerVerdict() {
+        return this.backingStore.get("winnerVerdict");
     }
     /**
      * Serializes information the current object
@@ -221,9 +277,15 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
         writer.writeObjectValue("segmentVersion", this.getSegmentVersion());
         writer.writeEnumValue("sendState", this.getSendState());
         writer.writeObjectValue("sentAt", this.getSentAt());
+        writer.writeObjectValue("testDuration", this.getTestDuration());
+        writer.writeObjectValue("testEndsAt", this.getTestEndsAt());
+        writer.writeObjectValue("testShare", this.getTestShare());
         writer.writeObjectValue("topicId", this.getTopicId());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeCollectionOfObjectValues("variants", this.getVariants());
+        writer.writeEnumValue("winnerMetric", this.getWinnerMetric());
+        writer.writeObjectValue("winnerVariantId", this.getWinnerVariantId());
+        writer.writeEnumValue("winnerVerdict", this.getWinnerVerdict());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -298,7 +360,7 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
         this.backingStore.set("schedule", value);
     }
     /**
-     * Sets the segmentId property value. Segment this broadcast goes to; null while its audience is not chosen, which Schedule refuses (ADR 0202). All contacts is a segment whose condition is empty. Once the broadcast leaves draft it pins the segment&apos;s latest version (`segmentVersion`), which its recipients are resolved from.
+     * Sets the segmentId property value. Segment this broadcast goes to; null while its audience is not chosen, which Schedule refuses (ADR 0149). All contacts is a segment whose condition is empty. Once the broadcast leaves draft it pins the segment&apos;s latest version (`segmentVersion`), which its recipients are resolved from.
      * @param value Value to set for the segmentId property.
      */
     public void setSegmentId(@jakarta.annotation.Nullable final EntityId value) {
@@ -326,6 +388,27 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
         this.backingStore.set("sentAt", value);
     }
     /**
+     * Sets the testDuration property value. How many hours the test window stays open; null for a broadcast that was never a Split test
+     * @param value Value to set for the testDuration property.
+     */
+    public void setTestDuration(@jakarta.annotation.Nullable final SmsBroadcastResourceTestDuration value) {
+        this.backingStore.set("testDuration", value);
+    }
+    /**
+     * Sets the testEndsAt property value. When the Split test&apos;s window ends: the test duration after the last message of the test share went out. Null until it did, and for a broadcast that is no Split test
+     * @param value Value to set for the testEndsAt property.
+     */
+    public void setTestEndsAt(@jakarta.annotation.Nullable final Timestamp value) {
+        this.backingStore.set("testEndsAt", value);
+    }
+    /**
+     * Sets the testShare property value. The percent of the audience that receives the test share; null for a broadcast that was never a Split test
+     * @param value Value to set for the testShare property.
+     */
+    public void setTestShare(@jakarta.annotation.Nullable final SmsBroadcastResourceTestShare value) {
+        this.backingStore.set("testShare", value);
+    }
+    /**
      * Sets the topicId property value. The topic the broadcast belongs to (ADR 0276); null for none. An opt-out of it stops the broadcast&apos;s email with an opt-out of all broadcasts, and the broadcast&apos;s unsubscribe link leaves the topic. It is chosen while the broadcast is a draft and fixed with its content.
      * @param value Value to set for the topicId property.
      */
@@ -340,10 +423,235 @@ public class SmsBroadcastResource implements AdditionalDataHolder, BackedModel, 
         this.backingStore.set("updatedAt", value);
     }
     /**
-     * Sets the variants property value. What the broadcast says: its Variants, each in the shape of its Channel (ADR 0152). One for now.
+     * Sets the variants property value. What the broadcast says: its Variants, each in the shape of its Channel (ADR 0152). One, or up to 8 for a Split test.
      * @param value Value to set for the variants property.
      */
     public void setVariants(@jakarta.annotation.Nullable final java.util.List<SmsBroadcastVariant> value) {
         this.backingStore.set("variants", value);
+    }
+    /**
+     * Sets the winnerMetric property value. What the Split test&apos;s Winner is picked by; null for a broadcast that was never a Split test
+     * @param value Value to set for the winnerMetric property.
+     */
+    public void setWinnerMetric(@jakarta.annotation.Nullable final WinnerMetric value) {
+        this.backingStore.set("winnerMetric", value);
+    }
+    /**
+     * Sets the winnerVariantId property value. The Variant picked as the Winner of the Split test; null while none is
+     * @param value Value to set for the winnerVariantId property.
+     */
+    public void setWinnerVariantId(@jakarta.annotation.Nullable final EntityId value) {
+        this.backingStore.set("winnerVariantId", value);
+    }
+    /**
+     * Sets the winnerVerdict property value. How it was picked, read once; null while no Winner is
+     * @param value Value to set for the winnerVerdict property.
+     */
+    public void setWinnerVerdict(@jakarta.annotation.Nullable final WinnerVerdict value) {
+        this.backingStore.set("winnerVerdict", value);
+    }
+    /**
+     * Composed type wrapper for classes {@link Integer}, {@link SmsBroadcastResourceTestDurationMember1}
+     */
+    @jakarta.annotation.Generated("com.microsoft.kiota")
+    public static class SmsBroadcastResourceTestDuration implements BackedModel, ComposedTypeWrapper, Parsable {
+        /**
+         * Stores model information.
+         */
+        @jakarta.annotation.Nonnull
+        protected BackingStore backingStore;
+        /**
+         * Instantiates a new {@link SmsBroadcastResourceTestDuration} and sets the default values.
+         */
+        public SmsBroadcastResourceTestDuration() {
+            this.backingStore = BackingStoreFactorySingleton.instance.createBackingStore();
+        }
+        /**
+         * Creates a new instance of the appropriate class based on discriminator value
+         * @param parseNode The parse node to use to read the discriminator value and create the object
+         * @return a {@link SmsBroadcastResourceTestDuration}
+         */
+        @jakarta.annotation.Nonnull
+        public static SmsBroadcastResourceTestDuration createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+            Objects.requireNonNull(parseNode);
+            final SmsBroadcastResourceTestDuration result = new SmsBroadcastResourceTestDuration();
+            if (parseNode.getIntegerValue() != null) {
+                result.setInteger(parseNode.getIntegerValue());
+            } else {
+                result.setSmsBroadcastResourceTestDurationMember1(new SmsBroadcastResourceTestDurationMember1());
+            }
+            return result;
+        }
+        /**
+         * Gets the backingStore property value. Stores model information.
+         * @return a {@link BackingStore}
+         */
+        @jakarta.annotation.Nonnull
+        public BackingStore getBackingStore() {
+            return this.backingStore;
+        }
+        /**
+         * The deserialization information for the current model
+         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
+         */
+        @jakarta.annotation.Nonnull
+        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
+            if (this.getSmsBroadcastResourceTestDurationMember1() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getSmsBroadcastResourceTestDurationMember1());
+            }
+            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
+        }
+        /**
+         * Gets the integer property value. Composed type representation for type {@link Integer}
+         * @return a {@link Integer}
+         */
+        @jakarta.annotation.Nullable
+        public Integer getInteger() {
+            return this.backingStore.get("integer");
+        }
+        /**
+         * Gets the SmsBroadcastResource_testDurationMember1 property value. Composed type representation for type {@link SmsBroadcastResourceTestDurationMember1}
+         * @return a {@link SmsBroadcastResourceTestDurationMember1}
+         */
+        @jakarta.annotation.Nullable
+        public SmsBroadcastResourceTestDurationMember1 getSmsBroadcastResourceTestDurationMember1() {
+            return this.backingStore.get("smsBroadcastResourceTestDurationMember1");
+        }
+        /**
+         * Serializes information the current object
+         * @param writer Serialization writer to use to serialize this model
+         */
+        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
+            Objects.requireNonNull(writer);
+            if (this.getInteger() != null) {
+                writer.writeIntegerValue(null, this.getInteger());
+            } else {
+                writer.writeObjectValue(null, this.getSmsBroadcastResourceTestDurationMember1());
+            }
+        }
+        /**
+         * Sets the backingStore property value. Stores model information.
+         * @param value Value to set for the backingStore property.
+         */
+        public void setBackingStore(@jakarta.annotation.Nonnull final BackingStore value) {
+            Objects.requireNonNull(value);
+            this.backingStore = value;
+        }
+        /**
+         * Sets the integer property value. Composed type representation for type {@link Integer}
+         * @param value Value to set for the integer property.
+         */
+        public void setInteger(@jakarta.annotation.Nullable final Integer value) {
+            this.backingStore.set("integer", value);
+        }
+        /**
+         * Sets the SmsBroadcastResource_testDurationMember1 property value. Composed type representation for type {@link SmsBroadcastResourceTestDurationMember1}
+         * @param value Value to set for the SmsBroadcastResource_testDurationMember1 property.
+         */
+        public void setSmsBroadcastResourceTestDurationMember1(@jakarta.annotation.Nullable final SmsBroadcastResourceTestDurationMember1 value) {
+            this.backingStore.set("smsBroadcastResourceTestDurationMember1", value);
+        }
+    }
+    /**
+     * Composed type wrapper for classes {@link Integer}, {@link SmsBroadcastResourceTestShareMember1}
+     */
+    @jakarta.annotation.Generated("com.microsoft.kiota")
+    public static class SmsBroadcastResourceTestShare implements BackedModel, ComposedTypeWrapper, Parsable {
+        /**
+         * Stores model information.
+         */
+        @jakarta.annotation.Nonnull
+        protected BackingStore backingStore;
+        /**
+         * Instantiates a new {@link SmsBroadcastResourceTestShare} and sets the default values.
+         */
+        public SmsBroadcastResourceTestShare() {
+            this.backingStore = BackingStoreFactorySingleton.instance.createBackingStore();
+        }
+        /**
+         * Creates a new instance of the appropriate class based on discriminator value
+         * @param parseNode The parse node to use to read the discriminator value and create the object
+         * @return a {@link SmsBroadcastResourceTestShare}
+         */
+        @jakarta.annotation.Nonnull
+        public static SmsBroadcastResourceTestShare createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+            Objects.requireNonNull(parseNode);
+            final SmsBroadcastResourceTestShare result = new SmsBroadcastResourceTestShare();
+            if (parseNode.getIntegerValue() != null) {
+                result.setInteger(parseNode.getIntegerValue());
+            } else {
+                result.setSmsBroadcastResourceTestShareMember1(new SmsBroadcastResourceTestShareMember1());
+            }
+            return result;
+        }
+        /**
+         * Gets the backingStore property value. Stores model information.
+         * @return a {@link BackingStore}
+         */
+        @jakarta.annotation.Nonnull
+        public BackingStore getBackingStore() {
+            return this.backingStore;
+        }
+        /**
+         * The deserialization information for the current model
+         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
+         */
+        @jakarta.annotation.Nonnull
+        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
+            if (this.getSmsBroadcastResourceTestShareMember1() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getSmsBroadcastResourceTestShareMember1());
+            }
+            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
+        }
+        /**
+         * Gets the integer property value. Composed type representation for type {@link Integer}
+         * @return a {@link Integer}
+         */
+        @jakarta.annotation.Nullable
+        public Integer getInteger() {
+            return this.backingStore.get("integer");
+        }
+        /**
+         * Gets the SmsBroadcastResource_testShareMember1 property value. Composed type representation for type {@link SmsBroadcastResourceTestShareMember1}
+         * @return a {@link SmsBroadcastResourceTestShareMember1}
+         */
+        @jakarta.annotation.Nullable
+        public SmsBroadcastResourceTestShareMember1 getSmsBroadcastResourceTestShareMember1() {
+            return this.backingStore.get("smsBroadcastResourceTestShareMember1");
+        }
+        /**
+         * Serializes information the current object
+         * @param writer Serialization writer to use to serialize this model
+         */
+        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
+            Objects.requireNonNull(writer);
+            if (this.getInteger() != null) {
+                writer.writeIntegerValue(null, this.getInteger());
+            } else {
+                writer.writeObjectValue(null, this.getSmsBroadcastResourceTestShareMember1());
+            }
+        }
+        /**
+         * Sets the backingStore property value. Stores model information.
+         * @param value Value to set for the backingStore property.
+         */
+        public void setBackingStore(@jakarta.annotation.Nonnull final BackingStore value) {
+            Objects.requireNonNull(value);
+            this.backingStore = value;
+        }
+        /**
+         * Sets the integer property value. Composed type representation for type {@link Integer}
+         * @param value Value to set for the integer property.
+         */
+        public void setInteger(@jakarta.annotation.Nullable final Integer value) {
+            this.backingStore.set("integer", value);
+        }
+        /**
+         * Sets the SmsBroadcastResource_testShareMember1 property value. Composed type representation for type {@link SmsBroadcastResourceTestShareMember1}
+         * @param value Value to set for the SmsBroadcastResource_testShareMember1 property.
+         */
+        public void setSmsBroadcastResourceTestShareMember1(@jakarta.annotation.Nullable final SmsBroadcastResourceTestShareMember1 value) {
+            this.backingStore.set("smsBroadcastResourceTestShareMember1", value);
+        }
     }
 }

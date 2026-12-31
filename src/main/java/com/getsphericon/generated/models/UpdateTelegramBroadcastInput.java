@@ -49,12 +49,15 @@ public class UpdateTelegramBroadcastInput implements BackedModel, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
         deserializerMap.put("integrationId", (n) -> { this.setIntegrationId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("segmentId", (n) -> { this.setSegmentId(n.getStringValue()); });
+        deserializerMap.put("testDuration", (n) -> { this.setTestDuration(n.getObjectValue(SplitTestHours::createFromDiscriminatorValue)); });
+        deserializerMap.put("testShare", (n) -> { this.setTestShare(n.getObjectValue(SplitTestShare::createFromDiscriminatorValue)); });
         deserializerMap.put("topicId", (n) -> { this.setTopicId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
         deserializerMap.put("variants", (n) -> { this.setVariants(n.getCollectionOfObjectValues(UpdateTelegramBroadcastVariantInput::createFromDiscriminatorValue)); });
+        deserializerMap.put("winnerMetric", (n) -> { this.setWinnerMetric(n.getEnumValue(WinnerMetric::forValue)); });
         return deserializerMap;
     }
     /**
@@ -82,6 +85,22 @@ public class UpdateTelegramBroadcastInput implements BackedModel, Parsable {
         return this.backingStore.get("segmentId");
     }
     /**
+     * Gets the testDuration property value. Test hours; default 4, 24 on revenue
+     * @return a {@link SplitTestHours}
+     */
+    @jakarta.annotation.Nullable
+    public SplitTestHours getTestDuration() {
+        return this.backingStore.get("testDuration");
+    }
+    /**
+     * Gets the testShare property value. Test share %, default 20
+     * @return a {@link SplitTestShare}
+     */
+    @jakarta.annotation.Nullable
+    public SplitTestShare getTestShare() {
+        return this.backingStore.get("testShare");
+    }
+    /**
      * Gets the topicId property value. The topic the broadcast belongs to (ADR 0276), chosen while it is a draft; null removes it, omitted keeps it. An unknown or archived topic is refused with 400; the stored one written again is kept.
      * @return a {@link EntityId}
      */
@@ -90,12 +109,20 @@ public class UpdateTelegramBroadcastInput implements BackedModel, Parsable {
         return this.backingStore.get("topicId");
     }
     /**
-     * Gets the variants property value. What the broadcast says, one Variant for now; an omitted field of it keeps its value. Omitted keeps the content.
+     * Gets the variants property value. Its content: one Variant, or up to 8 to split test; an omitted field of it keeps its value. Omitted keeps the content.
      * @return a {@link java.util.List<UpdateTelegramBroadcastVariantInput>}
      */
     @jakarta.annotation.Nullable
     public java.util.List<UpdateTelegramBroadcastVariantInput> getVariants() {
         return this.backingStore.get("variants");
+    }
+    /**
+     * Gets the winnerMetric property value. Default click_rate
+     * @return a {@link WinnerMetric}
+     */
+    @jakarta.annotation.Nullable
+    public WinnerMetric getWinnerMetric() {
+        return this.backingStore.get("winnerMetric");
     }
     /**
      * Serializes information the current object
@@ -106,8 +133,11 @@ public class UpdateTelegramBroadcastInput implements BackedModel, Parsable {
         writer.writeObjectValue("integrationId", this.getIntegrationId());
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("segmentId", this.getSegmentId());
+        writer.writeObjectValue("testDuration", this.getTestDuration());
+        writer.writeObjectValue("testShare", this.getTestShare());
         writer.writeObjectValue("topicId", this.getTopicId());
         writer.writeCollectionOfObjectValues("variants", this.getVariants());
+        writer.writeEnumValue("winnerMetric", this.getWinnerMetric());
     }
     /**
      * Sets the backingStore property value. Stores model information.
@@ -139,6 +169,20 @@ public class UpdateTelegramBroadcastInput implements BackedModel, Parsable {
         this.backingStore.set("segmentId", value);
     }
     /**
+     * Sets the testDuration property value. Test hours; default 4, 24 on revenue
+     * @param value Value to set for the testDuration property.
+     */
+    public void setTestDuration(@jakarta.annotation.Nullable final SplitTestHours value) {
+        this.backingStore.set("testDuration", value);
+    }
+    /**
+     * Sets the testShare property value. Test share %, default 20
+     * @param value Value to set for the testShare property.
+     */
+    public void setTestShare(@jakarta.annotation.Nullable final SplitTestShare value) {
+        this.backingStore.set("testShare", value);
+    }
+    /**
      * Sets the topicId property value. The topic the broadcast belongs to (ADR 0276), chosen while it is a draft; null removes it, omitted keeps it. An unknown or archived topic is refused with 400; the stored one written again is kept.
      * @param value Value to set for the topicId property.
      */
@@ -146,10 +190,17 @@ public class UpdateTelegramBroadcastInput implements BackedModel, Parsable {
         this.backingStore.set("topicId", value);
     }
     /**
-     * Sets the variants property value. What the broadcast says, one Variant for now; an omitted field of it keeps its value. Omitted keeps the content.
+     * Sets the variants property value. Its content: one Variant, or up to 8 to split test; an omitted field of it keeps its value. Omitted keeps the content.
      * @param value Value to set for the variants property.
      */
     public void setVariants(@jakarta.annotation.Nullable final java.util.List<UpdateTelegramBroadcastVariantInput> value) {
         this.backingStore.set("variants", value);
+    }
+    /**
+     * Sets the winnerMetric property value. Default click_rate
+     * @param value Value to set for the winnerMetric property.
+     */
+    public void setWinnerMetric(@jakarta.annotation.Nullable final WinnerMetric value) {
+        this.backingStore.set("winnerMetric", value);
     }
 }

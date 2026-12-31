@@ -17,6 +17,7 @@ public enum RuleTriggerAction implements ValuedEnum {
     EmailOpened("email.opened"),
     EmailUnsubscribed("email.unsubscribed"),
     EmailConfirmed("email.confirmed"),
+    EmailVerified("email.verified"),
     ContactTagged("contact.tagged"),
     ContactUntagged("contact.untagged"),
     ContactField_changed("contact.field_changed"),
@@ -65,6 +66,7 @@ public enum RuleTriggerAction implements ValuedEnum {
             case "email.opened": return EmailOpened;
             case "email.unsubscribed": return EmailUnsubscribed;
             case "email.confirmed": return EmailConfirmed;
+            case "email.verified": return EmailVerified;
             case "contact.tagged": return ContactTagged;
             case "contact.untagged": return ContactUntagged;
             case "contact.field_changed": return ContactField_changed;

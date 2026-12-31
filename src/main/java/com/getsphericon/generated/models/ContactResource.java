@@ -119,12 +119,20 @@ public class ContactResource implements AdditionalDataHolder, BackedModel, Parsa
         return this.backingStore.get("email");
     }
     /**
+     * Gets the emailVerified property value. Whether the email address is known to be the person&apos;s. It says nothing about consent
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getEmailVerified() {
+        return this.backingStore.get("emailVerified");
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(16);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(17);
         deserializerMap.put("avatar", (n) -> { this.setAvatar(n.getObjectValue(ImageUrl::createFromDiscriminatorValue)); });
         deserializerMap.put("birthday", (n) -> { this.setBirthday(n.getObjectValue(ContactResourceBirthday::createFromDiscriminatorValue)); });
         deserializerMap.put("city", (n) -> { this.setCity(n.getObjectValue(ContactCity::createFromDiscriminatorValue)); });
@@ -132,6 +140,7 @@ public class ContactResource implements AdditionalDataHolder, BackedModel, Parsa
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(JsonObject::createFromDiscriminatorValue)); });
         deserializerMap.put("email", (n) -> { this.setEmail(n.getObjectValue(EmailAddress::createFromDiscriminatorValue)); });
+        deserializerMap.put("emailVerified", (n) -> { this.setEmailVerified(n.getBooleanValue()); });
         deserializerMap.put("firstName", (n) -> { this.setFirstName(n.getObjectValue(ContactName::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("lastName", (n) -> { this.setLastName(n.getObjectValue(ContactName::createFromDiscriminatorValue)); });
@@ -228,6 +237,7 @@ public class ContactResource implements AdditionalDataHolder, BackedModel, Parsa
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeObjectValue("customFields", this.getCustomFields());
         writer.writeObjectValue("email", this.getEmail());
+        writer.writeBooleanValue("emailVerified", this.getEmailVerified());
         writer.writeObjectValue("firstName", this.getFirstName());
         writer.writeStringValue("id", this.getId());
         writer.writeObjectValue("lastName", this.getLastName());
@@ -302,6 +312,13 @@ public class ContactResource implements AdditionalDataHolder, BackedModel, Parsa
      */
     public void setEmail(@jakarta.annotation.Nullable final EmailAddress value) {
         this.backingStore.set("email", value);
+    }
+    /**
+     * Sets the emailVerified property value. Whether the email address is known to be the person&apos;s. It says nothing about consent
+     * @param value Value to set for the emailVerified property.
+     */
+    public void setEmailVerified(@jakarta.annotation.Nullable final Boolean value) {
+        this.backingStore.set("emailVerified", value);
     }
     /**
      * Sets the firstName property value. First name

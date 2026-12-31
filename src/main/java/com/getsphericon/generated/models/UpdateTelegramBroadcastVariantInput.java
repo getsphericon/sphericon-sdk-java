@@ -76,7 +76,7 @@ public class UpdateTelegramBroadcastVariantInput implements BackedModel, Parsabl
         return deserializerMap;
     }
     /**
-     * Gets the id property value. The id of the Variant to write; omitted is the Broadcast&apos;s one Variant. An id the Broadcast has no Variant of is refused with 400.
+     * Gets the id property value. The id of the Variant to write; omitted is the Variant at its place in the list when no Variant names an id, else a new one. An id the Broadcast has no Variant of is refused with 400.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -152,7 +152,7 @@ public class UpdateTelegramBroadcastVariantInput implements BackedModel, Parsabl
         this.backingStore.set("channel", value);
     }
     /**
-     * Sets the id property value. The id of the Variant to write; omitted is the Broadcast&apos;s one Variant. An id the Broadcast has no Variant of is refused with 400.
+     * Sets the id property value. The id of the Variant to write; omitted is the Variant at its place in the list when no Variant names an id, else a new one. An id the Broadcast has no Variant of is refused with 400.
      * @param value Value to set for the id property.
      */
     public void setId(@jakarta.annotation.Nullable final String value) {

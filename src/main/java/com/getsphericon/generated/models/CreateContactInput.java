@@ -39,7 +39,7 @@ public class CreateContactInput implements BackedModel, Parsable {
         return new CreateContactInput();
     }
     /**
-     * Gets the avatar property value. https URL of the contact&apos;s photo
+     * Gets the avatar property value. https URL of the photo
      * @return a {@link ImageUrl}
      */
     @jakarta.annotation.Nullable
@@ -79,7 +79,7 @@ public class CreateContactInput implements BackedModel, Parsable {
         return this.backingStore.get("country");
     }
     /**
-     * Gets the customFields property value. Typed custom field values keyed by the field&apos;s machine key. A new key&apos;s first value sets thefield&apos;s type: a boolean, a number, a date (an ISO string: `2026-01-15T10:00:00Z`,`2026-01-15T10:00:00` or `2026-01-15`, the last two read in the Workspace time zone) or text.Send a date without time as a `YYYY-MM-DD` string, not a JavaScript `Date`: that serializesas UTC and lands on the previous day east of UTC
+     * Gets the customFields property value. Custom field values by machine key. A new key&apos;s first value sets its type: a boolean,a number, a date (`2026-01-15T10:00:00Z`, or `2026-01-15T10:00:00` and `2026-01-15` in theWorkspace time zone) or text. Send a date without time as `YYYY-MM-DD`, not a JavaScript`Date`, which may shift the day
      * @return a {@link JsonObject}
      */
     @jakarta.annotation.Nullable
@@ -87,7 +87,7 @@ public class CreateContactInput implements BackedModel, Parsable {
         return this.backingStore.get("customFields");
     }
     /**
-     * Gets the email property value. Email address  optional; any alias key may be absent
+     * Gets the email property value. Email address  an alias key; each is optional
      * @return a {@link EmailAddress}
      */
     @jakarta.annotation.Nullable
@@ -95,18 +95,27 @@ public class CreateContactInput implements BackedModel, Parsable {
         return this.backingStore.get("email");
     }
     /**
+     * Gets the emailVerified property value. Your site verified that the `email` is the person&apos;s, which is no consent. Refused without one
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getEmailVerified() {
+        return this.backingStore.get("emailVerified");
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(12);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(13);
         deserializerMap.put("avatar", (n) -> { this.setAvatar(n.getObjectValue(ImageUrl::createFromDiscriminatorValue)); });
         deserializerMap.put("birthday", (n) -> { this.setBirthday(n.getObjectValue(CreateContactInputBirthday::createFromDiscriminatorValue)); });
         deserializerMap.put("city", (n) -> { this.setCity(n.getObjectValue(ContactCity::createFromDiscriminatorValue)); });
         deserializerMap.put("country", (n) -> { this.setCountry(n.getObjectValue(CountryCode::createFromDiscriminatorValue)); });
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(JsonObject::createFromDiscriminatorValue)); });
         deserializerMap.put("email", (n) -> { this.setEmail(n.getObjectValue(EmailAddress::createFromDiscriminatorValue)); });
+        deserializerMap.put("emailVerified", (n) -> { this.setEmailVerified(n.getBooleanValue()); });
         deserializerMap.put("firstName", (n) -> { this.setFirstName(n.getObjectValue(ContactName::createFromDiscriminatorValue)); });
         deserializerMap.put("lastName", (n) -> { this.setLastName(n.getObjectValue(ContactName::createFromDiscriminatorValue)); });
         deserializerMap.put("locale", (n) -> { this.setLocale(n.getObjectValue(LocaleTag::createFromDiscriminatorValue)); });
@@ -132,7 +141,7 @@ public class CreateContactInput implements BackedModel, Parsable {
         return this.backingStore.get("lastName");
     }
     /**
-     * Gets the locale property value. BCP 47 language tag of the language the contact reads in
+     * Gets the locale property value. BCP 47 tag of the contact&apos;s language
      * @return a {@link LocaleTag}
      */
     @jakarta.annotation.Nullable
@@ -140,7 +149,7 @@ public class CreateContactInput implements BackedModel, Parsable {
         return this.backingStore.get("locale");
     }
     /**
-     * Gets the phone property value. Phone number  an alias key, stored in E.164 (`+14155550100`). A number without a country codeis read with the contact&apos;s `country`; one that does not parse is refused on `phone`
+     * Gets the phone property value. Phone number  an alias key, stored in E.164 (`+14155550100`). Without a country code it isread with the contact&apos;s `country`; refused on `phone` if it does not parse
      * @return a {@link CreateContactInputPhone}
      */
     @jakarta.annotation.Nullable
@@ -156,7 +165,7 @@ public class CreateContactInput implements BackedModel, Parsable {
         return this.backingStore.get("subjectId");
     }
     /**
-     * Gets the timeZone property value. IANA time zone identifier
+     * Gets the timeZone property value. IANA time zone
      * @return a {@link TimeZoneName}
      */
     @jakarta.annotation.Nullable
@@ -175,6 +184,7 @@ public class CreateContactInput implements BackedModel, Parsable {
         writer.writeObjectValue("country", this.getCountry());
         writer.writeObjectValue("customFields", this.getCustomFields());
         writer.writeObjectValue("email", this.getEmail());
+        writer.writeBooleanValue("emailVerified", this.getEmailVerified());
         writer.writeObjectValue("firstName", this.getFirstName());
         writer.writeObjectValue("lastName", this.getLastName());
         writer.writeObjectValue("locale", this.getLocale());
@@ -183,7 +193,7 @@ public class CreateContactInput implements BackedModel, Parsable {
         writer.writeObjectValue("timeZone", this.getTimeZone());
     }
     /**
-     * Sets the avatar property value. https URL of the contact&apos;s photo
+     * Sets the avatar property value. https URL of the photo
      * @param value Value to set for the avatar property.
      */
     public void setAvatar(@jakarta.annotation.Nullable final ImageUrl value) {
@@ -219,18 +229,25 @@ public class CreateContactInput implements BackedModel, Parsable {
         this.backingStore.set("country", value);
     }
     /**
-     * Sets the customFields property value. Typed custom field values keyed by the field&apos;s machine key. A new key&apos;s first value sets thefield&apos;s type: a boolean, a number, a date (an ISO string: `2026-01-15T10:00:00Z`,`2026-01-15T10:00:00` or `2026-01-15`, the last two read in the Workspace time zone) or text.Send a date without time as a `YYYY-MM-DD` string, not a JavaScript `Date`: that serializesas UTC and lands on the previous day east of UTC
+     * Sets the customFields property value. Custom field values by machine key. A new key&apos;s first value sets its type: a boolean,a number, a date (`2026-01-15T10:00:00Z`, or `2026-01-15T10:00:00` and `2026-01-15` in theWorkspace time zone) or text. Send a date without time as `YYYY-MM-DD`, not a JavaScript`Date`, which may shift the day
      * @param value Value to set for the customFields property.
      */
     public void setCustomFields(@jakarta.annotation.Nullable final JsonObject value) {
         this.backingStore.set("customFields", value);
     }
     /**
-     * Sets the email property value. Email address  optional; any alias key may be absent
+     * Sets the email property value. Email address  an alias key; each is optional
      * @param value Value to set for the email property.
      */
     public void setEmail(@jakarta.annotation.Nullable final EmailAddress value) {
         this.backingStore.set("email", value);
+    }
+    /**
+     * Sets the emailVerified property value. Your site verified that the `email` is the person&apos;s, which is no consent. Refused without one
+     * @param value Value to set for the emailVerified property.
+     */
+    public void setEmailVerified(@jakarta.annotation.Nullable final Boolean value) {
+        this.backingStore.set("emailVerified", value);
     }
     /**
      * Sets the firstName property value. First name
@@ -247,14 +264,14 @@ public class CreateContactInput implements BackedModel, Parsable {
         this.backingStore.set("lastName", value);
     }
     /**
-     * Sets the locale property value. BCP 47 language tag of the language the contact reads in
+     * Sets the locale property value. BCP 47 tag of the contact&apos;s language
      * @param value Value to set for the locale property.
      */
     public void setLocale(@jakarta.annotation.Nullable final LocaleTag value) {
         this.backingStore.set("locale", value);
     }
     /**
-     * Sets the phone property value. Phone number  an alias key, stored in E.164 (`+14155550100`). A number without a country codeis read with the contact&apos;s `country`; one that does not parse is refused on `phone`
+     * Sets the phone property value. Phone number  an alias key, stored in E.164 (`+14155550100`). Without a country code it isread with the contact&apos;s `country`; refused on `phone` if it does not parse
      * @param value Value to set for the phone property.
      */
     public void setPhone(@jakarta.annotation.Nullable final CreateContactInputPhone value) {
@@ -268,7 +285,7 @@ public class CreateContactInput implements BackedModel, Parsable {
         this.backingStore.set("subjectId", value);
     }
     /**
-     * Sets the timeZone property value. IANA time zone identifier
+     * Sets the timeZone property value. IANA time zone
      * @param value Value to set for the timeZone property.
      */
     public void setTimeZone(@jakarta.annotation.Nullable final TimeZoneName value) {

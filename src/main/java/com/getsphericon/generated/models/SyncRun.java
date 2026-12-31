@@ -106,7 +106,7 @@ public class SyncRun implements AdditionalDataHolder, BackedModel, Parsable {
         return this.backingStore.get("id");
     }
     /**
-     * Gets the kind property value. What started a Sync run: a Member&apos;s import, or the schedule&apos;s reconciliation.
+     * Gets the kind property value. What runs: a Member&apos;s import, the schedule&apos;s reconciliation, or a load of a Warehouse feed.
      * @return a {@link SyncRunKind}
      */
     @jakarta.annotation.Nullable
@@ -197,7 +197,7 @@ public class SyncRun implements AdditionalDataHolder, BackedModel, Parsable {
         this.backingStore.set("id", value);
     }
     /**
-     * Sets the kind property value. What started a Sync run: a Member&apos;s import, or the schedule&apos;s reconciliation.
+     * Sets the kind property value. What runs: a Member&apos;s import, the schedule&apos;s reconciliation, or a load of a Warehouse feed.
      * @param value Value to set for the kind property.
      */
     public void setKind(@jakarta.annotation.Nullable final SyncRunKind value) {

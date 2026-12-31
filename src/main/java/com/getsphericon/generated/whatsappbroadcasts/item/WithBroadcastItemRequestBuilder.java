@@ -5,6 +5,7 @@ import com.getsphericon.generated.models.UpdateWhatsAppBroadcastInput;
 import com.getsphericon.generated.models.WhatsAppBroadcastResource;
 import com.getsphericon.generated.whatsappbroadcasts.item.archive.ArchiveRequestBuilder;
 import com.getsphericon.generated.whatsappbroadcasts.item.cancel.CancelRequestBuilder;
+import com.getsphericon.generated.whatsappbroadcasts.item.pickwinner.PickWinnerRequestBuilder;
 import com.getsphericon.generated.whatsappbroadcasts.item.report.ReportRequestBuilder;
 import com.getsphericon.generated.whatsappbroadcasts.item.review.ReviewRequestBuilder;
 import com.getsphericon.generated.whatsappbroadcasts.item.schedule.ScheduleRequestBuilder;
@@ -43,6 +44,14 @@ public class WithBroadcastItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public CancelRequestBuilder cancel() {
         return new CancelRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The pickWinner property
+     * @return a {@link PickWinnerRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public PickWinnerRequestBuilder pickWinner() {
+        return new PickWinnerRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The report property

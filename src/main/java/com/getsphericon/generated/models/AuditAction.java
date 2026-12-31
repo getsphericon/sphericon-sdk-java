@@ -12,6 +12,12 @@ public enum AuditAction implements ValuedEnum {
     Ad_audienceTake_version("ad_audience.take_version"),
     Ad_audienceTurn_off("ad_audience.turn_off"),
     Ad_audienceLeave("ad_audience.leave"),
+    Warehouse_feedEnable("warehouse_feed.enable"),
+    Warehouse_feedPause("warehouse_feed.pause"),
+    Warehouse_feedResume("warehouse_feed.resume"),
+    Warehouse_feedUpdate("warehouse_feed.update"),
+    Warehouse_feedTurn_off("warehouse_feed.turn_off"),
+    Warehouse_feedStart_over("warehouse_feed.start_over"),
     Api_tokenBootstrap("api_token.bootstrap"),
     ConnectionConfigure("connection.configure"),
     ConnectionSetup_failed("connection.setup_failed"),
@@ -157,6 +163,11 @@ public enum AuditAction implements ValuedEnum {
     Webhook_endpointCreate("webhook_endpoint.create"),
     Webhook_endpointUpdate("webhook_endpoint.update"),
     Webhook_endpointDelete("webhook_endpoint.delete"),
+    Ad_spendImport("ad_spend.import"),
+    Ad_spendDelete("ad_spend.delete"),
+    Ad_spend_entryCreate("ad_spend_entry.create"),
+    Ad_spend_entryUpdate("ad_spend_entry.update"),
+    Ad_spend_entryDelete("ad_spend_entry.delete"),
     Workspace_resultCreate("workspace_result.create"),
     Workspace_resultUpdate("workspace_result.update"),
     Workspace_resultDelete("workspace_result.delete");
@@ -174,6 +185,12 @@ public enum AuditAction implements ValuedEnum {
             case "ad_audience.take_version": return Ad_audienceTake_version;
             case "ad_audience.turn_off": return Ad_audienceTurn_off;
             case "ad_audience.leave": return Ad_audienceLeave;
+            case "warehouse_feed.enable": return Warehouse_feedEnable;
+            case "warehouse_feed.pause": return Warehouse_feedPause;
+            case "warehouse_feed.resume": return Warehouse_feedResume;
+            case "warehouse_feed.update": return Warehouse_feedUpdate;
+            case "warehouse_feed.turn_off": return Warehouse_feedTurn_off;
+            case "warehouse_feed.start_over": return Warehouse_feedStart_over;
             case "api_token.bootstrap": return Api_tokenBootstrap;
             case "connection.configure": return ConnectionConfigure;
             case "connection.setup_failed": return ConnectionSetup_failed;
@@ -319,6 +336,11 @@ public enum AuditAction implements ValuedEnum {
             case "webhook_endpoint.create": return Webhook_endpointCreate;
             case "webhook_endpoint.update": return Webhook_endpointUpdate;
             case "webhook_endpoint.delete": return Webhook_endpointDelete;
+            case "ad_spend.import": return Ad_spendImport;
+            case "ad_spend.delete": return Ad_spendDelete;
+            case "ad_spend_entry.create": return Ad_spend_entryCreate;
+            case "ad_spend_entry.update": return Ad_spend_entryUpdate;
+            case "ad_spend_entry.delete": return Ad_spend_entryDelete;
             case "workspace_result.create": return Workspace_resultCreate;
             case "workspace_result.update": return Workspace_resultUpdate;
             case "workspace_result.delete": return Workspace_resultDelete;

@@ -75,7 +75,7 @@ public class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsa
         return this.backingStore;
     }
     /**
-     * Gets the features property value. The features property
+     * Gets the features property value. `warehouseFeed` is absent for an account with other uses and no feed turned on.
      * @return a {@link java.util.List<ConnectionFeatureCheck>}
      */
     @jakarta.annotation.Nullable
@@ -88,13 +88,14 @@ public class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsa
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
         deserializerMap.put("access", (n) -> { this.setAccess(n.getEnumValue(ConnectionCheckState::forValue)); });
         deserializerMap.put("accountBalance", (n) -> { this.setAccountBalance(n.getObjectValue(ConnectionAccountBalance::createFromDiscriminatorValue)); });
         deserializerMap.put("features", (n) -> { this.setFeatures(n.getCollectionOfObjectValues(ConnectionFeatureCheck::createFromDiscriminatorValue)); });
         deserializerMap.put("issue", (n) -> { this.setIssue(n.getEnumValue(ConnectionCheckIssue::forValue)); });
         deserializerMap.put("permissions", (n) -> { this.setPermissions(n.getCollectionOfObjectValues(ConnectionPermissionCheck::createFromDiscriminatorValue)); });
         deserializerMap.put("senders", (n) -> { this.setSenders(n.getCollectionOfObjectValues(ConnectionSenderCheck::createFromDiscriminatorValue)); });
+        deserializerMap.put("setting", (n) -> { this.setSetting(n.getStringValue()); });
         deserializerMap.put("warnings", (n) -> { this.setWarnings(n.getCollectionOfObjectValues(SenderWarning::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
@@ -123,6 +124,14 @@ public class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsa
         return this.backingStore.get("senders");
     }
     /**
+     * Gets the setting property value. The property of the account schema that is wrong; only beside `setupRequired`, when known.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getSetting() {
+        return this.backingStore.get("setting");
+    }
+    /**
      * Gets the warnings property value. What the check found wrong with a setting, by code and property.
      * @return a {@link java.util.List<SenderWarning>}
      */
@@ -142,6 +151,7 @@ public class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsa
         writer.writeEnumValue("issue", this.getIssue());
         writer.writeCollectionOfObjectValues("permissions", this.getPermissions());
         writer.writeCollectionOfObjectValues("senders", this.getSenders());
+        writer.writeStringValue("setting", this.getSetting());
         writer.writeCollectionOfObjectValues("warnings", this.getWarnings());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -175,7 +185,7 @@ public class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsa
         this.backingStore = value;
     }
     /**
-     * Sets the features property value. The features property
+     * Sets the features property value. `warehouseFeed` is absent for an account with other uses and no feed turned on.
      * @param value Value to set for the features property.
      */
     public void setFeatures(@jakarta.annotation.Nullable final java.util.List<ConnectionFeatureCheck> value) {
@@ -201,6 +211,13 @@ public class ConnectionCheck implements AdditionalDataHolder, BackedModel, Parsa
      */
     public void setSenders(@jakarta.annotation.Nullable final java.util.List<ConnectionSenderCheck> value) {
         this.backingStore.set("senders", value);
+    }
+    /**
+     * Sets the setting property value. The property of the account schema that is wrong; only beside `setupRequired`, when known.
+     * @param value Value to set for the setting property.
+     */
+    public void setSetting(@jakarta.annotation.Nullable final String value) {
+        this.backingStore.set("setting", value);
     }
     /**
      * Sets the warnings property value. What the check found wrong with a setting, by code and property.

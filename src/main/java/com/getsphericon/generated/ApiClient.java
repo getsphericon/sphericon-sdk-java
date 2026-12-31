@@ -1,5 +1,6 @@
 package com.getsphericon.generated;
 
+import com.getsphericon.generated.adspend.AdSpendRequestBuilder;
 import com.getsphericon.generated.analytics.AnalyticsRequestBuilder;
 import com.getsphericon.generated.attention.AttentionRequestBuilder;
 import com.getsphericon.generated.auditentries.AuditEntriesRequestBuilder;
@@ -72,6 +73,14 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ApiClient extends BaseRequestBuilder {
+    /**
+     * The adSpend property
+     * @return a {@link AdSpendRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public AdSpendRequestBuilder adSpend() {
+        return new AdSpendRequestBuilder(pathParameters, requestAdapter);
+    }
     /**
      * The analytics property
      * @return a {@link AnalyticsRequestBuilder}

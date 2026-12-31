@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * A Workspaces physical mailing address in the layout of its country (ADR 0183).
+ * A Workspaces physical mailing address in the layout of its country (ADR 0156).
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class PostalAddress implements AdditionalDataHolder, BackedModel, Parsable {

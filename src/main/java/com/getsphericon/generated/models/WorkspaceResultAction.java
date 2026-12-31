@@ -12,6 +12,7 @@ public enum WorkspaceResultAction implements ValuedEnum {
     Onsite_formSubmitted("onsite_form.submitted"),
     ContactCreated("contact.created"),
     EmailConfirmed("email.confirmed"),
+    EmailVerified("email.verified"),
     ContactTagged("contact.tagged"),
     ContactUntagged("contact.untagged"),
     ContactField_changed("contact.field_changed"),
@@ -45,6 +46,7 @@ public enum WorkspaceResultAction implements ValuedEnum {
             case "onsite_form.submitted": return Onsite_formSubmitted;
             case "contact.created": return ContactCreated;
             case "email.confirmed": return EmailConfirmed;
+            case "email.verified": return EmailVerified;
             case "contact.tagged": return ContactTagged;
             case "contact.untagged": return ContactUntagged;
             case "contact.field_changed": return ContactField_changed;

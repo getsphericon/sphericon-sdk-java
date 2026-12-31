@@ -9,6 +9,7 @@ import com.getsphericon.generated.connections.item.pause.PauseRequestBuilder;
 import com.getsphericon.generated.connections.item.resume.ResumeRequestBuilder;
 import com.getsphericon.generated.connections.item.senderoptions.SenderOptionsRequestBuilder;
 import com.getsphericon.generated.connections.item.topicsubscriptions.TopicSubscriptionsRequestBuilder;
+import com.getsphericon.generated.connections.item.warehousefeed.WarehouseFeedRequestBuilder;
 import com.getsphericon.generated.models.ConnectionResource;
 import com.getsphericon.generated.models.ProblemDetails;
 import com.getsphericon.generated.models.UpdateConnectionInput;
@@ -100,6 +101,14 @@ public class WithConnectionItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public TopicSubscriptionsRequestBuilder topicSubscriptions() {
         return new TopicSubscriptionsRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The warehouseFeed property
+     * @return a {@link WarehouseFeedRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public WarehouseFeedRequestBuilder warehouseFeed() {
+        return new WarehouseFeedRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Instantiates a new {@link WithConnectionItemRequestBuilder} and sets the default values.

@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * One contact to upsert, matched by its alias keys (subject id, email, phone). `subjectId` fillsonly a contact that has none. `email` and `phone` fill a contact that has none, and replace thoseof a contact found by its `subjectId`: a new address or phone another contact holds is left out,the rest of the item is written and the item carries the `keys_name_two_contacts` warning. A null`email` or `phone` clears nothing. Every other attribute given replaces the contact&apos;s, and nullclears it.
+ * One contact to upsert, matched by its alias keys (subject id, email, phone). `subjectId` fillsonly a contact that has none. `email` and `phone` fill a contact that has none, and replace thoseof a contact found by its `subjectId`. In either case, an email or phone another contact holdsis left out. The rest is written and the item carries the `keys_name_two_contacts` warning. A null`email` or `phone` clears nothing. Every other attribute given replaces the contact&apos;s, and nullclears it.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class UpsertContactInput implements BackedModel, Parsable {
@@ -103,6 +103,14 @@ public class UpsertContactInput implements BackedModel, Parsable {
         return this.backingStore.get("emailConsent");
     }
     /**
+     * Gets the emailVerified property value. Whether your site verified the address as the person&apos;s: `true` verifies the item&apos;s `email`,refused without one, `false` takes it back. A new address starts unverified. Ignored whenthe contact keeps another address; `false` is refused when the contact has none. No consent isrecorded
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getEmailVerified() {
+        return this.backingStore.get("emailVerified");
+    }
+    /**
      * Gets the engagementTracking property value. The Engagement tracking consent the contact&apos;s Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-grants` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone
      * @return a {@link ContactEngagementTrackingInput}
      */
@@ -116,7 +124,7 @@ public class UpsertContactInput implements BackedModel, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(17);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(18);
         deserializerMap.put("avatar", (n) -> { this.setAvatar(n.getObjectValue(ImageUrl::createFromDiscriminatorValue)); });
         deserializerMap.put("birthday", (n) -> { this.setBirthday(n.getObjectValue(UpsertContactInputBirthday::createFromDiscriminatorValue)); });
         deserializerMap.put("city", (n) -> { this.setCity(n.getObjectValue(ContactCity::createFromDiscriminatorValue)); });
@@ -124,6 +132,7 @@ public class UpsertContactInput implements BackedModel, Parsable {
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(JsonObject::createFromDiscriminatorValue)); });
         deserializerMap.put("email", (n) -> { this.setEmail(n.getObjectValue(EmailAddress::createFromDiscriminatorValue)); });
         deserializerMap.put("emailConsent", (n) -> { this.setEmailConsent(n.getObjectValue(ImportedConsentEvidence::createFromDiscriminatorValue)); });
+        deserializerMap.put("emailVerified", (n) -> { this.setEmailVerified(n.getBooleanValue()); });
         deserializerMap.put("engagementTracking", (n) -> { this.setEngagementTracking(n.getObjectValue(ContactEngagementTrackingInput::createFromDiscriminatorValue)); });
         deserializerMap.put("firstName", (n) -> { this.setFirstName(n.getObjectValue(ContactName::createFromDiscriminatorValue)); });
         deserializerMap.put("lastName", (n) -> { this.setLastName(n.getObjectValue(ContactName::createFromDiscriminatorValue)); });
@@ -221,6 +230,7 @@ public class UpsertContactInput implements BackedModel, Parsable {
         writer.writeObjectValue("customFields", this.getCustomFields());
         writer.writeObjectValue("email", this.getEmail());
         writer.writeObjectValue("emailConsent", this.getEmailConsent());
+        writer.writeBooleanValue("emailVerified", this.getEmailVerified());
         writer.writeObjectValue("engagementTracking", this.getEngagementTracking());
         writer.writeObjectValue("firstName", this.getFirstName());
         writer.writeObjectValue("lastName", this.getLastName());
@@ -288,6 +298,13 @@ public class UpsertContactInput implements BackedModel, Parsable {
      */
     public void setEmailConsent(@jakarta.annotation.Nullable final ImportedConsentEvidence value) {
         this.backingStore.set("emailConsent", value);
+    }
+    /**
+     * Sets the emailVerified property value. Whether your site verified the address as the person&apos;s: `true` verifies the item&apos;s `email`,refused without one, `false` takes it back. A new address starts unverified. Ignored whenthe contact keeps another address; `false` is refused when the contact has none. No consent isrecorded
+     * @param value Value to set for the emailVerified property.
+     */
+    public void setEmailVerified(@jakarta.annotation.Nullable final Boolean value) {
+        this.backingStore.set("emailVerified", value);
     }
     /**
      * Sets the engagementTracking property value. The Engagement tracking consent the contact&apos;s Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-grants` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone

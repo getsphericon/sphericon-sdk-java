@@ -81,13 +81,15 @@ public class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, 
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
         deserializerMap.put("busiestDay", (n) -> { this.setBusiestDay(n.getIntegerValue()); });
         deserializerMap.put("connection", (n) -> { this.setConnection(n.getObjectValue(ReviewWarningConnection::createFromDiscriminatorValue)); });
         deserializerMap.put("finishesAt", (n) -> { this.setFinishesAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("perDay", (n) -> { this.setPerDay(n.getIntegerValue()); });
         deserializerMap.put("recipients", (n) -> { this.setRecipients(n.getIntegerValue()); });
         deserializerMap.put("sendingDomain", (n) -> { this.setSendingDomain(n.getStringValue()); });
+        deserializerMap.put("smallAudience", (n) -> { this.setSmallAudience(n.getIntegerValue()); });
+        deserializerMap.put("variants", (n) -> { this.setVariants(n.getIntegerValue()); });
         return deserializerMap;
     }
     /**
@@ -107,7 +109,7 @@ public class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("perDay");
     }
     /**
-     * Gets the recipients property value. The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`)
+     * Gets the recipients property value. The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`, `split_test_variants`)
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -123,6 +125,22 @@ public class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("sendingDomain");
     }
     /**
+     * Gets the smallAudience property value. The recipients under which so many Variants are warned of (`split_test_variants`)
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getSmallAudience() {
+        return this.backingStore.get("smallAudience");
+    }
+    /**
+     * Gets the variants property value. How many Variants the broadcast has (`split_test_variants`)
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getVariants() {
+        return this.backingStore.get("variants");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -134,6 +152,8 @@ public class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, 
         writer.writeIntegerValue("perDay", this.getPerDay());
         writer.writeIntegerValue("recipients", this.getRecipients());
         writer.writeStringValue("sendingDomain", this.getSendingDomain());
+        writer.writeIntegerValue("smallAudience", this.getSmallAudience());
+        writer.writeIntegerValue("variants", this.getVariants());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -180,7 +200,7 @@ public class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, 
         this.backingStore.set("perDay", value);
     }
     /**
-     * Sets the recipients property value. The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`)
+     * Sets the recipients property value. The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`, `split_test_variants`)
      * @param value Value to set for the recipients property.
      */
     public void setRecipients(@jakarta.annotation.Nullable final Integer value) {
@@ -192,5 +212,19 @@ public class ReviewWarningFigures implements AdditionalDataHolder, BackedModel, 
      */
     public void setSendingDomain(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("sendingDomain", value);
+    }
+    /**
+     * Sets the smallAudience property value. The recipients under which so many Variants are warned of (`split_test_variants`)
+     * @param value Value to set for the smallAudience property.
+     */
+    public void setSmallAudience(@jakarta.annotation.Nullable final Integer value) {
+        this.backingStore.set("smallAudience", value);
+    }
+    /**
+     * Sets the variants property value. How many Variants the broadcast has (`split_test_variants`)
+     * @param value Value to set for the variants property.
+     */
+    public void setVariants(@jakarta.annotation.Nullable final Integer value) {
+        this.backingStore.set("variants", value);
     }
 }

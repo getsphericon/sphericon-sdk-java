@@ -4,12 +4,13 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * What started a Sync run: a Member&apos;s import, or the schedule&apos;s reconciliation.
+ * What runs: a Member&apos;s import, the schedule&apos;s reconciliation, or a load of a Warehouse feed.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum SyncRunKind implements ValuedEnum {
     Import("import"),
-    Reconciliation("reconciliation");
+    Reconciliation("reconciliation"),
+    Warehouse_feed("warehouse_feed");
     public final String value;
     SyncRunKind(final String value) {
         this.value = value;
@@ -22,6 +23,7 @@ public enum SyncRunKind implements ValuedEnum {
         switch(searchValue) {
             case "import": return Import;
             case "reconciliation": return Reconciliation;
+            case "warehouse_feed": return Warehouse_feed;
             default: return null;
         }
     }

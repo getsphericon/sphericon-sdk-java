@@ -103,6 +103,14 @@ public class ContactExportContact implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("createdAt");
     }
     /**
+     * Gets the createdVia property value. The door the contact came through
+     * @return a {@link ContactCreatedVia}
+     */
+    @jakarta.annotation.Nullable
+    public ContactCreatedVia getCreatedVia() {
+        return this.backingStore.get("createdVia");
+    }
+    /**
      * Gets the customFields property value. Typed custom field values keyed by the field&apos;s machine key
      * @return a {@link JsonObject}
      */
@@ -119,25 +127,43 @@ public class ContactExportContact implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("email");
     }
     /**
+     * Gets the emailVerifiedAt property value. When the email address was verified; null while it is not
+     * @return a {@link Timestamp}
+     */
+    @jakarta.annotation.Nullable
+    public Timestamp getEmailVerifiedAt() {
+        return this.backingStore.get("emailVerifiedAt");
+    }
+    /**
+     * Gets the emailVerifiedVia property value. How the email address was verified; null while it is not
+     * @return a {@link EmailVerifiedVia}
+     */
+    @jakarta.annotation.Nullable
+    public EmailVerifiedVia getEmailVerifiedVia() {
+        return this.backingStore.get("emailVerifiedVia");
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(16);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(18);
         deserializerMap.put("avatar", (n) -> { this.setAvatar(n.getObjectValue(ContactExportContactAvatar::createFromDiscriminatorValue)); });
         deserializerMap.put("birthday", (n) -> { this.setBirthday(n.getObjectValue(ContactExportContactBirthday::createFromDiscriminatorValue)); });
         deserializerMap.put("city", (n) -> { this.setCity(n.getObjectValue(ContactExportContactCity::createFromDiscriminatorValue)); });
         deserializerMap.put("country", (n) -> { this.setCountry(n.getObjectValue(ContactExportContactCountry::createFromDiscriminatorValue)); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("createdVia", (n) -> { this.setCreatedVia(n.getEnumValue(ContactCreatedVia::forValue)); });
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(JsonObject::createFromDiscriminatorValue)); });
         deserializerMap.put("email", (n) -> { this.setEmail(n.getObjectValue(ContactExportContactEmail::createFromDiscriminatorValue)); });
+        deserializerMap.put("emailVerifiedAt", (n) -> { this.setEmailVerifiedAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
+        deserializerMap.put("emailVerifiedVia", (n) -> { this.setEmailVerifiedVia(n.getEnumValue(EmailVerifiedVia::forValue)); });
         deserializerMap.put("firstName", (n) -> { this.setFirstName(n.getObjectValue(ContactExportContactFirstName::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("lastName", (n) -> { this.setLastName(n.getObjectValue(ContactExportContactLastName::createFromDiscriminatorValue)); });
         deserializerMap.put("locale", (n) -> { this.setLocale(n.getObjectValue(ContactExportContactLocale::createFromDiscriminatorValue)); });
         deserializerMap.put("phone", (n) -> { this.setPhone(n.getObjectValue(ContactExportContactPhone::createFromDiscriminatorValue)); });
-        deserializerMap.put("source", (n) -> { this.setSource(n.getEnumValue(ContactExportSource::forValue)); });
         deserializerMap.put("subjectId", (n) -> { this.setSubjectId(n.getObjectValue(ContactExportContactSubjectId::createFromDiscriminatorValue)); });
         deserializerMap.put("timeZone", (n) -> { this.setTimeZone(n.getObjectValue(ContactExportContactTimeZone::createFromDiscriminatorValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
@@ -184,14 +210,6 @@ public class ContactExportContact implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("phone");
     }
     /**
-     * Gets the source property value. The door the contact came through
-     * @return a {@link ContactExportSource}
-     */
-    @jakarta.annotation.Nullable
-    public ContactExportSource getSource() {
-        return this.backingStore.get("source");
-    }
-    /**
      * Gets the subjectId property value. Canonical subject identifier
      * @return a {@link ContactExportContactSubjectId}
      */
@@ -226,14 +244,16 @@ public class ContactExportContact implements AdditionalDataHolder, BackedModel, 
         writer.writeObjectValue("city", this.getCity());
         writer.writeObjectValue("country", this.getCountry());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
+        writer.writeEnumValue("createdVia", this.getCreatedVia());
         writer.writeObjectValue("customFields", this.getCustomFields());
         writer.writeObjectValue("email", this.getEmail());
+        writer.writeObjectValue("emailVerifiedAt", this.getEmailVerifiedAt());
+        writer.writeEnumValue("emailVerifiedVia", this.getEmailVerifiedVia());
         writer.writeObjectValue("firstName", this.getFirstName());
         writer.writeStringValue("id", this.getId());
         writer.writeObjectValue("lastName", this.getLastName());
         writer.writeObjectValue("locale", this.getLocale());
         writer.writeObjectValue("phone", this.getPhone());
-        writer.writeEnumValue("source", this.getSource());
         writer.writeObjectValue("subjectId", this.getSubjectId());
         writer.writeObjectValue("timeZone", this.getTimeZone());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
@@ -290,6 +310,13 @@ public class ContactExportContact implements AdditionalDataHolder, BackedModel, 
         this.backingStore.set("createdAt", value);
     }
     /**
+     * Sets the createdVia property value. The door the contact came through
+     * @param value Value to set for the createdVia property.
+     */
+    public void setCreatedVia(@jakarta.annotation.Nullable final ContactCreatedVia value) {
+        this.backingStore.set("createdVia", value);
+    }
+    /**
      * Sets the customFields property value. Typed custom field values keyed by the field&apos;s machine key
      * @param value Value to set for the customFields property.
      */
@@ -302,6 +329,20 @@ public class ContactExportContact implements AdditionalDataHolder, BackedModel, 
      */
     public void setEmail(@jakarta.annotation.Nullable final ContactExportContactEmail value) {
         this.backingStore.set("email", value);
+    }
+    /**
+     * Sets the emailVerifiedAt property value. When the email address was verified; null while it is not
+     * @param value Value to set for the emailVerifiedAt property.
+     */
+    public void setEmailVerifiedAt(@jakarta.annotation.Nullable final Timestamp value) {
+        this.backingStore.set("emailVerifiedAt", value);
+    }
+    /**
+     * Sets the emailVerifiedVia property value. How the email address was verified; null while it is not
+     * @param value Value to set for the emailVerifiedVia property.
+     */
+    public void setEmailVerifiedVia(@jakarta.annotation.Nullable final EmailVerifiedVia value) {
+        this.backingStore.set("emailVerifiedVia", value);
     }
     /**
      * Sets the firstName property value. Given name
@@ -337,13 +378,6 @@ public class ContactExportContact implements AdditionalDataHolder, BackedModel, 
      */
     public void setPhone(@jakarta.annotation.Nullable final ContactExportContactPhone value) {
         this.backingStore.set("phone", value);
-    }
-    /**
-     * Sets the source property value. The door the contact came through
-     * @param value Value to set for the source property.
-     */
-    public void setSource(@jakarta.annotation.Nullable final ContactExportSource value) {
-        this.backingStore.set("source", value);
     }
     /**
      * Sets the subjectId property value. Canonical subject identifier

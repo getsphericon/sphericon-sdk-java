@@ -7,7 +7,7 @@ import java.util.Objects;
  * How the contact first came to exist
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public enum ContactExportSource implements ValuedEnum {
+public enum ContactCreatedVia implements ValuedEnum {
     Manual("manual"),
     Api("api"),
     Tracker("tracker"),
@@ -17,13 +17,13 @@ public enum ContactExportSource implements ValuedEnum {
     Onsite_form("onsite_form"),
     Data_source("data_source");
     public final String value;
-    ContactExportSource(final String value) {
+    ContactCreatedVia(final String value) {
         this.value = value;
     }
     @jakarta.annotation.Nonnull
     public String getValue() { return this.value; }
     @jakarta.annotation.Nullable
-    public static ContactExportSource forValue(@jakarta.annotation.Nonnull final String searchValue) {
+    public static ContactCreatedVia forValue(@jakarta.annotation.Nonnull final String searchValue) {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
             case "manual": return Manual;

@@ -5,6 +5,7 @@ import com.getsphericon.generated.models.SmsBroadcastResource;
 import com.getsphericon.generated.models.UpdateSmsBroadcastInput;
 import com.getsphericon.generated.smsbroadcasts.item.archive.ArchiveRequestBuilder;
 import com.getsphericon.generated.smsbroadcasts.item.cancel.CancelRequestBuilder;
+import com.getsphericon.generated.smsbroadcasts.item.pickwinner.PickWinnerRequestBuilder;
 import com.getsphericon.generated.smsbroadcasts.item.report.ReportRequestBuilder;
 import com.getsphericon.generated.smsbroadcasts.item.review.ReviewRequestBuilder;
 import com.getsphericon.generated.smsbroadcasts.item.schedule.ScheduleRequestBuilder;
@@ -44,6 +45,14 @@ public class WithBroadcastItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public CancelRequestBuilder cancel() {
         return new CancelRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The pickWinner property
+     * @return a {@link PickWinnerRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public PickWinnerRequestBuilder pickWinner() {
+        return new PickWinnerRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The report property

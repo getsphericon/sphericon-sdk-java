@@ -72,14 +72,16 @@ public class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsa
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
         deserializerMap.put("authors", (n) -> { this.setAuthors(n.getCollectionOfObjectValues(Author::createFromDiscriminatorValue)); });
         deserializerMap.put("hosts", (n) -> { this.setHosts(n.getCollectionOfObjectValues(ReviewHost::createFromDiscriminatorValue)); });
         deserializerMap.put("recipients", (n) -> { this.setRecipients(n.getIntegerValue()); });
         deserializerMap.put("refusals", (n) -> { this.setRefusals(n.getCollectionOfObjectValues(ReviewRefusal::createFromDiscriminatorValue)); });
         deserializerMap.put("revision", (n) -> { this.setRevision(n.getIntegerValue()); });
+        deserializerMap.put("sampleSize", (n) -> { this.setSampleSize(n.getObjectValue(SplitTestSampleSize::createFromDiscriminatorValue)); });
         deserializerMap.put("segmentAuthor", (n) -> { this.setSegmentAuthor(n.getObjectValue(Author::createFromDiscriminatorValue)); });
         deserializerMap.put("segmentVersion", (n) -> { this.setSegmentVersion(n.getIntegerValue()); });
+        deserializerMap.put("testRecipients", (n) -> { this.setTestRecipients(n.getIntegerValue()); });
         deserializerMap.put("warnings", (n) -> { this.setWarnings(n.getCollectionOfObjectValues(ReviewWarning::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
@@ -116,6 +118,14 @@ public class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsa
         return this.backingStore.get("revision");
     }
     /**
+     * Gets the sampleSize property value. The size of a Split test&apos;s groups; absent for a broadcast that is no Split test or has no countable audience
+     * @return a {@link SplitTestSampleSize}
+     */
+    @jakarta.annotation.Nullable
+    public SplitTestSampleSize getSampleSize() {
+        return this.backingStore.get("sampleSize");
+    }
+    /**
      * Gets the segmentAuthor property value. Who last changed the segment the broadcast is sent to: its author with the latest write. Absent while no segment is chosen or when nobody wrote the segment
      * @return a {@link Author}
      */
@@ -132,7 +142,15 @@ public class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsa
         return this.backingStore.get("segmentVersion");
     }
     /**
-     * Gets the warnings property value. Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap or the Provider limit, a jump in the sending domain&apos;s volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap and the Provider limit
+     * Gets the testRecipients property value. Of `recipients`, how many the test share of a Split test would take; absent for a broadcast that is no Split test
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getTestRecipients() {
+        return this.backingStore.get("testRecipients");
+    }
+    /**
+     * Gets the warnings property value. Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap or the Provider limit, a jump in the sending domain&apos;s volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap, the Provider limit and the Variants of a Split test
      * @return a {@link java.util.List<ReviewWarning>}
      */
     @jakarta.annotation.Nullable
@@ -150,8 +168,10 @@ public class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsa
         writer.writeIntegerValue("recipients", this.getRecipients());
         writer.writeCollectionOfObjectValues("refusals", this.getRefusals());
         writer.writeIntegerValue("revision", this.getRevision());
+        writer.writeObjectValue("sampleSize", this.getSampleSize());
         writer.writeObjectValue("segmentAuthor", this.getSegmentAuthor());
         writer.writeIntegerValue("segmentVersion", this.getSegmentVersion());
+        writer.writeIntegerValue("testRecipients", this.getTestRecipients());
         writer.writeCollectionOfObjectValues("warnings", this.getWarnings());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -206,6 +226,13 @@ public class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsa
         this.backingStore.set("revision", value);
     }
     /**
+     * Sets the sampleSize property value. The size of a Split test&apos;s groups; absent for a broadcast that is no Split test or has no countable audience
+     * @param value Value to set for the sampleSize property.
+     */
+    public void setSampleSize(@jakarta.annotation.Nullable final SplitTestSampleSize value) {
+        this.backingStore.set("sampleSize", value);
+    }
+    /**
      * Sets the segmentAuthor property value. Who last changed the segment the broadcast is sent to: its author with the latest write. Absent while no segment is chosen or when nobody wrote the segment
      * @param value Value to set for the segmentAuthor property.
      */
@@ -220,7 +247,14 @@ public class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsa
         this.backingStore.set("segmentVersion", value);
     }
     /**
-     * Sets the warnings property value. Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap or the Provider limit, a jump in the sending domain&apos;s volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap and the Provider limit
+     * Sets the testRecipients property value. Of `recipients`, how many the test share of a Split test would take; absent for a broadcast that is no Split test
+     * @param value Value to set for the testRecipients property.
+     */
+    public void setTestRecipients(@jakarta.annotation.Nullable final Integer value) {
+        this.backingStore.set("testRecipients", value);
+    }
+    /**
+     * Sets the warnings property value. Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap or the Provider limit, a jump in the sending domain&apos;s volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap, the Provider limit and the Variants of a Split test
      * @param value Value to set for the warnings property.
      */
     public void setWarnings(@jakarta.annotation.Nullable final java.util.List<ReviewWarning> value) {

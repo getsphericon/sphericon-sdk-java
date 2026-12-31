@@ -49,12 +49,15 @@ public class CreateWhatsAppBroadcastInput implements BackedModel, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
         deserializerMap.put("integrationId", (n) -> { this.setIntegrationId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("segmentId", (n) -> { this.setSegmentId(n.getStringValue()); });
+        deserializerMap.put("testDuration", (n) -> { this.setTestDuration(n.getObjectValue(SplitTestHours::createFromDiscriminatorValue)); });
+        deserializerMap.put("testShare", (n) -> { this.setTestShare(n.getObjectValue(SplitTestShare::createFromDiscriminatorValue)); });
         deserializerMap.put("topicId", (n) -> { this.setTopicId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
         deserializerMap.put("variants", (n) -> { this.setVariants(n.getCollectionOfObjectValues(WhatsAppBroadcastVariantInput::createFromDiscriminatorValue)); });
+        deserializerMap.put("winnerMetric", (n) -> { this.setWinnerMetric(n.getEnumValue(WinnerMetric::forValue)); });
         return deserializerMap;
     }
     /**
@@ -74,12 +77,28 @@ public class CreateWhatsAppBroadcastInput implements BackedModel, Parsable {
         return this.backingStore.get("name");
     }
     /**
-     * Gets the segmentId property value. The segment the broadcast goes to; all contacts is a segment whose condition is empty. Omitted leaves the audience to be chosen later (ADR 0202): Send and Schedule refuse the draft with 400 until an update or a change of its segment names one. An archived segment is refused with 400.
+     * Gets the segmentId property value. The segment the broadcast goes to; all contacts is a segment whose condition is empty. Omitted leaves the audience to be chosen later (ADR 0149): Send and Schedule refuse the draft with 400 until an update or a change of its segment names one. An archived segment is refused with 400.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
     public String getSegmentId() {
         return this.backingStore.get("segmentId");
+    }
+    /**
+     * Gets the testDuration property value. Test hours; default 4, 24 on revenue
+     * @return a {@link SplitTestHours}
+     */
+    @jakarta.annotation.Nullable
+    public SplitTestHours getTestDuration() {
+        return this.backingStore.get("testDuration");
+    }
+    /**
+     * Gets the testShare property value. Test share %, default 20
+     * @return a {@link SplitTestShare}
+     */
+    @jakarta.annotation.Nullable
+    public SplitTestShare getTestShare() {
+        return this.backingStore.get("testShare");
     }
     /**
      * Gets the topicId property value. The topic the broadcast belongs to (ADR 0276): an opt-out of it stops the broadcast&apos;s email, and its unsubscribe link leaves the topic. Null or omitted is none. An unknown or archived topic is refused with 400.
@@ -90,12 +109,20 @@ public class CreateWhatsAppBroadcastInput implements BackedModel, Parsable {
         return this.backingStore.get("topicId");
     }
     /**
-     * Gets the variants property value. What the broadcast says, one Variant for now
+     * Gets the variants property value. Its content: one Variant, or up to 8 to split test
      * @return a {@link java.util.List<WhatsAppBroadcastVariantInput>}
      */
     @jakarta.annotation.Nullable
     public java.util.List<WhatsAppBroadcastVariantInput> getVariants() {
         return this.backingStore.get("variants");
+    }
+    /**
+     * Gets the winnerMetric property value. Default click_rate
+     * @return a {@link WinnerMetric}
+     */
+    @jakarta.annotation.Nullable
+    public WinnerMetric getWinnerMetric() {
+        return this.backingStore.get("winnerMetric");
     }
     /**
      * Serializes information the current object
@@ -106,8 +133,11 @@ public class CreateWhatsAppBroadcastInput implements BackedModel, Parsable {
         writer.writeObjectValue("integrationId", this.getIntegrationId());
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("segmentId", this.getSegmentId());
+        writer.writeObjectValue("testDuration", this.getTestDuration());
+        writer.writeObjectValue("testShare", this.getTestShare());
         writer.writeObjectValue("topicId", this.getTopicId());
         writer.writeCollectionOfObjectValues("variants", this.getVariants());
+        writer.writeEnumValue("winnerMetric", this.getWinnerMetric());
     }
     /**
      * Sets the backingStore property value. Stores model information.
@@ -132,11 +162,25 @@ public class CreateWhatsAppBroadcastInput implements BackedModel, Parsable {
         this.backingStore.set("name", value);
     }
     /**
-     * Sets the segmentId property value. The segment the broadcast goes to; all contacts is a segment whose condition is empty. Omitted leaves the audience to be chosen later (ADR 0202): Send and Schedule refuse the draft with 400 until an update or a change of its segment names one. An archived segment is refused with 400.
+     * Sets the segmentId property value. The segment the broadcast goes to; all contacts is a segment whose condition is empty. Omitted leaves the audience to be chosen later (ADR 0149): Send and Schedule refuse the draft with 400 until an update or a change of its segment names one. An archived segment is refused with 400.
      * @param value Value to set for the segmentId property.
      */
     public void setSegmentId(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("segmentId", value);
+    }
+    /**
+     * Sets the testDuration property value. Test hours; default 4, 24 on revenue
+     * @param value Value to set for the testDuration property.
+     */
+    public void setTestDuration(@jakarta.annotation.Nullable final SplitTestHours value) {
+        this.backingStore.set("testDuration", value);
+    }
+    /**
+     * Sets the testShare property value. Test share %, default 20
+     * @param value Value to set for the testShare property.
+     */
+    public void setTestShare(@jakarta.annotation.Nullable final SplitTestShare value) {
+        this.backingStore.set("testShare", value);
     }
     /**
      * Sets the topicId property value. The topic the broadcast belongs to (ADR 0276): an opt-out of it stops the broadcast&apos;s email, and its unsubscribe link leaves the topic. Null or omitted is none. An unknown or archived topic is refused with 400.
@@ -146,10 +190,17 @@ public class CreateWhatsAppBroadcastInput implements BackedModel, Parsable {
         this.backingStore.set("topicId", value);
     }
     /**
-     * Sets the variants property value. What the broadcast says, one Variant for now
+     * Sets the variants property value. Its content: one Variant, or up to 8 to split test
      * @param value Value to set for the variants property.
      */
     public void setVariants(@jakarta.annotation.Nullable final java.util.List<WhatsAppBroadcastVariantInput> value) {
         this.backingStore.set("variants", value);
+    }
+    /**
+     * Sets the winnerMetric property value. Default click_rate
+     * @param value Value to set for the winnerMetric property.
+     */
+    public void setWinnerMetric(@jakarta.annotation.Nullable final WinnerMetric value) {
+        this.backingStore.set("winnerMetric", value);
     }
 }

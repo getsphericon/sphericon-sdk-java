@@ -12,7 +12,6 @@ public enum EnrollmentExitReason implements ValuedEnum {
     Deactivated("deactivated"),
     Direct("direct"),
     Telegram_link("telegram_link"),
-    Reply("reply"),
     Merged("merged");
     public final String value;
     EnrollmentExitReason(final String value) {
@@ -28,7 +27,6 @@ public enum EnrollmentExitReason implements ValuedEnum {
             case "deactivated": return Deactivated;
             case "direct": return Direct;
             case "telegram_link": return Telegram_link;
-            case "reply": return Reply;
             case "merged": return Merged;
             default: return null;
         }

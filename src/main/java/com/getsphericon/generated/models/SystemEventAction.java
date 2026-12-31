@@ -12,6 +12,7 @@ public enum SystemEventAction implements ValuedEnum {
     Onsite_formClosed("onsite_form.closed"),
     Onsite_formClicked("onsite_form.clicked"),
     Onsite_formSubmitted("onsite_form.submitted"),
+    VisitStarted("visit.started"),
     ContactCreated("contact.created"),
     MessageClicked("message.clicked"),
     MessageSent("message.sent"),
@@ -27,6 +28,7 @@ public enum SystemEventAction implements ValuedEnum {
     EmailBounced("email.bounced"),
     EmailComplained("email.complained"),
     EmailConfirmed("email.confirmed"),
+    EmailVerified("email.verified"),
     ContactTagged("contact.tagged"),
     ContactUntagged("contact.untagged"),
     ContactField_changed("contact.field_changed"),
@@ -75,6 +77,7 @@ public enum SystemEventAction implements ValuedEnum {
             case "onsite_form.closed": return Onsite_formClosed;
             case "onsite_form.clicked": return Onsite_formClicked;
             case "onsite_form.submitted": return Onsite_formSubmitted;
+            case "visit.started": return VisitStarted;
             case "contact.created": return ContactCreated;
             case "message.clicked": return MessageClicked;
             case "message.sent": return MessageSent;
@@ -90,6 +93,7 @@ public enum SystemEventAction implements ValuedEnum {
             case "email.bounced": return EmailBounced;
             case "email.complained": return EmailComplained;
             case "email.confirmed": return EmailConfirmed;
+            case "email.verified": return EmailVerified;
             case "contact.tagged": return ContactTagged;
             case "contact.untagged": return ContactUntagged;
             case "contact.field_changed": return ContactField_changed;
