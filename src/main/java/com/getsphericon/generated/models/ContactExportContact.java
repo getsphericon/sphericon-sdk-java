@@ -135,6 +135,14 @@ public class ContactExportContact implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("emailVerifiedAt");
     }
     /**
+     * Gets the emailVerifiedCaptured property value. Whether the person confirmed it through a link of a Captured message: it then counts only for sends that a Test inbox captures
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getEmailVerifiedCaptured() {
+        return this.backingStore.get("emailVerifiedCaptured");
+    }
+    /**
      * Gets the emailVerifiedVia property value. How the email address was verified; null while it is not
      * @return a {@link EmailVerifiedVia}
      */
@@ -148,7 +156,7 @@ public class ContactExportContact implements AdditionalDataHolder, BackedModel, 
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(18);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(19);
         deserializerMap.put("avatar", (n) -> { this.setAvatar(n.getObjectValue(ContactExportContactAvatar::createFromDiscriminatorValue)); });
         deserializerMap.put("birthday", (n) -> { this.setBirthday(n.getObjectValue(ContactExportContactBirthday::createFromDiscriminatorValue)); });
         deserializerMap.put("city", (n) -> { this.setCity(n.getObjectValue(ContactExportContactCity::createFromDiscriminatorValue)); });
@@ -158,6 +166,7 @@ public class ContactExportContact implements AdditionalDataHolder, BackedModel, 
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(JsonObject::createFromDiscriminatorValue)); });
         deserializerMap.put("email", (n) -> { this.setEmail(n.getObjectValue(ContactExportContactEmail::createFromDiscriminatorValue)); });
         deserializerMap.put("emailVerifiedAt", (n) -> { this.setEmailVerifiedAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
+        deserializerMap.put("emailVerifiedCaptured", (n) -> { this.setEmailVerifiedCaptured(n.getBooleanValue()); });
         deserializerMap.put("emailVerifiedVia", (n) -> { this.setEmailVerifiedVia(n.getEnumValue(EmailVerifiedVia::forValue)); });
         deserializerMap.put("firstName", (n) -> { this.setFirstName(n.getObjectValue(ContactExportContactFirstName::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
@@ -248,6 +257,7 @@ public class ContactExportContact implements AdditionalDataHolder, BackedModel, 
         writer.writeObjectValue("customFields", this.getCustomFields());
         writer.writeObjectValue("email", this.getEmail());
         writer.writeObjectValue("emailVerifiedAt", this.getEmailVerifiedAt());
+        writer.writeBooleanValue("emailVerifiedCaptured", this.getEmailVerifiedCaptured());
         writer.writeEnumValue("emailVerifiedVia", this.getEmailVerifiedVia());
         writer.writeObjectValue("firstName", this.getFirstName());
         writer.writeStringValue("id", this.getId());
@@ -336,6 +346,13 @@ public class ContactExportContact implements AdditionalDataHolder, BackedModel, 
      */
     public void setEmailVerifiedAt(@jakarta.annotation.Nullable final Timestamp value) {
         this.backingStore.set("emailVerifiedAt", value);
+    }
+    /**
+     * Sets the emailVerifiedCaptured property value. Whether the person confirmed it through a link of a Captured message: it then counts only for sends that a Test inbox captures
+     * @param value Value to set for the emailVerifiedCaptured property.
+     */
+    public void setEmailVerifiedCaptured(@jakarta.annotation.Nullable final Boolean value) {
+        this.backingStore.set("emailVerifiedCaptured", value);
     }
     /**
      * Sets the emailVerifiedVia property value. How the email address was verified; null while it is not

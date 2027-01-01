@@ -12,7 +12,8 @@ public enum SyncRunSkipReason implements ValuedEnum {
     Phone_invalid("phone_invalid"),
     Data_invalid("data_invalid"),
     Record_unreadable("record_unreadable"),
-    Record_unsupported("record_unsupported");
+    Record_unsupported("record_unsupported"),
+    Order_conflict("order_conflict");
     public final String value;
     SyncRunSkipReason(final String value) {
         this.value = value;
@@ -28,6 +29,7 @@ public enum SyncRunSkipReason implements ValuedEnum {
             case "data_invalid": return Data_invalid;
             case "record_unreadable": return Record_unreadable;
             case "record_unsupported": return Record_unsupported;
+            case "order_conflict": return Order_conflict;
             default: return null;
         }
     }

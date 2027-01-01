@@ -59,7 +59,7 @@ public class SenderWarning implements AdditionalDataHolder, BackedModel, Parsabl
         return this.backingStore;
     }
     /**
-     * Gets the code property value. What a check or a sender&apos;s setting found wrong, from a closed set the console words itself from the code and the title of the property.
+     * Gets the code property value. What a check or a sender&apos;s setting found wrong, from a closed set the app&apos;s page words itself from the code and the title of the property.
      * @return a {@link SenderWarningCode}
      */
     @jakarta.annotation.Nullable
@@ -111,7 +111,7 @@ public class SenderWarning implements AdditionalDataHolder, BackedModel, Parsabl
         this.backingStore = value;
     }
     /**
-     * Sets the code property value. What a check or a sender&apos;s setting found wrong, from a closed set the console words itself from the code and the title of the property.
+     * Sets the code property value. What a check or a sender&apos;s setting found wrong, from a closed set the app&apos;s page words itself from the code and the title of the property.
      * @param value Value to set for the code property.
      */
     public void setCode(@jakarta.annotation.Nullable final SenderWarningCode value) {

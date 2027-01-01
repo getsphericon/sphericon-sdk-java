@@ -132,7 +132,7 @@ public class ContactResource implements AdditionalDataHolder, BackedModel, Parsa
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(17);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(19);
         deserializerMap.put("avatar", (n) -> { this.setAvatar(n.getObjectValue(ImageUrl::createFromDiscriminatorValue)); });
         deserializerMap.put("birthday", (n) -> { this.setBirthday(n.getObjectValue(ContactResourceBirthday::createFromDiscriminatorValue)); });
         deserializerMap.put("city", (n) -> { this.setCity(n.getObjectValue(ContactCity::createFromDiscriminatorValue)); });
@@ -142,8 +142,10 @@ public class ContactResource implements AdditionalDataHolder, BackedModel, Parsa
         deserializerMap.put("email", (n) -> { this.setEmail(n.getObjectValue(EmailAddress::createFromDiscriminatorValue)); });
         deserializerMap.put("emailVerified", (n) -> { this.setEmailVerified(n.getBooleanValue()); });
         deserializerMap.put("firstName", (n) -> { this.setFirstName(n.getObjectValue(ContactName::createFromDiscriminatorValue)); });
+        deserializerMap.put("firstSource", (n) -> { this.setFirstSource(n.getObjectValue(ContactSource::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("lastName", (n) -> { this.setLastName(n.getObjectValue(ContactName::createFromDiscriminatorValue)); });
+        deserializerMap.put("lastSource", (n) -> { this.setLastSource(n.getObjectValue(ContactSource::createFromDiscriminatorValue)); });
         deserializerMap.put("locale", (n) -> { this.setLocale(n.getObjectValue(LocaleTag::createFromDiscriminatorValue)); });
         deserializerMap.put("phone", (n) -> { this.setPhone(n.getObjectValue(ContactResourcePhone::createFromDiscriminatorValue)); });
         deserializerMap.put("revision", (n) -> { this.setRevision(n.getIntegerValue()); });
@@ -161,6 +163,14 @@ public class ContactResource implements AdditionalDataHolder, BackedModel, Parsa
         return this.backingStore.get("firstName");
     }
     /**
+     * Gets the firstSource property value. What brought the contact first: its earliest visit seen or ad lead, a direct visit included. Nullwhen unknown: no visit or lead was seen, as of an imported contact or one that refused tracking, which is not `direct`
+     * @return a {@link ContactSource}
+     */
+    @jakarta.annotation.Nullable
+    public ContactSource getFirstSource() {
+        return this.backingStore.get("firstSource");
+    }
+    /**
      * Gets the id property value. Unique identifier
      * @return a {@link String}
      */
@@ -175,6 +185,14 @@ public class ContactResource implements AdditionalDataHolder, BackedModel, Parsa
     @jakarta.annotation.Nullable
     public ContactName getLastName() {
         return this.backingStore.get("lastName");
+    }
+    /**
+     * Gets the lastSource property value. What brought the contact last: its latest visit or ad lead that was not direct, and a direct one onlywhen there is no other. Null when unknown. A change of the sources alone does not move `updatedAt` or `revision`
+     * @return a {@link ContactSource}
+     */
+    @jakarta.annotation.Nullable
+    public ContactSource getLastSource() {
+        return this.backingStore.get("lastSource");
     }
     /**
      * Gets the locale property value. BCP 47 language tag of the language the contact reads in
@@ -239,8 +257,10 @@ public class ContactResource implements AdditionalDataHolder, BackedModel, Parsa
         writer.writeObjectValue("email", this.getEmail());
         writer.writeBooleanValue("emailVerified", this.getEmailVerified());
         writer.writeObjectValue("firstName", this.getFirstName());
+        writer.writeObjectValue("firstSource", this.getFirstSource());
         writer.writeStringValue("id", this.getId());
         writer.writeObjectValue("lastName", this.getLastName());
+        writer.writeObjectValue("lastSource", this.getLastSource());
         writer.writeObjectValue("locale", this.getLocale());
         writer.writeObjectValue("phone", this.getPhone());
         writer.writeIntegerValue("revision", this.getRevision());
@@ -328,6 +348,13 @@ public class ContactResource implements AdditionalDataHolder, BackedModel, Parsa
         this.backingStore.set("firstName", value);
     }
     /**
+     * Sets the firstSource property value. What brought the contact first: its earliest visit seen or ad lead, a direct visit included. Nullwhen unknown: no visit or lead was seen, as of an imported contact or one that refused tracking, which is not `direct`
+     * @param value Value to set for the firstSource property.
+     */
+    public void setFirstSource(@jakarta.annotation.Nullable final ContactSource value) {
+        this.backingStore.set("firstSource", value);
+    }
+    /**
      * Sets the id property value. Unique identifier
      * @param value Value to set for the id property.
      */
@@ -340,6 +367,13 @@ public class ContactResource implements AdditionalDataHolder, BackedModel, Parsa
      */
     public void setLastName(@jakarta.annotation.Nullable final ContactName value) {
         this.backingStore.set("lastName", value);
+    }
+    /**
+     * Sets the lastSource property value. What brought the contact last: its latest visit or ad lead that was not direct, and a direct one onlywhen there is no other. Null when unknown. A change of the sources alone does not move `updatedAt` or `revision`
+     * @param value Value to set for the lastSource property.
+     */
+    public void setLastSource(@jakarta.annotation.Nullable final ContactSource value) {
+        this.backingStore.set("lastSource", value);
     }
     /**
      * Sets the locale property value. BCP 47 language tag of the language the contact reads in

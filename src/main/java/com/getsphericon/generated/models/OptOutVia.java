@@ -18,6 +18,7 @@ public enum OptOutVia implements ValuedEnum {
     Api("api"),
     Imported("imported"),
     Address_change("address_change"),
+    Merge("merge"),
     Action("action");
     public final String value;
     OptOutVia(final String value) {
@@ -39,6 +40,7 @@ public enum OptOutVia implements ValuedEnum {
             case "api": return Api;
             case "imported": return Imported;
             case "address_change": return Address_change;
+            case "merge": return Merge;
             case "action": return Action;
             default: return null;
         }

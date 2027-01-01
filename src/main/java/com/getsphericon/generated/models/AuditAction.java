@@ -18,6 +18,9 @@ public enum AuditAction implements ValuedEnum {
     Warehouse_feedUpdate("warehouse_feed.update"),
     Warehouse_feedTurn_off("warehouse_feed.turn_off"),
     Warehouse_feedStart_over("warehouse_feed.start_over"),
+    Ad_spend_readingEnable("ad_spend_reading.enable"),
+    Ad_spend_readingSettle_overlap("ad_spend_reading.settle_overlap"),
+    Ad_spend_readingTurn_off("ad_spend_reading.turn_off"),
     Api_tokenBootstrap("api_token.bootstrap"),
     ConnectionConfigure("connection.configure"),
     ConnectionSetup_failed("connection.setup_failed"),
@@ -191,6 +194,9 @@ public enum AuditAction implements ValuedEnum {
             case "warehouse_feed.update": return Warehouse_feedUpdate;
             case "warehouse_feed.turn_off": return Warehouse_feedTurn_off;
             case "warehouse_feed.start_over": return Warehouse_feedStart_over;
+            case "ad_spend_reading.enable": return Ad_spend_readingEnable;
+            case "ad_spend_reading.settle_overlap": return Ad_spend_readingSettle_overlap;
+            case "ad_spend_reading.turn_off": return Ad_spend_readingTurn_off;
             case "api_token.bootstrap": return Api_tokenBootstrap;
             case "connection.configure": return ConnectionConfigure;
             case "connection.setup_failed": return ConnectionSetup_failed;

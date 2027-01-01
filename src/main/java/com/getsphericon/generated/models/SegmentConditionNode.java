@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Composed type wrapper for classes {@link AttributeLeaf}, {@link BirthdayLeaf}, {@link ChannelStateLeaf}, {@link CustomFieldLeaf}, {@link EngagementTrackingLeaf}, {@link EventLeaf}, {@link OrderLeaf}, {@link SegmentCondition}, {@link TagLeaf}
+ * Composed type wrapper for classes {@link AttributeLeaf}, {@link BirthdayLeaf}, {@link ChannelStateLeaf}, {@link CustomFieldLeaf}, {@link EngagementTrackingLeaf}, {@link EventLeaf}, {@link OrderLeaf}, {@link SegmentCondition}, {@link SourceDetailLeaf}, {@link SourceLeaf}, {@link TagLeaf}
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class SegmentConditionNode implements BackedModel, ComposedTypeWrapper, Parsable {
@@ -54,6 +54,10 @@ public class SegmentConditionNode implements BackedModel, ComposedTypeWrapper, P
                 result.setOrderLeaf(new OrderLeaf());
             } else if ("group".equalsIgnoreCase(mappingValue)) {
                 result.setSegmentCondition(new SegmentCondition());
+            } else if ("sourceDetail".equalsIgnoreCase(mappingValue)) {
+                result.setSourceDetailLeaf(new SourceDetailLeaf());
+            } else if ("source".equalsIgnoreCase(mappingValue)) {
+                result.setSourceLeaf(new SourceLeaf());
             } else if ("tag".equalsIgnoreCase(mappingValue)) {
                 result.setTagLeaf(new TagLeaf());
             }
@@ -138,6 +142,10 @@ public class SegmentConditionNode implements BackedModel, ComposedTypeWrapper, P
             return this.getOrderLeaf().getFieldDeserializers();
         } else if (this.getSegmentCondition() != null) {
             return this.getSegmentCondition().getFieldDeserializers();
+        } else if (this.getSourceDetailLeaf() != null) {
+            return this.getSourceDetailLeaf().getFieldDeserializers();
+        } else if (this.getSourceLeaf() != null) {
+            return this.getSourceLeaf().getFieldDeserializers();
         } else if (this.getTagLeaf() != null) {
             return this.getTagLeaf().getFieldDeserializers();
         }
@@ -158,6 +166,22 @@ public class SegmentConditionNode implements BackedModel, ComposedTypeWrapper, P
     @jakarta.annotation.Nullable
     public SegmentCondition getSegmentCondition() {
         return this.backingStore.get("segmentCondition");
+    }
+    /**
+     * Gets the SourceDetailLeaf property value. Composed type representation for type {@link SourceDetailLeaf}
+     * @return a {@link SourceDetailLeaf}
+     */
+    @jakarta.annotation.Nullable
+    public SourceDetailLeaf getSourceDetailLeaf() {
+        return this.backingStore.get("sourceDetailLeaf");
+    }
+    /**
+     * Gets the SourceLeaf property value. Composed type representation for type {@link SourceLeaf}
+     * @return a {@link SourceLeaf}
+     */
+    @jakarta.annotation.Nullable
+    public SourceLeaf getSourceLeaf() {
+        return this.backingStore.get("sourceLeaf");
     }
     /**
      * Gets the TagLeaf property value. Composed type representation for type {@link TagLeaf}
@@ -189,6 +213,10 @@ public class SegmentConditionNode implements BackedModel, ComposedTypeWrapper, P
             writer.writeObjectValue(null, this.getOrderLeaf());
         } else if (this.getSegmentCondition() != null) {
             writer.writeObjectValue(null, this.getSegmentCondition());
+        } else if (this.getSourceDetailLeaf() != null) {
+            writer.writeObjectValue(null, this.getSourceDetailLeaf());
+        } else if (this.getSourceLeaf() != null) {
+            writer.writeObjectValue(null, this.getSourceLeaf());
         } else if (this.getTagLeaf() != null) {
             writer.writeObjectValue(null, this.getTagLeaf());
         }
@@ -256,6 +284,20 @@ public class SegmentConditionNode implements BackedModel, ComposedTypeWrapper, P
      */
     public void setSegmentCondition(@jakarta.annotation.Nullable final SegmentCondition value) {
         this.backingStore.set("segmentCondition", value);
+    }
+    /**
+     * Sets the SourceDetailLeaf property value. Composed type representation for type {@link SourceDetailLeaf}
+     * @param value Value to set for the SourceDetailLeaf property.
+     */
+    public void setSourceDetailLeaf(@jakarta.annotation.Nullable final SourceDetailLeaf value) {
+        this.backingStore.set("sourceDetailLeaf", value);
+    }
+    /**
+     * Sets the SourceLeaf property value. Composed type representation for type {@link SourceLeaf}
+     * @param value Value to set for the SourceLeaf property.
+     */
+    public void setSourceLeaf(@jakarta.annotation.Nullable final SourceLeaf value) {
+        this.backingStore.set("sourceLeaf", value);
     }
     /**
      * Sets the TagLeaf property value. Composed type representation for type {@link TagLeaf}

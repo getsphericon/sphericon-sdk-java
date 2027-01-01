@@ -90,7 +90,7 @@ public class ConnectionResource implements AdditionalDataHolder, BackedModel, Pa
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(15);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(17);
         deserializerMap.put("canChangeAuthorization", (n) -> { this.setCanChangeAuthorization(n.getBooleanValue()); });
         deserializerMap.put("canDelete", (n) -> { this.setCanDelete(n.getBooleanValue()); });
         deserializerMap.put("canSetPause", (n) -> { this.setCanSetPause(n.getBooleanValue()); });
@@ -106,6 +106,8 @@ public class ConnectionResource implements AdditionalDataHolder, BackedModel, Pa
         deserializerMap.put("settingsVersion", (n) -> { this.setSettingsVersion(n.getIntegerValue()); });
         deserializerMap.put("standing", (n) -> { this.setStanding(n.getObjectValue(ConnectionStanding::createFromDiscriminatorValue)); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(ConnectionStatus::forValue)); });
+        deserializerMap.put("subscribersVouchedSince", (n) -> { this.setSubscribersVouchedSince(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
+        deserializerMap.put("wonDealsCountedSince", (n) -> { this.setWonDealsCountedSince(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
@@ -205,6 +207,22 @@ public class ConnectionResource implements AdditionalDataHolder, BackedModel, Pa
         return this.backingStore.get("status");
     }
     /**
+     * Gets the subscribersVouchedSince property value. Since when an Owner or Admin vouches for the subscribers of this service (ADR 0428): their email addresses count as verified, of those whose consent is recorded. Null while nobody does. Set in the app
+     * @return a {@link Timestamp}
+     */
+    @jakarta.annotation.Nullable
+    public Timestamp getSubscribersVouchedSince() {
+        return this.backingStore.get("subscribersVouchedSince");
+    }
+    /**
+     * Gets the wonDealsCountedSince property value. Since when the deals won in this CRM are counted as Orders (ADR 0426): one won earlier makes none, whenever it is reported. Null while they are not counted
+     * @return a {@link Timestamp}
+     */
+    @jakarta.annotation.Nullable
+    public Timestamp getWonDealsCountedSince() {
+        return this.backingStore.get("wonDealsCountedSince");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -225,6 +243,8 @@ public class ConnectionResource implements AdditionalDataHolder, BackedModel, Pa
         writer.writeIntegerValue("settingsVersion", this.getSettingsVersion());
         writer.writeObjectValue("standing", this.getStanding());
         writer.writeEnumValue("status", this.getStatus());
+        writer.writeObjectValue("subscribersVouchedSince", this.getSubscribersVouchedSince());
+        writer.writeObjectValue("wonDealsCountedSince", this.getWonDealsCountedSince());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -346,6 +366,20 @@ public class ConnectionResource implements AdditionalDataHolder, BackedModel, Pa
      */
     public void setStatus(@jakarta.annotation.Nullable final ConnectionStatus value) {
         this.backingStore.set("status", value);
+    }
+    /**
+     * Sets the subscribersVouchedSince property value. Since when an Owner or Admin vouches for the subscribers of this service (ADR 0428): their email addresses count as verified, of those whose consent is recorded. Null while nobody does. Set in the app
+     * @param value Value to set for the subscribersVouchedSince property.
+     */
+    public void setSubscribersVouchedSince(@jakarta.annotation.Nullable final Timestamp value) {
+        this.backingStore.set("subscribersVouchedSince", value);
+    }
+    /**
+     * Sets the wonDealsCountedSince property value. Since when the deals won in this CRM are counted as Orders (ADR 0426): one won earlier makes none, whenever it is reported. Null while they are not counted
+     * @param value Value to set for the wonDealsCountedSince property.
+     */
+    public void setWonDealsCountedSince(@jakarta.annotation.Nullable final Timestamp value) {
+        this.backingStore.set("wonDealsCountedSince", value);
     }
     /**
      * Composed type wrapper for classes {@link ConnectionResourceMaxPerDayMember1}, {@link Integer}

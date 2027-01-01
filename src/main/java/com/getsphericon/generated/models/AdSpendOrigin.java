@@ -10,7 +10,8 @@ import java.util.Objects;
 public enum AdSpendOrigin implements ValuedEnum {
     File("file"),
     Api("api"),
-    Manual("manual");
+    Manual("manual"),
+    Connection("connection");
     public final String value;
     AdSpendOrigin(final String value) {
         this.value = value;
@@ -24,6 +25,7 @@ public enum AdSpendOrigin implements ValuedEnum {
             case "file": return File;
             case "api": return Api;
             case "manual": return Manual;
+            case "connection": return Connection;
             default: return null;
         }
     }

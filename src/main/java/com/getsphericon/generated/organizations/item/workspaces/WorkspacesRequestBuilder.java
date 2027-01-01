@@ -77,7 +77,7 @@ public class WorkspacesRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, OrganizationWorkspacePage::createFromDiscriminatorValue);
     }
     /**
-     * Create a Workspace in the Organization, by the rules of the console. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token&apos;s secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
+     * Create a Workspace in the Organization, by the rules of the app. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token&apos;s secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
      * @param body A Workspace to create in the Organization
      * @return a {@link CreatedOrganizationWorkspace}
      * @throws ProblemDetails When receiving a 429 status code
@@ -88,7 +88,7 @@ public class WorkspacesRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Create a Workspace in the Organization, by the rules of the console. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token&apos;s secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
+     * Create a Workspace in the Organization, by the rules of the app. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token&apos;s secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
      * @param body A Workspace to create in the Organization
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link CreatedOrganizationWorkspace}
@@ -125,7 +125,7 @@ public class WorkspacesRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Create a Workspace in the Organization, by the rules of the console. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token&apos;s secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
+     * Create a Workspace in the Organization, by the rules of the app. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token&apos;s secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
      * @param body A Workspace to create in the Organization
      * @return a {@link RequestInformation}
      */
@@ -134,7 +134,7 @@ public class WorkspacesRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Create a Workspace in the Organization, by the rules of the console. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token&apos;s secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
+     * Create a Workspace in the Organization, by the rules of the app. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token&apos;s secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
      * @param body A Workspace to create in the Organization
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

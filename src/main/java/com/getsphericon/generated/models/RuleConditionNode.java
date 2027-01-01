@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Composed type wrapper for classes {@link AttributeLeaf}, {@link BirthdayLeaf}, {@link ChannelStateLeaf}, {@link CustomFieldLeaf}, {@link EngagementTrackingLeaf}, {@link EventLeaf}, {@link OrderLeaf}, {@link RuleCondition}, {@link RulePropertyLeaf}, {@link TagLeaf}
+ * Composed type wrapper for classes {@link AttributeLeaf}, {@link BirthdayLeaf}, {@link ChannelStateLeaf}, {@link CustomFieldLeaf}, {@link EngagementTrackingLeaf}, {@link EventLeaf}, {@link OrderLeaf}, {@link RuleCondition}, {@link RulePropertyLeaf}, {@link SourceDetailLeaf}, {@link SourceLeaf}, {@link TagLeaf}
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class RuleConditionNode implements BackedModel, ComposedTypeWrapper, Parsable {
@@ -56,6 +56,10 @@ public class RuleConditionNode implements BackedModel, ComposedTypeWrapper, Pars
                 result.setRuleCondition(new RuleCondition());
             } else if ("property".equalsIgnoreCase(mappingValue)) {
                 result.setRulePropertyLeaf(new RulePropertyLeaf());
+            } else if ("sourceDetail".equalsIgnoreCase(mappingValue)) {
+                result.setSourceDetailLeaf(new SourceDetailLeaf());
+            } else if ("source".equalsIgnoreCase(mappingValue)) {
+                result.setSourceLeaf(new SourceLeaf());
             } else if ("tag".equalsIgnoreCase(mappingValue)) {
                 result.setTagLeaf(new TagLeaf());
             }
@@ -142,6 +146,10 @@ public class RuleConditionNode implements BackedModel, ComposedTypeWrapper, Pars
             return this.getRuleCondition().getFieldDeserializers();
         } else if (this.getRulePropertyLeaf() != null) {
             return this.getRulePropertyLeaf().getFieldDeserializers();
+        } else if (this.getSourceDetailLeaf() != null) {
+            return this.getSourceDetailLeaf().getFieldDeserializers();
+        } else if (this.getSourceLeaf() != null) {
+            return this.getSourceLeaf().getFieldDeserializers();
         } else if (this.getTagLeaf() != null) {
             return this.getTagLeaf().getFieldDeserializers();
         }
@@ -170,6 +178,22 @@ public class RuleConditionNode implements BackedModel, ComposedTypeWrapper, Pars
     @jakarta.annotation.Nullable
     public RulePropertyLeaf getRulePropertyLeaf() {
         return this.backingStore.get("rulePropertyLeaf");
+    }
+    /**
+     * Gets the SourceDetailLeaf property value. Composed type representation for type {@link SourceDetailLeaf}
+     * @return a {@link SourceDetailLeaf}
+     */
+    @jakarta.annotation.Nullable
+    public SourceDetailLeaf getSourceDetailLeaf() {
+        return this.backingStore.get("sourceDetailLeaf");
+    }
+    /**
+     * Gets the SourceLeaf property value. Composed type representation for type {@link SourceLeaf}
+     * @return a {@link SourceLeaf}
+     */
+    @jakarta.annotation.Nullable
+    public SourceLeaf getSourceLeaf() {
+        return this.backingStore.get("sourceLeaf");
     }
     /**
      * Gets the TagLeaf property value. Composed type representation for type {@link TagLeaf}
@@ -203,6 +227,10 @@ public class RuleConditionNode implements BackedModel, ComposedTypeWrapper, Pars
             writer.writeObjectValue(null, this.getRuleCondition());
         } else if (this.getRulePropertyLeaf() != null) {
             writer.writeObjectValue(null, this.getRulePropertyLeaf());
+        } else if (this.getSourceDetailLeaf() != null) {
+            writer.writeObjectValue(null, this.getSourceDetailLeaf());
+        } else if (this.getSourceLeaf() != null) {
+            writer.writeObjectValue(null, this.getSourceLeaf());
         } else if (this.getTagLeaf() != null) {
             writer.writeObjectValue(null, this.getTagLeaf());
         }
@@ -277,6 +305,20 @@ public class RuleConditionNode implements BackedModel, ComposedTypeWrapper, Pars
      */
     public void setRulePropertyLeaf(@jakarta.annotation.Nullable final RulePropertyLeaf value) {
         this.backingStore.set("rulePropertyLeaf", value);
+    }
+    /**
+     * Sets the SourceDetailLeaf property value. Composed type representation for type {@link SourceDetailLeaf}
+     * @param value Value to set for the SourceDetailLeaf property.
+     */
+    public void setSourceDetailLeaf(@jakarta.annotation.Nullable final SourceDetailLeaf value) {
+        this.backingStore.set("sourceDetailLeaf", value);
+    }
+    /**
+     * Sets the SourceLeaf property value. Composed type representation for type {@link SourceLeaf}
+     * @param value Value to set for the SourceLeaf property.
+     */
+    public void setSourceLeaf(@jakarta.annotation.Nullable final SourceLeaf value) {
+        this.backingStore.set("sourceLeaf", value);
     }
     /**
      * Sets the TagLeaf property value. Composed type representation for type {@link TagLeaf}

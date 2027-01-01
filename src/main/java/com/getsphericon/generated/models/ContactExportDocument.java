@@ -96,11 +96,13 @@ public class ContactExportDocument implements AdditionalDataHolder, BackedModel,
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(12);
         deserializerMap.put("broadcastRecipients", (n) -> { this.setBroadcastRecipients(n.getCollectionOfObjectValues(ContactExportBroadcastRecipient::createFromDiscriminatorValue)); });
         deserializerMap.put("confirmations", (n) -> { this.setConfirmations(n.getCollectionOfObjectValues(ContactExportConfirmation::createFromDiscriminatorValue)); });
         deserializerMap.put("contact", (n) -> { this.setContact(n.getObjectValue(ContactExportContact::createFromDiscriminatorValue)); });
         deserializerMap.put("events", (n) -> { this.setEvents(n.getCollectionOfObjectValues(ContactExportEvent::createFromDiscriminatorValue)); });
+        deserializerMap.put("firstSource", (n) -> { this.setFirstSource(n.getObjectValue(ContactSource::createFromDiscriminatorValue)); });
+        deserializerMap.put("lastSource", (n) -> { this.setLastSource(n.getObjectValue(ContactSource::createFromDiscriminatorValue)); });
         deserializerMap.put("outboundMessages", (n) -> { this.setOutboundMessages(n.getCollectionOfObjectValues(ContactExportOutboundMessage::createFromDiscriminatorValue)); });
         deserializerMap.put("suppressions", (n) -> { this.setSuppressions(n.getCollectionOfObjectValues(ContactExportSuppression::createFromDiscriminatorValue)); });
         deserializerMap.put("tags", (n) -> { this.setTags(n.getCollectionOfObjectValues(ContactExportTag::createFromDiscriminatorValue)); });
@@ -108,6 +110,22 @@ public class ContactExportDocument implements AdditionalDataHolder, BackedModel,
         deserializerMap.put("visitors", (n) -> { this.setVisitors(n.getCollectionOfObjectValues(ContactExportVisitor::createFromDiscriminatorValue)); });
         deserializerMap.put("whatsappUserIds", (n) -> { this.setWhatsappUserIds(n.getCollectionOfObjectValues(ContactExportWhatsappUserId::createFromDiscriminatorValue)); });
         return deserializerMap;
+    }
+    /**
+     * Gets the firstSource property value. What brought the person first; `null` when it is unknown
+     * @return a {@link ContactSource}
+     */
+    @jakarta.annotation.Nullable
+    public ContactSource getFirstSource() {
+        return this.backingStore.get("firstSource");
+    }
+    /**
+     * Gets the lastSource property value. What brought the person last, a direct visit only when there is nothing else; `null` when it is unknown
+     * @return a {@link ContactSource}
+     */
+    @jakarta.annotation.Nullable
+    public ContactSource getLastSource() {
+        return this.backingStore.get("lastSource");
     }
     /**
      * Gets the outboundMessages property value. Delivery metadata of messages sent to the contact&apos;s addresses
@@ -167,6 +185,8 @@ public class ContactExportDocument implements AdditionalDataHolder, BackedModel,
         writer.writeCollectionOfObjectValues("confirmations", this.getConfirmations());
         writer.writeObjectValue("contact", this.getContact());
         writer.writeCollectionOfObjectValues("events", this.getEvents());
+        writer.writeObjectValue("firstSource", this.getFirstSource());
+        writer.writeObjectValue("lastSource", this.getLastSource());
         writer.writeCollectionOfObjectValues("outboundMessages", this.getOutboundMessages());
         writer.writeCollectionOfObjectValues("suppressions", this.getSuppressions());
         writer.writeCollectionOfObjectValues("tags", this.getTags());
@@ -217,6 +237,20 @@ public class ContactExportDocument implements AdditionalDataHolder, BackedModel,
      */
     public void setEvents(@jakarta.annotation.Nullable final java.util.List<ContactExportEvent> value) {
         this.backingStore.set("events", value);
+    }
+    /**
+     * Sets the firstSource property value. What brought the person first; `null` when it is unknown
+     * @param value Value to set for the firstSource property.
+     */
+    public void setFirstSource(@jakarta.annotation.Nullable final ContactSource value) {
+        this.backingStore.set("firstSource", value);
+    }
+    /**
+     * Sets the lastSource property value. What brought the person last, a direct visit only when there is nothing else; `null` when it is unknown
+     * @param value Value to set for the lastSource property.
+     */
+    public void setLastSource(@jakarta.annotation.Nullable final ContactSource value) {
+        this.backingStore.set("lastSource", value);
     }
     /**
      * Sets the outboundMessages property value. Delivery metadata of messages sent to the contact&apos;s addresses

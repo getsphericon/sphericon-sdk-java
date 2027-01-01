@@ -54,6 +54,14 @@ public class WhatsappResubscribedWebhookData implements AdditionalDataHolder, Ba
         return value;
     }
     /**
+     * Gets the automationId property value. The automationId property
+     * @return a {@link EntityId}
+     */
+    @jakarta.annotation.Nullable
+    public EntityId getAutomationId() {
+        return this.backingStore.get("automationId");
+    }
+    /**
      * Gets the backingStore property value. Stores model information.
      * @return a {@link BackingStore}
      */
@@ -83,11 +91,14 @@ public class WhatsappResubscribedWebhookData implements AdditionalDataHolder, Ba
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
+        deserializerMap.put("automationId", (n) -> { this.setAutomationId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
         deserializerMap.put("contactId", (n) -> { this.setContactId(n.getStringValue()); });
         deserializerMap.put("email", (n) -> { this.setEmail(n.getObjectValue(WhatsappResubscribedWebhookDataEmail::createFromDiscriminatorValue)); });
         deserializerMap.put("observedAt", (n) -> { this.setObservedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("phone", (n) -> { this.setPhone(n.getStringValue()); });
+        deserializerMap.put("source", (n) -> { this.setSource(n.getEnumValue(SendingSourceKind::forValue)); });
+        deserializerMap.put("topicId", (n) -> { this.setTopicId(n.getObjectValue(EntityId::createFromDiscriminatorValue)); });
         deserializerMap.put("via", (n) -> { this.setVia(n.getStringValue()); });
         return deserializerMap;
     }
@@ -108,6 +119,22 @@ public class WhatsappResubscribedWebhookData implements AdditionalDataHolder, Ba
         return this.backingStore.get("phone");
     }
     /**
+     * Gets the source property value. The Sending source the person returned to
+     * @return a {@link SendingSourceKind}
+     */
+    @jakarta.annotation.Nullable
+    public SendingSourceKind getSource() {
+        return this.backingStore.get("source");
+    }
+    /**
+     * Gets the topicId property value. The topicId property
+     * @return a {@link EntityId}
+     */
+    @jakarta.annotation.Nullable
+    public EntityId getTopicId() {
+        return this.backingStore.get("topicId");
+    }
+    /**
      * Gets the via property value. How the person returned
      * @return a {@link String}
      */
@@ -121,10 +148,13 @@ public class WhatsappResubscribedWebhookData implements AdditionalDataHolder, Ba
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeObjectValue("automationId", this.getAutomationId());
         writer.writeStringValue("contactId", this.getContactId());
         writer.writeObjectValue("email", this.getEmail());
         writer.writeOffsetDateTimeValue("observedAt", this.getObservedAt());
         writer.writeStringValue("phone", this.getPhone());
+        writer.writeEnumValue("source", this.getSource());
+        writer.writeObjectValue("topicId", this.getTopicId());
         writer.writeStringValue("via", this.getVia());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -134,6 +164,13 @@ public class WhatsappResubscribedWebhookData implements AdditionalDataHolder, Ba
      */
     public void setAdditionalData(@jakarta.annotation.Nullable final Map<String, Object> value) {
         this.backingStore.set("additionalData", value);
+    }
+    /**
+     * Sets the automationId property value. The automationId property
+     * @param value Value to set for the automationId property.
+     */
+    public void setAutomationId(@jakarta.annotation.Nullable final EntityId value) {
+        this.backingStore.set("automationId", value);
     }
     /**
      * Sets the backingStore property value. Stores model information.
@@ -170,6 +207,20 @@ public class WhatsappResubscribedWebhookData implements AdditionalDataHolder, Ba
      */
     public void setPhone(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("phone", value);
+    }
+    /**
+     * Sets the source property value. The Sending source the person returned to
+     * @param value Value to set for the source property.
+     */
+    public void setSource(@jakarta.annotation.Nullable final SendingSourceKind value) {
+        this.backingStore.set("source", value);
+    }
+    /**
+     * Sets the topicId property value. The topicId property
+     * @param value Value to set for the topicId property.
+     */
+    public void setTopicId(@jakarta.annotation.Nullable final EntityId value) {
+        this.backingStore.set("topicId", value);
     }
     /**
      * Sets the via property value. How the person returned

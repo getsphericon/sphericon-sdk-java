@@ -80,7 +80,7 @@ public class StreamImportProgress implements AdditionalDataHolder, BackedModel, 
         return deserializerMap;
     }
     /**
-     * Gets the processed property value. Order operations processed, or the rows a Warehouse feed sent.
+     * Gets the processed property value. Order operations processed, or the rows a Warehouse feed sent or a read of ad spend brought.
      * @return a {@link Long}
      */
     @jakarta.annotation.Nullable
@@ -138,7 +138,7 @@ public class StreamImportProgress implements AdditionalDataHolder, BackedModel, 
         this.backingStore.set("created", value);
     }
     /**
-     * Sets the processed property value. Order operations processed, or the rows a Warehouse feed sent.
+     * Sets the processed property value. Order operations processed, or the rows a Warehouse feed sent or a read of ad spend brought.
      * @param value Value to set for the processed property.
      */
     public void setProcessed(@jakarta.annotation.Nullable final Long value) {

@@ -95,7 +95,7 @@ public class UpsertContactInput implements BackedModel, Parsable {
         return this.backingStore.get("email");
     }
     /**
-     * Gets the emailConsent property value. The evidence of the email consent the contact&apos;s address gave outside sphericon: records an`imported` email confirmation for the address, as `POST /confirmations` does, which a workspacerequiring confirmed opt-in needs to mail it. It lifts no opt-out, and a confirmation alreadystanding that is stronger stays. An item with it and no email fails
+     * Gets the emailConsent property value. The evidence of the email consent the contact&apos;s address gave outside sphericon: records an`imported` email confirmation for the address, as `POST /confirmations` does. It verifiesno address: that is `emailVerified`. It lifts no opt-out, and a confirmation alreadystanding that is stronger stays. An item with it and no email fails
      * @return a {@link ImportedConsentEvidence}
      */
     @jakarta.annotation.Nullable
@@ -293,7 +293,7 @@ public class UpsertContactInput implements BackedModel, Parsable {
         this.backingStore.set("email", value);
     }
     /**
-     * Sets the emailConsent property value. The evidence of the email consent the contact&apos;s address gave outside sphericon: records an`imported` email confirmation for the address, as `POST /confirmations` does, which a workspacerequiring confirmed opt-in needs to mail it. It lifts no opt-out, and a confirmation alreadystanding that is stronger stays. An item with it and no email fails
+     * Sets the emailConsent property value. The evidence of the email consent the contact&apos;s address gave outside sphericon: records an`imported` email confirmation for the address, as `POST /confirmations` does. It verifiesno address: that is `emailVerified`. It lifts no opt-out, and a confirmation alreadystanding that is stronger stays. An item with it and no email fails
      * @param value Value to set for the emailConsent property.
      */
     public void setEmailConsent(@jakarta.annotation.Nullable final ImportedConsentEvidence value) {

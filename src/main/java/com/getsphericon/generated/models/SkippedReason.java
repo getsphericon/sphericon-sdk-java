@@ -4,7 +4,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * Why an Outbound message was Skipped: final for its Destination, never retried. The first fiveare Send-eligibility&apos;s; a client switches over the list.
+ * Why an Outbound message was Skipped: final for its Destination, never retried. The first sixare Send-eligibility&apos;s; a client switches over the list.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum SkippedReason implements ValuedEnum {
@@ -13,6 +13,7 @@ public enum SkippedReason implements ValuedEnum {
     Unsubscribed_source("unsubscribed_source"),
     Control_group("control_group"),
     No_confirmation("no_confirmation"),
+    Address_not_verified("address_not_verified"),
     No_destination("no_destination"),
     Contact_erased("contact_erased"),
     No_local_time("no_local_time"),
@@ -32,6 +33,7 @@ public enum SkippedReason implements ValuedEnum {
             case "unsubscribed_source": return Unsubscribed_source;
             case "control_group": return Control_group;
             case "no_confirmation": return No_confirmation;
+            case "address_not_verified": return Address_not_verified;
             case "no_destination": return No_destination;
             case "contact_erased": return Contact_erased;
             case "no_local_time": return No_local_time;

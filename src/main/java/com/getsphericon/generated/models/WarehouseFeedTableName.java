@@ -14,7 +14,8 @@ public enum WarehouseFeedTableName implements ValuedEnum {
     Orders("orders"),
     Order_movements("order_movements"),
     Broadcasts("broadcasts"),
-    Automations("automations");
+    Automations("automations"),
+    Ad_spend("ad_spend");
     public final String value;
     WarehouseFeedTableName(final String value) {
         this.value = value;
@@ -32,6 +33,7 @@ public enum WarehouseFeedTableName implements ValuedEnum {
             case "order_movements": return Order_movements;
             case "broadcasts": return Broadcasts;
             case "automations": return Automations;
+            case "ad_spend": return Ad_spend;
             default: return null;
         }
     }

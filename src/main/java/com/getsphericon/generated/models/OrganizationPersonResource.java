@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * One person of the Organization: everything they have in it, and nothing of another. A row with no`userId`, `organizationRole`, `memberships` or `invitations` is an address invited as a Billingmember, a role the console alone gives
+ * One person of the Organization: everything they have in it, and nothing of another. A row with no`userId`, `organizationRole`, `memberships` or `invitations` is an address invited as a Billingmember, a role the app alone gives
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class OrganizationPersonResource implements AdditionalDataHolder, BackedModel, Parsable {

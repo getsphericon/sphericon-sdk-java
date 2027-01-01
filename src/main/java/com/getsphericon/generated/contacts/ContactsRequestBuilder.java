@@ -4,8 +4,8 @@ import com.getsphericon.generated.contacts.batch.BatchRequestBuilder;
 import com.getsphericon.generated.contacts.item.WithContactItemRequestBuilder;
 import com.getsphericon.generated.contacts.lookups.LookupsRequestBuilder;
 import com.getsphericon.generated.models.ContactPage;
-import com.getsphericon.generated.models.ContactResource;
 import com.getsphericon.generated.models.CreateContactInput;
+import com.getsphericon.generated.models.CreatedContact;
 import com.getsphericon.generated.models.ProblemDetails;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.BaseRequestConfiguration;
@@ -98,30 +98,30 @@ public class ContactsRequestBuilder extends BaseRequestBuilder {
     /**
      * Create a Contact
      * @param body Request body for creating a contact
-     * @return a {@link ContactResource}
+     * @return a {@link CreatedContact}
      * @throws ProblemDetails When receiving a 429 status code
      * @throws ProblemDetails When receiving a 4XX or 5XX status code
      */
     @jakarta.annotation.Nullable
-    public ContactResource post(@jakarta.annotation.Nonnull final CreateContactInput body) {
+    public CreatedContact post(@jakarta.annotation.Nonnull final CreateContactInput body) {
         return post(body, null);
     }
     /**
      * Create a Contact
      * @param body Request body for creating a contact
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return a {@link ContactResource}
+     * @return a {@link CreatedContact}
      * @throws ProblemDetails When receiving a 429 status code
      * @throws ProblemDetails When receiving a 4XX or 5XX status code
      */
     @jakarta.annotation.Nullable
-    public ContactResource post(@jakarta.annotation.Nonnull final CreateContactInput body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
+    public CreatedContact post(@jakarta.annotation.Nonnull final CreateContactInput body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
         Objects.requireNonNull(body);
         final RequestInformation requestInfo = toPostRequestInformation(body, requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
         errorMapping.put("429", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("XXX", ProblemDetails::createFromDiscriminatorValue);
-        return this.requestAdapter.send(requestInfo, errorMapping, ContactResource::createFromDiscriminatorValue);
+        return this.requestAdapter.send(requestInfo, errorMapping, CreatedContact::createFromDiscriminatorValue);
     }
     /**
      * List Contacts, a page at a time

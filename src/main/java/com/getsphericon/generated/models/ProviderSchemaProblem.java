@@ -4,7 +4,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * Why the app cannot take a Provider&apos;s setup schema; the console words each itself.
+ * Why the app cannot take a Provider&apos;s setup schema; its page words each itself.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum ProviderSchemaProblem implements ValuedEnum {

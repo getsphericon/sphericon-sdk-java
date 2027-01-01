@@ -1,5 +1,6 @@
 package com.getsphericon.generated.connections.item;
 
+import com.getsphericon.generated.connections.item.adspendreading.AdSpendReadingRequestBuilder;
 import com.getsphericon.generated.connections.item.authorization.AuthorizationRequestBuilder;
 import com.getsphericon.generated.connections.item.businesseventdeliveries.BusinessEventDeliveriesRequestBuilder;
 import com.getsphericon.generated.connections.item.checks.ChecksRequestBuilder;
@@ -30,6 +31,14 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class WithConnectionItemRequestBuilder extends BaseRequestBuilder {
+    /**
+     * The adSpendReading property
+     * @return a {@link AdSpendReadingRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public AdSpendReadingRequestBuilder adSpendReading() {
+        return new AdSpendReadingRequestBuilder(pathParameters, requestAdapter);
+    }
     /**
      * The authorization property
      * @return a {@link AuthorizationRequestBuilder}

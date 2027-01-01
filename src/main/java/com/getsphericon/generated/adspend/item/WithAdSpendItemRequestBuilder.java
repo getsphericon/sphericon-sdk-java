@@ -35,7 +35,7 @@ public class WithAdSpendItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/ad-spend/{adSpendId}", rawUrl);
     }
     /**
-     * Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the console
+     * Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the app
      * @throws ProblemDetails When receiving a 429 status code
      * @throws ProblemDetails When receiving a 4XX or 5XX status code
      */
@@ -43,7 +43,7 @@ public class WithAdSpendItemRequestBuilder extends BaseRequestBuilder {
         delete(null);
     }
     /**
-     * Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the console
+     * Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the app
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @throws ProblemDetails When receiving a 429 status code
      * @throws ProblemDetails When receiving a 4XX or 5XX status code
@@ -56,7 +56,7 @@ public class WithAdSpendItemRequestBuilder extends BaseRequestBuilder {
         this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Void.class);
     }
     /**
-     * Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the console
+     * Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the app
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -64,7 +64,7 @@ public class WithAdSpendItemRequestBuilder extends BaseRequestBuilder {
         return toDeleteRequestInformation(null);
     }
     /**
-     * Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the console
+     * Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the app
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

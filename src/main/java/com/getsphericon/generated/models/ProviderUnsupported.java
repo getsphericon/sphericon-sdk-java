@@ -70,7 +70,7 @@ public class ProviderUnsupported implements AdditionalDataHolder, BackedModel, P
         return deserializerMap;
     }
     /**
-     * Gets the problem property value. Why the app cannot take a Provider&apos;s setup schema; the console words each itself.
+     * Gets the problem property value. Why the app cannot take a Provider&apos;s setup schema; its page words each itself.
      * @return a {@link ProviderSchemaProblem}
      */
     @jakarta.annotation.Nullable
@@ -111,7 +111,7 @@ public class ProviderUnsupported implements AdditionalDataHolder, BackedModel, P
         this.backingStore = value;
     }
     /**
-     * Sets the problem property value. Why the app cannot take a Provider&apos;s setup schema; the console words each itself.
+     * Sets the problem property value. Why the app cannot take a Provider&apos;s setup schema; its page words each itself.
      * @param value Value to set for the problem property.
      */
     public void setProblem(@jakarta.annotation.Nullable final ProviderSchemaProblem value) {

@@ -4,7 +4,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * A role in the Organization itself, which only the console gives and takes
+ * A role in the Organization itself, which only the app gives and takes
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum OrganizationPersonOrganizationRole implements ValuedEnum {

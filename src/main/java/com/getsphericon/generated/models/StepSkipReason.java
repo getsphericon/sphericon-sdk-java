@@ -13,6 +13,7 @@ public enum StepSkipReason implements ValuedEnum {
     Unsubscribed_source("unsubscribed_source"),
     Control_group("control_group"),
     No_confirmation("no_confirmation"),
+    Address_not_verified("address_not_verified"),
     No_destination("no_destination"),
     Contact_erased("contact_erased"),
     No_local_time("no_local_time"),
@@ -47,6 +48,7 @@ public enum StepSkipReason implements ValuedEnum {
             case "unsubscribed_source": return Unsubscribed_source;
             case "control_group": return Control_group;
             case "no_confirmation": return No_confirmation;
+            case "address_not_verified": return Address_not_verified;
             case "no_destination": return No_destination;
             case "contact_erased": return Contact_erased;
             case "no_local_time": return No_local_time;

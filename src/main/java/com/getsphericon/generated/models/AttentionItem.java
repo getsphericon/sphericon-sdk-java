@@ -161,7 +161,7 @@ public class AttentionItem implements AdditionalDataHolder, BackedModel, Parsabl
         return this.backingStore.get("mailboxProvider");
     }
     /**
-     * Gets the object property value. The affected object, null when the console&apos;s item has no individual object.
+     * Gets the object property value. The affected object, null when the app&apos;s item has no individual object.
      * @return a {@link AttentionObject}
      */
     @jakarta.annotation.Nullable
@@ -337,7 +337,7 @@ public class AttentionItem implements AdditionalDataHolder, BackedModel, Parsabl
         this.backingStore.set("mailboxProvider", value);
     }
     /**
-     * Sets the object property value. The affected object, null when the console&apos;s item has no individual object.
+     * Sets the object property value. The affected object, null when the app&apos;s item has no individual object.
      * @param value Value to set for the object property.
      */
     public void setObject(@jakarta.annotation.Nullable final AttentionObject value) {

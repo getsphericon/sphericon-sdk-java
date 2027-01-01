@@ -1,5 +1,7 @@
 package com.getsphericon.generated.analytics;
 
+import com.getsphericon.generated.analytics.adlinks.AdLinksRequestBuilder;
+import com.getsphericon.generated.analytics.campaigns.CampaignsRequestBuilder;
 import com.getsphericon.generated.analytics.overview.OverviewRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.RequestAdapter;
@@ -10,6 +12,22 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class AnalyticsRequestBuilder extends BaseRequestBuilder {
+    /**
+     * The adLinks property
+     * @return a {@link AdLinksRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public AdLinksRequestBuilder adLinks() {
+        return new AdLinksRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The campaigns property
+     * @return a {@link CampaignsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public CampaignsRequestBuilder campaigns() {
+        return new CampaignsRequestBuilder(pathParameters, requestAdapter);
+    }
     /**
      * The overview property
      * @return a {@link OverviewRequestBuilder}

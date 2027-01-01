@@ -4,13 +4,14 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * A Destination&apos;s standing on its Channel as a Broadcast meets it (ADR 0213): `none` without aDestination on the Channel, `may_receive` where a Broadcast reaches it, `needs_confirmation` wherethe Channel asks a Confirmation it has not given, `opted_out` where it opted out of everything orof Broadcasts, and `suppressed` where a Suppression stands. An opt-out of one Automation leaves it`may_receive`. On Telegram a Contact reads as the chat that fares best.
+ * A Destination&apos;s standing on its Channel as a Broadcast meets it (ADR 0213): `none` without aDestination on the Channel, `may_receive` where a Broadcast reaches it, `needs_confirmation` wherethe Channel asks a Confirmation it has not given, `not_verified` where an email address is not aVerified address and the Workspace requires one, `opted_out` where it opted out of everything orof Broadcasts, and `suppressed` where a Suppression stands. An opt-out of one Automation leaves it`may_receive`. On Telegram a Contact reads as the chat that fares best.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum ChannelState implements ValuedEnum {
     None("none"),
     May_receive("may_receive"),
     Needs_confirmation("needs_confirmation"),
+    Not_verified("not_verified"),
     Opted_out("opted_out"),
     Suppressed("suppressed");
     public final String value;
@@ -26,6 +27,7 @@ public enum ChannelState implements ValuedEnum {
             case "none": return None;
             case "may_receive": return May_receive;
             case "needs_confirmation": return Needs_confirmation;
+            case "not_verified": return Not_verified;
             case "opted_out": return Opted_out;
             case "suppressed": return Suppressed;
             default: return null;

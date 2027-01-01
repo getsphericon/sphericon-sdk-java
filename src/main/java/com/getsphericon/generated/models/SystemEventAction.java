@@ -60,6 +60,7 @@ public enum SystemEventAction implements ValuedEnum {
     TelegramEngagement_tracking_granted("telegram.engagement_tracking_granted"),
     TelegramEngagement_tracking_denied("telegram.engagement_tracking_denied"),
     EmailResubscribed("email.resubscribed"),
+    ContactMerged("contact.merged"),
     ContactErased("contact.erased"),
     ContactConsent_superseded("contact.consent_superseded"),
     ContactOpt_outs_carried("contact.opt_outs_carried");
@@ -125,6 +126,7 @@ public enum SystemEventAction implements ValuedEnum {
             case "telegram.engagement_tracking_granted": return TelegramEngagement_tracking_granted;
             case "telegram.engagement_tracking_denied": return TelegramEngagement_tracking_denied;
             case "email.resubscribed": return EmailResubscribed;
+            case "contact.merged": return ContactMerged;
             case "contact.erased": return ContactErased;
             case "contact.consent_superseded": return ContactConsent_superseded;
             case "contact.opt_outs_carried": return ContactOpt_outs_carried;

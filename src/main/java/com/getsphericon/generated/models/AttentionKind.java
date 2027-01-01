@@ -31,12 +31,15 @@ public enum AttentionKind implements ValuedEnum {
     WebhookDisabled("webhookDisabled"),
     WebhookDeliveriesLate("webhookDeliveriesLate"),
     WarehouseFeedFailing("warehouseFeedFailing"),
+    AdSpendReadingFailing("adSpendReadingFailing"),
+    AdSpendOverlap("adSpendOverlap"),
     SendingDomainNotBulkReady("sendingDomainNotBulkReady"),
     IntegrationNoInboundAdapter("integrationNoInboundAdapter"),
     IntegrationSilentIngestHook("integrationSilentIngestHook"),
     IntegrationNumberlessMessages("integrationNumberlessMessages"),
     PostalAddressMissing("postalAddressMissing"),
     ConsentStatementMissing("consentStatementMissing"),
+    VerifiedAddressRuleHeldBack("verifiedAddressRuleHeldBack"),
     NotifyCapReached("notifyCapReached"),
     MailboxProviderRejectsSendingDomain("mailboxProviderRejectsSendingDomain"),
     EventSourceQuiet("eventSourceQuiet"),
@@ -74,12 +77,15 @@ public enum AttentionKind implements ValuedEnum {
             case "webhookDisabled": return WebhookDisabled;
             case "webhookDeliveriesLate": return WebhookDeliveriesLate;
             case "warehouseFeedFailing": return WarehouseFeedFailing;
+            case "adSpendReadingFailing": return AdSpendReadingFailing;
+            case "adSpendOverlap": return AdSpendOverlap;
             case "sendingDomainNotBulkReady": return SendingDomainNotBulkReady;
             case "integrationNoInboundAdapter": return IntegrationNoInboundAdapter;
             case "integrationSilentIngestHook": return IntegrationSilentIngestHook;
             case "integrationNumberlessMessages": return IntegrationNumberlessMessages;
             case "postalAddressMissing": return PostalAddressMissing;
             case "consentStatementMissing": return ConsentStatementMissing;
+            case "verifiedAddressRuleHeldBack": return VerifiedAddressRuleHeldBack;
             case "notifyCapReached": return NotifyCapReached;
             case "mailboxProviderRejectsSendingDomain": return MailboxProviderRejectsSendingDomain;
             case "eventSourceQuiet": return EventSourceQuiet;

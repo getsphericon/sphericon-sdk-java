@@ -72,9 +72,10 @@ public class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsa
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(11);
         deserializerMap.put("authors", (n) -> { this.setAuthors(n.getCollectionOfObjectValues(Author::createFromDiscriminatorValue)); });
         deserializerMap.put("hosts", (n) -> { this.setHosts(n.getCollectionOfObjectValues(ReviewHost::createFromDiscriminatorValue)); });
+        deserializerMap.put("leftOutUnverified", (n) -> { this.setLeftOutUnverified(n.getIntegerValue()); });
         deserializerMap.put("recipients", (n) -> { this.setRecipients(n.getIntegerValue()); });
         deserializerMap.put("refusals", (n) -> { this.setRefusals(n.getCollectionOfObjectValues(ReviewRefusal::createFromDiscriminatorValue)); });
         deserializerMap.put("revision", (n) -> { this.setRevision(n.getIntegerValue()); });
@@ -92,6 +93,14 @@ public class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsa
     @jakarta.annotation.Nullable
     public java.util.List<ReviewHost> getHosts() {
         return this.backingStore.get("hosts");
+    }
+    /**
+     * Gets the leftOutUnverified property value. How many contacts of the segment are left out of `recipients` for one reason alone: their email address is not a Verified address (ADR 0428). A contact left out for an earlier reason, such as an opt-out, is not in it. Absent when nobody is, and on a channel other than email
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getLeftOutUnverified() {
+        return this.backingStore.get("leftOutUnverified");
     }
     /**
      * Gets the recipients property value. The recipients the broadcast would take now, the count Schedule answers (ADR 0149): absent while no audience is chosen or the audience cannot be counted
@@ -165,6 +174,7 @@ public class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsa
         Objects.requireNonNull(writer);
         writer.writeCollectionOfObjectValues("authors", this.getAuthors());
         writer.writeCollectionOfObjectValues("hosts", this.getHosts());
+        writer.writeIntegerValue("leftOutUnverified", this.getLeftOutUnverified());
         writer.writeIntegerValue("recipients", this.getRecipients());
         writer.writeCollectionOfObjectValues("refusals", this.getRefusals());
         writer.writeIntegerValue("revision", this.getRevision());
@@ -203,6 +213,13 @@ public class BroadcastReview implements AdditionalDataHolder, BackedModel, Parsa
      */
     public void setHosts(@jakarta.annotation.Nullable final java.util.List<ReviewHost> value) {
         this.backingStore.set("hosts", value);
+    }
+    /**
+     * Sets the leftOutUnverified property value. How many contacts of the segment are left out of `recipients` for one reason alone: their email address is not a Verified address (ADR 0428). A contact left out for an earlier reason, such as an opt-out, is not in it. Absent when nobody is, and on a channel other than email
+     * @param value Value to set for the leftOutUnverified property.
+     */
+    public void setLeftOutUnverified(@jakarta.annotation.Nullable final Integer value) {
+        this.backingStore.set("leftOutUnverified", value);
     }
     /**
      * Sets the recipients property value. The recipients the broadcast would take now, the count Schedule answers (ADR 0149): absent while no audience is chosen or the audience cannot be counted

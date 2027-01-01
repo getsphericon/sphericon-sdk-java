@@ -109,7 +109,7 @@ public class EmailConfirmedWebhookData implements AdditionalDataHolder, BackedMo
         return this.backingStore.get("ip");
     }
     /**
-     * Gets the provenance property value. How a Confirmation was obtained, strongest first: a double opt-in (the person clicked the link), a keyword (the person texted START), imported (consent an API client or an import collected itself, with its evidence), grandfathered (a prior basis asserted when confirmed opt-in was turned on), carried (the email Confirmation of the Contact&apos;s previous address, which followed it to a new one; the weakest). A Confirmation is replaced only by a stronger one.
+     * Gets the provenance property value. How a Confirmation was obtained, strongest first: a double opt-in (the person clicked the link), a keyword (the person texted START), imported (consent an API client or an import collected itself, with its evidence), carried (the email Confirmation of the Contact&apos;s previous address, which followed it to a new one; the weakest). A Confirmation is replaced only by a stronger one.
      * @return a {@link ConfirmationProvenance}
      */
     @jakarta.annotation.Nullable
@@ -191,7 +191,7 @@ public class EmailConfirmedWebhookData implements AdditionalDataHolder, BackedMo
         this.backingStore.set("ip", value);
     }
     /**
-     * Sets the provenance property value. How a Confirmation was obtained, strongest first: a double opt-in (the person clicked the link), a keyword (the person texted START), imported (consent an API client or an import collected itself, with its evidence), grandfathered (a prior basis asserted when confirmed opt-in was turned on), carried (the email Confirmation of the Contact&apos;s previous address, which followed it to a new one; the weakest). A Confirmation is replaced only by a stronger one.
+     * Sets the provenance property value. How a Confirmation was obtained, strongest first: a double opt-in (the person clicked the link), a keyword (the person texted START), imported (consent an API client or an import collected itself, with its evidence), carried (the email Confirmation of the Contact&apos;s previous address, which followed it to a new one; the weakest). A Confirmation is replaced only by a stronger one.
      * @param value Value to set for the provenance property.
      */
     public void setProvenance(@jakarta.annotation.Nullable final ConfirmationProvenance value) {

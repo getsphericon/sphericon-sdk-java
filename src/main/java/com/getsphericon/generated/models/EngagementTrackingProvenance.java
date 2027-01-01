@@ -11,7 +11,8 @@ public enum EngagementTrackingProvenance implements ValuedEnum {
     Page("page"),
     Manual("manual"),
     Imported("imported"),
-    Onsite_form("onsite_form");
+    Onsite_form("onsite_form"),
+    Merge("merge");
     public final String value;
     EngagementTrackingProvenance(final String value) {
         this.value = value;
@@ -26,6 +27,7 @@ public enum EngagementTrackingProvenance implements ValuedEnum {
             case "manual": return Manual;
             case "imported": return Imported;
             case "onsite_form": return Onsite_form;
+            case "merge": return Merge;
             default: return null;
         }
     }

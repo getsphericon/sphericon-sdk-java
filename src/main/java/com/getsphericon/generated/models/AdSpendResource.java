@@ -156,7 +156,7 @@ public class AdSpendResource implements AdditionalDataHolder, BackedModel, Parsa
         return this.backingStore.get("impressions");
     }
     /**
-     * Gets the origin property value. Where the row came from. Rows of two origins stand side by side
+     * Gets the origin property value. Where the row came from. Rows of two origins stand side by side, unless a Connection replaces the others
      * @return a {@link AdSpendOrigin}
      */
     @jakarta.annotation.Nullable
@@ -278,7 +278,7 @@ public class AdSpendResource implements AdditionalDataHolder, BackedModel, Parsa
         this.backingStore.set("impressions", value);
     }
     /**
-     * Sets the origin property value. Where the row came from. Rows of two origins stand side by side
+     * Sets the origin property value. Where the row came from. Rows of two origins stand side by side, unless a Connection replaces the others
      * @param value Value to set for the origin property.
      */
     public void setOrigin(@jakarta.annotation.Nullable final AdSpendOrigin value) {
