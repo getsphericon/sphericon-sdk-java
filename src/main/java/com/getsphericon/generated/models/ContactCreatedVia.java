@@ -12,7 +12,6 @@ public enum ContactCreatedVia implements ValuedEnum {
     Api("api"),
     Tracker("tracker"),
     Import("import"),
-    Instance("instance"),
     Event_source("event_source"),
     Onsite_form("onsite_form"),
     Data_source("data_source");
@@ -30,7 +29,6 @@ public enum ContactCreatedVia implements ValuedEnum {
             case "api": return Api;
             case "tracker": return Tracker;
             case "import": return Import;
-            case "instance": return Instance;
             case "event_source": return Event_source;
             case "onsite_form": return Onsite_form;
             case "data_source": return Data_source;

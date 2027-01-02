@@ -124,7 +124,7 @@ public class EmailResubscribedWebhookData implements AdditionalDataHolder, Backe
         return this.backingStore.get("topicId");
     }
     /**
-     * Gets the via property value. How it returned: `confirmation`, `page` for the Preference page, or `api` where the customer&apos;s server lifted an opt-out it recorded (ADR 0270)
+     * Gets the via property value. How it returned: `confirmation`, `page` for the Preference page, `api` where the customer&apos;s server lifted an opt-out it recorded (ADR 0270), or `account` where a User of the Instance agreed to the operator&apos;s mailings again in their account settings (ADR 0231)
      * @return a {@link ConsentReturnVia}
      */
     @jakarta.annotation.Nullable
@@ -204,7 +204,7 @@ public class EmailResubscribedWebhookData implements AdditionalDataHolder, Backe
         this.backingStore.set("topicId", value);
     }
     /**
-     * Sets the via property value. How it returned: `confirmation`, `page` for the Preference page, or `api` where the customer&apos;s server lifted an opt-out it recorded (ADR 0270)
+     * Sets the via property value. How it returned: `confirmation`, `page` for the Preference page, `api` where the customer&apos;s server lifted an opt-out it recorded (ADR 0270), or `account` where a User of the Instance agreed to the operator&apos;s mailings again in their account settings (ADR 0231)
      * @param value Value to set for the via property.
      */
     public void setVia(@jakarta.annotation.Nullable final ConsentReturnVia value) {

@@ -167,6 +167,7 @@ public enum AuditAction implements ValuedEnum {
     Webhook_endpointUpdate("webhook_endpoint.update"),
     Webhook_endpointDelete("webhook_endpoint.delete"),
     Ad_spendImport("ad_spend.import"),
+    Ad_spendUndo_import("ad_spend.undo_import"),
     Ad_spendDelete("ad_spend.delete"),
     Ad_spend_entryCreate("ad_spend_entry.create"),
     Ad_spend_entryUpdate("ad_spend_entry.update"),
@@ -343,6 +344,7 @@ public enum AuditAction implements ValuedEnum {
             case "webhook_endpoint.update": return Webhook_endpointUpdate;
             case "webhook_endpoint.delete": return Webhook_endpointDelete;
             case "ad_spend.import": return Ad_spendImport;
+            case "ad_spend.undo_import": return Ad_spendUndo_import;
             case "ad_spend.delete": return Ad_spendDelete;
             case "ad_spend_entry.create": return Ad_spend_entryCreate;
             case "ad_spend_entry.update": return Ad_spend_entryUpdate;

@@ -37,7 +37,7 @@ public class BatchRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/ad-spend/batch", rawUrl);
     }
     /**
-     * Keep what advertising campaigns spent, up to 1000 rows of a campaign and a day. A row you sendagain replaces the one before, so send the last days again whenever the platform corrects them. Aday the platform no longer reports is sent as a row that spent `0`. A Connection that reads the samecampaigns and days deletes your rows when a member chose so, and else both are added up.A row that breaks this schema, such as negative `clicks` or a too long `campaignId`, refuses thewhole request. A row refused for another reason does not stop the others. Two rows of one request for the same account,campaign and day are both refused: add up what they spent first.
+     * Keep what advertising campaigns spent, up to 1000 rows of a campaign and a day. A row sentagain replaces the one before: send the last days again when the platform corrects them, and `0`for a day it no longer reports. If a Connection reads the same campaigns and days, both add up,unless a member chose that it deletes yours.A row that breaks this schema refuses the whole request; one refused for another reason does notstop the others. Two rows of one request for the same account, campaign and day are both refused:add them up first.
      * @param body Request body for keeping ad spend in batch
      * @return a {@link UpsertAdSpendResult}
      * @throws ProblemDetails When receiving a 429 status code
@@ -48,7 +48,7 @@ public class BatchRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Keep what advertising campaigns spent, up to 1000 rows of a campaign and a day. A row you sendagain replaces the one before, so send the last days again whenever the platform corrects them. Aday the platform no longer reports is sent as a row that spent `0`. A Connection that reads the samecampaigns and days deletes your rows when a member chose so, and else both are added up.A row that breaks this schema, such as negative `clicks` or a too long `campaignId`, refuses thewhole request. A row refused for another reason does not stop the others. Two rows of one request for the same account,campaign and day are both refused: add up what they spent first.
+     * Keep what advertising campaigns spent, up to 1000 rows of a campaign and a day. A row sentagain replaces the one before: send the last days again when the platform corrects them, and `0`for a day it no longer reports. If a Connection reads the same campaigns and days, both add up,unless a member chose that it deletes yours.A row that breaks this schema refuses the whole request; one refused for another reason does notstop the others. Two rows of one request for the same account, campaign and day are both refused:add them up first.
      * @param body Request body for keeping ad spend in batch
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link UpsertAdSpendResult}
@@ -65,7 +65,7 @@ public class BatchRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, UpsertAdSpendResult::createFromDiscriminatorValue);
     }
     /**
-     * Keep what advertising campaigns spent, up to 1000 rows of a campaign and a day. A row you sendagain replaces the one before, so send the last days again whenever the platform corrects them. Aday the platform no longer reports is sent as a row that spent `0`. A Connection that reads the samecampaigns and days deletes your rows when a member chose so, and else both are added up.A row that breaks this schema, such as negative `clicks` or a too long `campaignId`, refuses thewhole request. A row refused for another reason does not stop the others. Two rows of one request for the same account,campaign and day are both refused: add up what they spent first.
+     * Keep what advertising campaigns spent, up to 1000 rows of a campaign and a day. A row sentagain replaces the one before: send the last days again when the platform corrects them, and `0`for a day it no longer reports. If a Connection reads the same campaigns and days, both add up,unless a member chose that it deletes yours.A row that breaks this schema refuses the whole request; one refused for another reason does notstop the others. Two rows of one request for the same account, campaign and day are both refused:add them up first.
      * @param body Request body for keeping ad spend in batch
      * @return a {@link RequestInformation}
      */
@@ -74,7 +74,7 @@ public class BatchRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Keep what advertising campaigns spent, up to 1000 rows of a campaign and a day. A row you sendagain replaces the one before, so send the last days again whenever the platform corrects them. Aday the platform no longer reports is sent as a row that spent `0`. A Connection that reads the samecampaigns and days deletes your rows when a member chose so, and else both are added up.A row that breaks this schema, such as negative `clicks` or a too long `campaignId`, refuses thewhole request. A row refused for another reason does not stop the others. Two rows of one request for the same account,campaign and day are both refused: add up what they spent first.
+     * Keep what advertising campaigns spent, up to 1000 rows of a campaign and a day. A row sentagain replaces the one before: send the last days again when the platform corrects them, and `0`for a day it no longer reports. If a Connection reads the same campaigns and days, both add up,unless a member chose that it deletes yours.A row that breaks this schema refuses the whole request; one refused for another reason does notstop the others. Two rows of one request for the same account, campaign and day are both refused:add them up first.
      * @param body Request body for keeping ad spend in batch
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

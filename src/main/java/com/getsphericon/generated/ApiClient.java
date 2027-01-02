@@ -1,6 +1,7 @@
 package com.getsphericon.generated;
 
 import com.getsphericon.generated.adspend.AdSpendRequestBuilder;
+import com.getsphericon.generated.adspendloads.AdSpendLoadsRequestBuilder;
 import com.getsphericon.generated.analytics.AnalyticsRequestBuilder;
 import com.getsphericon.generated.attention.AttentionRequestBuilder;
 import com.getsphericon.generated.auditentries.AuditEntriesRequestBuilder;
@@ -80,6 +81,14 @@ public class ApiClient extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public AdSpendRequestBuilder adSpend() {
         return new AdSpendRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The adSpendLoads property
+     * @return a {@link AdSpendLoadsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public AdSpendLoadsRequestBuilder adSpendLoads() {
+        return new AdSpendLoadsRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The analytics property

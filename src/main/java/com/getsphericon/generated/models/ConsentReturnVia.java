@@ -11,6 +11,7 @@ public enum ConsentReturnVia implements ValuedEnum {
     Confirmation("confirmation"),
     Page("page"),
     Api("api"),
+    Account("account"),
     Start("start"),
     Unblock("unblock");
     public final String value;
@@ -26,6 +27,7 @@ public enum ConsentReturnVia implements ValuedEnum {
             case "confirmation": return Confirmation;
             case "page": return Page;
             case "api": return Api;
+            case "account": return Account;
             case "start": return Start;
             case "unblock": return Unblock;
             default: return null;
